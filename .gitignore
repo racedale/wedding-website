@@ -1,5 +1,7 @@
 # Dependencies and local tool state
 node_modules/
+dist/
+.astro/
 .wrangler/
 .cloudflare/
 .DS_Store

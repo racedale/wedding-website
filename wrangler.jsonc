@@ -1,7 +1,5 @@
 {
-  // Cloudflare Workers static assets. No build step: the repository root is
-  // the asset directory, and .assetsignore keeps repo-only material out.
-  // See docs/adr/0004-cloudflare-workers-static-assets.md
+  // Cloudflare Workers serves the custom Worker ahead of Astro's static build.
   "name": "wedding-website",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-28",
@@ -15,7 +13,7 @@
     "logs": { "enabled": true, "invocation_logs": false }
   },
   "assets": {
-    "directory": "./",
+    "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "404-page",

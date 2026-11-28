@@ -1,20 +1,27 @@
+---
+import RsvpSection from "./RsvpSection";
+import { GuestFaqItems, RsvpDeadlineFaq } from "./GuestFaq";
+import Countdown from "./Countdown";
+import HeaderControls from "./HeaderControls";
+import { identity } from "../data/identity";
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laura &amp; Dale — March 13, 2027</title>
-  <meta name="description" content="Laura and Dale are getting married on March 13, 2027 at the Joy Burns Center in Denver, Colorado. Find the schedule, travel details, and dress code here.">
+  <title>{identity.couple} — {identity.weddingDateLabel}</title>
+  <meta name="description" content={`${identity.shortCouple} are getting married on ${identity.weddingDateLabel} at the ${identity.venue} in Denver, Colorado. Find the schedule, travel details, and dress code here.`}>
   <meta name="theme-color" content="#FBF7EF">
-  <meta property="og:title" content="Laura &amp; Dale — March 13, 2027">
-  <meta property="og:description" content="Join us for a late-winter wedding at the Joy Burns Center in Denver.">
+  <meta property="og:title" content={`${identity.couple} — ${identity.weddingDateLabel}`}>
+  <meta property="og:description" content={`Join us for a late-winter wedding at the ${identity.venue} in Denver.`}>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://daleandlaura.wedding/">
   <meta property="og:image" content="https://daleandlaura.wedding/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Laura &amp; Dale — March 13, 2027, Joy Burns Center, Denver">
-  <script>
+  <meta property="og:image:alt" content={`${identity.couple} — ${identity.weddingDateLabel}, ${identity.venue}, Denver`}>
+  <script is:inline>
     try {
       if (localStorage.getItem("wedding-mode") === "dale") {
         document.documentElement.dataset.mode = "dale";
@@ -31,10 +38,10 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=20261128-cameos">
 </head>
 <body
-  data-wedding-date="2027-03-13T17:00:00-07:00"
-  data-couple="Laura &amp; Dale"
-  data-venue="Joy Burns Center"
-  data-location="2044 E. Evans Ave., Denver, CO 80208"
+  data-wedding-date={identity.weddingDate}
+  data-couple={identity.couple}
+  data-venue={identity.venue}
+  data-location={identity.address}
   data-rsvp-endpoint="">
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +73,7 @@
 
   <header class="site-header" id="top">
     <div class="nav-wrap">
-      <a class="brand" href="#top" aria-label="Laura and Dale — home">
+      <a class="brand" href="#top" aria-label={`${identity.shortCouple} — home`}>
         <span class="brand-mark">L<span class="brand-amp">&amp;</span>D</span>
       </a>
       <nav class="nav" id="primary-nav" aria-label="Primary">
@@ -77,19 +84,7 @@
         <a href="#faq">FAQ</a>
         <a class="btn btn--small" href="#rsvp" data-rsvp-only>RSVP</a>
       </nav>
-      <div class="header-actions">
-        <select class="mode-select" aria-label="Site mode" hidden>
-          <option value="laura">Laura mode</option>
-          <option value="dale">Dale mode</option>
-        </select>
-        <button class="motion-toggle" type="button" aria-label="Decorative motion" aria-pressed="false" hidden>
-          Motion <span aria-hidden="true">off</span>
-        </button>
-        <span id="motion-system-note" hidden>Off because your device requests reduced motion.</span>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <HeaderControls client:load />
     </div>
   </header>
 
@@ -103,17 +98,17 @@
         <div class="hero-copy">
           <img class="hero-motif" src="assets/img/pressed/daffodil.svg" alt="" aria-hidden="true" width="54" height="88">
           <p class="eyebrow">We&rsquo;re getting married!</p>
-          <h1 class="names" id="hero-title">Laura <span class="amp">&amp;</span> Dale</h1>
-          <p class="hero-date">Saturday, the thirteenth of March<br><span>two thousand twenty-seven</span></p>
+          <h1 class="names" id="hero-title">{identity.firstNames[0]} <span class="amp">&amp;</span> {identity.firstNames[1]}</h1>
+          <p class="hero-date">{identity.weddingDateWords[0]}<br><span>{identity.weddingDateWords[1]}</span></p>
           <p class="hero-place">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            Joy Burns Center <span class="sep">&middot;</span> Denver, Colorado
+            {identity.venue} <span class="sep">&middot;</span> {identity.location}
           </p>
           <div class="hero-actions">
             <a class="btn" href="#rsvp" data-rsvp-only>Kindly RSVP</a>
             <button class="btn btn--ghost" type="button" data-add-calendar>Add to calendar</button>
           </div>
-          <p class="hero-note" data-rsvp-only>Kindly reply by February 12, 2027</p>
+          <p class="hero-note" data-rsvp-only>Kindly reply by {identity.rsvpDeadline}</p>
         </div>
 
         <figure class="hero-art">
@@ -126,7 +121,7 @@
                 <path id="seal-path" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/>
               </defs>
               <text class="seal-text">
-                <textPath href="#seal-path">SAVE THE DATE &middot; MARCH 13, 2027 &middot; JOY BURNS CENTER &middot; </textPath>
+                <textPath href="#seal-path">SAVE THE DATE &middot; {identity.weddingDateLabel.toUpperCase()} &middot; {identity.venue.toUpperCase()} &middot; </textPath>
               </text>
               <g transform="translate(70 70)">
                 <circle r="17" fill="#F6D96C"/>
@@ -139,18 +134,7 @@
       </div>
     </section>
 
-    <section class="countdown-band" aria-label="Countdown to the wedding">
-      <div class="container countdown-inner">
-        <p class="countdown-label">Counting down to forever</p>
-        <div class="countdown" id="countdown">
-          <div class="countdown-item"><span data-days>000</span><small>Days</small></div>
-          <div class="countdown-item"><span data-hours>00</span><small>Hours</small></div>
-          <div class="countdown-item"><span data-minutes>00</span><small>Minutes</small></div>
-          <div class="countdown-item"><span data-seconds>00</span><small>Seconds</small></div>
-        </div>
-        <p class="visually-hidden">The wedding is on March 13, 2027 at the Joy Burns Center in Denver, Colorado.</p>
-      </div>
-    </section>
+    <Countdown client:load />
 
     <section class="section story" id="story">
       <div class="container split">
@@ -164,7 +148,7 @@
         <div class="story-copy">
           <p class="eyebrow" data-reveal>Our story</p>
           <h2 data-reveal>It began with a borrowed umbrella</h2>
-          <p class="lede" data-reveal>On a rainy afternoon, Laura ducked under the awning of a tiny bookshop. Dale was already there, pretending to read the same battered copy of <em>The Secret Garden</em>.</p>
+          <p class="lede" data-reveal>On a rainy afternoon, {identity.firstNames[0]} ducked under the awning of a tiny bookshop. {identity.firstNames[1]} was already there, pretending to read the same battered copy of <em>The Secret Garden</em>.</p>
           <p data-reveal>By the time the rain stopped, they had planned a walk, a coffee, and &mdash; though neither would admit it yet &mdash; a life. Six years, one scruffy terrier, and a thousand Sunday breakfasts later, we are ready to say yes in front of everyone we love.</p>
 
           <ol class="timeline" data-reveal>
@@ -181,7 +165,7 @@
             <li>
               <span class="tl-date">October 2025</span>
               <h3>The proposal</h3>
-              <p>On a hillside of late daffodils, Dale asked. Laura said yes before he finished.</p>
+              <p>On a hillside of late daffodils, {identity.firstNames[1]} asked. {identity.firstNames[0]} said yes before he finished.</p>
             </li>
             <li>
               <span class="tl-date">March 2027</span>
@@ -189,12 +173,12 @@
               <p>A warm room, a long table, and every person we love.</p>
             </li>
           </ol>
-          <p class="signature" data-reveal>Laura Landes &amp; Dale Race</p>
+          <p class="signature" data-reveal>{identity.firstNames[0]} Landes &amp; {identity.firstNames[1]} Race</p>
 
           <img class="story-motif" src="assets/img/pressed/books.svg" alt="" aria-hidden="true" width="132" height="113">
           <div class="bookplate" data-reveal>
             <p class="hand">Ex Libris</p>
-            <h3>Laura &amp; Dale</h3>
+            <h3>{identity.couple}</h3>
             <p>Denver &middot; 2027</p>
           </div>
         </div>
@@ -208,7 +192,7 @@
         <header class="section-head center" data-reveal>
           <p class="eyebrow">The day</p>
           <h2>A celebration in the ballroom</h2>
-          <p class="lede">Saturday, March 13, 2027 &middot; Joy Burns Center</p>
+          <p class="lede">Saturday, {identity.weddingDateLabel} &middot; {identity.venue}</p>
         </header>
 
         <div class="schedule">
@@ -246,15 +230,15 @@
       <div class="container">
         <header class="section-head" data-reveal>
           <p class="eyebrow">Venue &amp; travel</p>
-          <h2>Joy Burns Center</h2>
+          <h2>{identity.venue}</h2>
           <p class="lede">On Evans Avenue in Denver, with a dedicated garage steps from the doors.</p>
         </header>
 
         <div class="travel-grid">
           <article class="venue-card linen" data-reveal>
             <div class="venue-body">
-              <h3>Joy Burns Center</h3>
-              <address>2044 E. Evans Ave.<br>Denver, Colorado 80208</address>
+              <h3>{identity.venue}</h3>
+              <address>{identity.streetAddress}<br>{identity.cityAddress}</address>
               <a class="text-link" href="https://maps.google.com/?q=2044+E+Evans+Ave,+Denver,+CO+80208" target="_blank" rel="noopener">
                 Get directions
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -366,173 +350,51 @@
           <p class="eyebrow">Good to know</p>
           <h2>Questions, answered</h2>
           <p class="lede">A few things guests often ask. If yours isn&rsquo;t here, write to us &mdash; we&rsquo;d love to hear from you.</p>
-          <a class="text-link" href="mailto:hello@daleandlaura.wedding">hello@daleandlaura.wedding</a>
+          <a class="text-link" href={`mailto:${identity.contact}`}>{identity.contact}</a>
         </div>
 
         <div class="faq-list" data-reveal>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Can I bring a plus one?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1" aria-hidden="true"><div><p>Your invitation will name everyone we&rsquo;ve saved a seat for. If you&rsquo;re unsure, send us a note and we&rsquo;ll sort it out.</p></div></div>
+          <GuestFaqItems client:load position="before" />
+          <div data-rsvp-only>
+            <RsvpDeadlineFaq client:load />
           </div>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Are children welcome?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2" aria-hidden="true"><div><p>[FILL: kids policy]</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What should I wear?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3" aria-hidden="true"><div><p>Cocktail formal: soft florals, warm tones, and something you can dance in. Everything is indoors, so leave the snow boots at home.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Is there parking?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4" aria-hidden="true"><div><p>Yes &mdash; the venue has a dedicated parking garage a short walk from the entrance.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Will the ceremony be outdoors?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true"><div><p>No. The ceremony, cocktails and dinner are all indoors, in the Tuscan Ballroom and the Hamill Atrium.</p></div></div>
-          </div>
-          <div class="faq-item" data-rsvp-only>
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">When is the RSVP deadline?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6" aria-hidden="true"><div><p>Kindly reply by February 12, 2027. You can RSVP right here on this page &mdash; it takes about a minute.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Can I take photos?<span class="faq-icon" aria-hidden="true"></span></button></h3>
-            <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7" aria-hidden="true"><div><p>Please keep phones and cameras away during the ceremony. After that, snap away &mdash; the shared album is where they all come together.</p></div></div>
-          </div>
+          <GuestFaqItems client:load position="after" />
         </div>
       </div>
     </section>
 
-    <section class="section section--sage rsvp" id="rsvp" data-rsvp-only>
-      <img class="sprig sprig--rsvp" src="assets/img/corner-sprig.svg" alt="" aria-hidden="true">
-      <div class="container rsvp-layout">
-        <div class="rsvp-intro" data-reveal>
-          <p class="eyebrow">RSVP</p>
-          <h2>Will you join us?</h2>
-          <p class="lede">We can&rsquo;t wait to celebrate with you. Kindly reply by February 12, 2027 so we can save your seat at the table.</p>
-          <div class="rsvp-deadline">
-            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-            <div>
-              <strong>Kindly reply by February 12, 2027</strong>
-              <span>One reply per invitation, please</span>
-            </div>
-          </div>
-          <p class="rsvp-contact">Questions? Write to <a href="mailto:hello@daleandlaura.wedding">hello@daleandlaura.wedding</a>.</p>
-        </div>
-
-        <div class="rsvp-card gilt" data-reveal>
-          <form class="rsvp-form" id="rsvp-form" novalidate>
-            <div class="form-head">
-              <p class="eyebrow">Your reply</p>
-              <h3>We&rsquo;d love to know</h3>
-            </div>
-            <p class="form-saved" id="rsvp-saved" hidden></p>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="rsvp-name">Full name</label>
-                <input id="rsvp-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-                <p class="field-error" id="err-name" hidden></p>
-              </div>
-              <div class="field">
-                <label for="rsvp-email">Email</label>
-                <input id="rsvp-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
-                <p class="field-error" id="err-email" hidden></p>
-              </div>
-
-              <fieldset class="field field--full">
-                <legend>Will you be joining us?</legend>
-                <div class="choice-grid">
-                  <label class="choice">
-                    <input type="radio" name="attending" value="yes">
-                    <span class="choice-box">
-                      <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
-                      <span><strong>Joyfully accepts</strong><small>I&rsquo;ll be there with bells on</small></span>
-                    </span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="attending" value="no">
-                    <span class="choice-box">
-                      <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
-                      <span><strong>Regretfully declines</strong><small>I&rsquo;ll be there in spirit</small></span>
-                    </span>
-                  </label>
-                </div>
-                <p class="field-error" id="err-attending" hidden></p>
-              </fieldset>
-
-              <div class="field" data-when-attending>
-                <label for="rsvp-guests">Number of guests</label>
-                <select id="rsvp-guests" name="guests">
-                  <option value="1">Just me</option>
-                  <option value="2">2 guests</option>
-                  <option value="3">3 guests</option>
-                  <option value="4">4 guests</option>
-                </select>
-              </div>
-
-              <div class="field" data-when-attending>
-                <label for="rsvp-dietary">Dietary needs <span>(optional)</span></label>
-                <input id="rsvp-dietary" name="dietary" type="text" placeholder="Allergies, vegetarian, etc.">
-              </div>
-
-              <div class="field field--full" data-when-attending>
-                <label for="rsvp-song">A song that will get you dancing <span>(optional)</span></label>
-                <input id="rsvp-song" name="song" type="text" placeholder="Artist &amp; title">
-              </div>
-
-              <div class="field field--full">
-                <label for="rsvp-message">A note for the couple <span>(optional)</span></label>
-                <textarea id="rsvp-message" name="message" rows="3" placeholder="Anything you&rsquo;d like us to know"></textarea>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button class="btn" type="submit" disabled>
-                <span data-submit-label>Send my reply</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </button>
-              <p class="form-privacy">Your details are only used for our wedding planning.</p>
-              <noscript><p class="form-privacy">Enable JavaScript to use this demo form.</p></noscript>
-            </div>
-            <p class="form-error" id="rsvp-form-error" role="alert" hidden></p>
-          </form>
-
-          <div class="rsvp-success" id="rsvp-success" hidden aria-live="polite">
-            <span class="success-flower" aria-hidden="true">
-              <svg viewBox="0 0 100 100">
-                <g fill="#F6D96C">
-                  <ellipse cx="50" cy="32" rx="11" ry="18"/>
-                  <ellipse cx="50" cy="32" rx="11" ry="18" transform="rotate(60 50 52)"/>
-                  <ellipse cx="50" cy="32" rx="11" ry="18" transform="rotate(120 50 52)"/>
-                  <ellipse cx="50" cy="32" rx="11" ry="18" transform="rotate(180 50 52)"/>
-                  <ellipse cx="50" cy="32" rx="11" ry="18" transform="rotate(240 50 52)"/>
-                  <ellipse cx="50" cy="32" rx="11" ry="18" transform="rotate(300 50 52)"/>
-                </g>
-                <circle cx="50" cy="52" r="13" fill="#F2C14E"/>
-                <circle cx="50" cy="52" r="6" fill="#E9A63C"/>
-              </svg>
-            </span>
-            <p class="eyebrow">Reply received</p>
-            <h3>Thank you, <span data-success-name></span>!</h3>
-            <p data-success-message></p>
-            <dl class="success-summary" data-success-summary></dl>
-            <div class="success-actions">
-              <button class="btn btn--ghost" type="button" data-add-calendar>Add to calendar</button>
-              <button class="btn btn--text" type="button" data-edit-rsvp>Edit my reply</button>
-            </div>
-            <p class="demo-note" id="rsvp-demo-note" hidden>Demo mode: this reply is saved in this browser only. Connect a form endpoint to collect responses.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div data-rsvp-only>
+      <RsvpSection client:load />
+      <script is:inline>
+        (() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem("amelia-james-rsvp-2027"));
+            if (!saved || typeof saved !== "object") return;
+            const form = document.querySelector("#rsvp-form");
+            if (!form) return;
+            for (const key of ["name", "email", "guests", "dietary", "song", "message"]) {
+              const field = form.elements.namedItem(key);
+              if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
+                field.value = saved[key] || field.value;
+              }
+            }
+            form.querySelectorAll('input[name="attending"]').forEach((input) => {
+              input.checked = input.value === saved.attending;
+            });
+          } catch {
+            // Invalid or unavailable storage falls back to the empty demo form.
+          }
+        })();
+      </script>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="footer-mono">L<span>&amp;</span>D</span>
-        <p class="footer-names">Laura &amp; Dale</p>
-        <p class="footer-date">March 13, 2027 &middot; Joy Burns Center</p>
+        <p class="footer-names">{identity.couple}</p>
+        <p class="footer-date">{identity.weddingDateLabel} &middot; {identity.venue}</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#story">Our Story</a>
@@ -550,6 +412,8 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="assets/js/main.js?v=20261128-cameos-2" defer></script>
+  <script>
+    import "../scripts/guest";
+  </script>
 </body>
 </html>

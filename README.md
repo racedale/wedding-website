@@ -2,9 +2,9 @@
 
 A single-page wedding website in the **Paper & Petals** direction: daffodils, soft pastels, gilt paper rules, pressed petals, fine serifs, hand-drawn botanical illustrations, and a torn paper edge.
 
-Built with plain HTML, CSS, and JavaScript. No build step, framework, or runtime npm packages. A Cloudflare Worker controls RSVP availability.
+Built with Astro, TypeScript, and focused React islands. Astro emits complete static HTML; React hydrates only interactive regions. A Cloudflare Worker controls RSVP availability.
 
-![Style](https://img.shields.io/badge/style-paper%20%26%20petals-E98C7B) ![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-56705F)
+![Style](https://img.shields.io/badge/style-paper%20%26%20petals-E98C7B) ![Stack](https://img.shields.io/badge/stack-Astro%20%2B%20React%20%2B%20TS-56705F)
 
 ---
 
@@ -32,12 +32,13 @@ Use Node.js 22+ and Wrangler to preview the guest-facing site with the same RSVP
 
 ```bash
 npm ci
+npm run build
 npx wrangler dev --port 4173
 ```
 
 Open <http://localhost:4173>. RSVP is hidden until you seed and turn on the flag in the local store (see below). Do not use a plain static server to verify RSVP availability: it serves the source HTML without applying the Worker gate.
 
-The deployment has no build step or runtime npm dependencies. For local checks, run `npx playwright install chromium` once and then `npm test`. To use an already installed Google Chrome, run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm test` instead.
+For local checks, run `npx playwright install chromium` once and then `npm test`. The test command rebuilds first, then exercises `dist/` through the Worker. To use an already installed Google Chrome, run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm test` instead.
 
 ---
 
@@ -45,14 +46,19 @@ The deployment has no build step or runtime npm dependencies. For local checks, 
 
 ```
 wedding-website/
-├── index.html                  # The guest-facing site and icon sprite
-├── assets/
+├── src/
+│   ├── pages/
+│   │   ├── index.astro         # Thin guest-facing page composition
+│   │   └── style-guide.astro   # Thin rendered guide composition
+│   ├── components/             # Typed React UI and interactive islands
+│   ├── data/identity.ts        # Canonical identity and guide data
+│   ├── scripts/guest.ts        # Reveal, calendar, and toast behavior
+│   └── worker.js               # Canonical redirect and Flagship RSVP gate
+├── public/
 │   ├── css/
 │   │   ├── styles.css          # Site tokens, components, paper gestures, responsive rules
 │   │   ├── combined-guide.css  # "Paper & petals" guide styles (guide page only)
 │   │   └── hobbit-guide.css    # Archived "handmade spring" guide styles
-│   ├── js/
-│   │   └── main.js             # Countdown, nav, FAQ, RSVP, calendar, decorative motion
 │   └── img/
 │       ├── garden-arch.svg     # Hero illustration
 │       ├── bouquet.svg         # Our Story illustration
@@ -67,14 +73,15 @@ wedding-website/
 │           ├── bee.svg         # Deliberately unused
 │           ├── petal-band.svg  # Seamless pressed-petal band
 │           └── honeycomb.svg   # Archived handmade guide only
-├── style-guide.html            # "Paper & petals" rendered guide
-├── STYLE-GUIDE.md              # "Paper & petals" written system
+│   ├── STYLE-GUIDE.md          # "Paper & petals" written system
+│   ├── 404.html                # Branded static 404
+│   └── _headers                # Deployment security and cache headers
+├── dist/                       # Build-only deployable artifact (generated)
+├── astro.config.mjs
+├── tsconfig.json
 ├── GLOSSARY.md                 # Project vocabulary
 ├── docs/adr/                   # Architecture decisions
 ├── wrangler.jsonc              # Cloudflare Workers config: assets, route, compat date
-├── .assetsignore               # What deploys — repo root is the asset directory
-├── src/
-│   └── worker.js               # Canonical redirect and Flagship RSVP gate
 ├── test/                       # Worker HTTP and browser behavior checks
 └── README.md
 ```
@@ -85,7 +92,7 @@ wedding-website/
 
 The active direction is **Paper & Petals**: the clean spring palette, typography and motion, printed on handmade paper.
 
-- **[`STYLE-GUIDE.md`](STYLE-GUIDE.md)** — palette, typography, paper gestures, motifs, components, motion, voice.
+- **[`STYLE-GUIDE.md`](public/STYLE-GUIDE.md)** — palette, typography, paper gestures, motifs, components, motion, voice.
 - **[`style-guide.html`](style-guide.html)** — the same direction rendered live.
 
 The guide and the site share one identity: **Laura & Dale** at the **Joy Burns Center**, March 13, 2027. The guide ships alongside the site but is never linked from it.
@@ -106,7 +113,7 @@ Open the rendered guide while the server is running:
 
 The page is written for **Laura & Dale**, a placeholder couple, at the **Joy Burns Center**, 2044 E. Evans Ave., Denver, CO 80208, on **March 13, 2027**.
 
-The machine-readable values live on the `<body>` tag in `index.html`:
+The canonical values live in [`src/data/identity.ts`](src/data/identity.ts), and the guest page emits them on the `<body>`:
 
 ```html
 <body
@@ -123,26 +130,26 @@ These drive the countdown, the calendar file, and the RSVP summary. Keep the dat
 
 The site is published at **`https://daleandlaura.wedding`**. Note that the domain puts Dale first while the display name and monogram stay Laura-first; that is deliberate, not a typo.
 
-The visible copy is spread across `index.html`:
+The visible guest copy is composed by `src/pages/index.astro` and the React components:
 
 | What | Where |
 | --- | --- |
-| Page title and meta description | `<head>` |
+| Page title and meta description | `src/pages/index.astro` `<head>` |
 | Monogram `L&D` | `.brand-mark` and `.footer-mono` |
 | Names, date and venue | `.hero` and `.seal` |
-| Countdown label | `.countdown-band` |
+| Countdown label | `Countdown.tsx` |
 | Story, timeline, signature, bookplate | `#story` |
 | Schedule and dress-code note | `#day` |
 | Venue, address, travel | `#travel` |
 | Dress code and photo QR | `#details` |
 | Registry | `#registry` |
-| FAQ | `#faq` |
-| RSVP intro and deadline | `#rsvp` |
+| FAQ | `GuestFaq.tsx` |
+| RSVP intro and form | `RsvpSection.tsx` |
 | Footer | `.site-footer` |
 
-Also update the email address `hello@daleandlaura.wedding`. It appears twice in `index.html` and once as a fallback message in `assets/js/main.js`.
+Also update the email address in the typed Identity source. The RSVP error fallback intentionally preserves the same address.
 
-For the favicon, edit the letters in `assets/img/favicon.svg`. For the social preview, edit `assets/img/og-card.svg` and re-export the PNG.
+For the favicon, edit the letters in `public/assets/img/favicon.svg`. For the social preview, edit `public/assets/img/og-card.svg` and re-export the PNG.
 
 ### 2. Copy still to be supplied
 
@@ -158,7 +165,7 @@ The story milestones, drive and transit times, and Registry descriptions are inv
 
 ### 3. Colours and type
 
-All design tokens are at the top of `assets/css/styles.css`:
+All design tokens are at the top of `public/assets/css/styles.css`:
 
 ```css
 :root {
@@ -183,7 +190,7 @@ The header's **Motion** switch turns off cameos, falling petals or snowflakes, e
 
 The orange-and-white cat and blue merle dog are the intentional exception to botanical-only ornament, not section motifs. The site picks a scene at random after 30–60 seconds. Its 7.2-second crossing starts once the artwork loads. If the image fails to load or the crossing ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
 
-To add another scene, put its SVG in [`assets/img/cameos/`](assets/img/cameos/) and add its basename to `cameoScenes` in [`main.js`](assets/js/main.js). All scenes share one scheduler.
+To add another scene, put its SVG in [`public/assets/img/cameos/`](public/assets/img/cameos/) and add its basename to the scene selection in [`HeaderControls.tsx`](src/components/HeaderControls.tsx). All scenes share one scheduler.
 
 ### 4. Illustrations and photos
 
@@ -224,33 +231,37 @@ The registry cards currently show a “Registry opening soon” pill instead of 
 
 ### 7. Add to calendar
 
-The “Add to calendar” buttons generate an `.ics` file from `data-wedding-date`, `data-couple`, `data-venue`, and `data-location`. Change the body attributes and the file updates automatically. The event assumes a six-hour reception; adjust `6 * 60 * 60 * 1000` in `main.js` if you need a different duration.
+The “Add to calendar” buttons generate an `.ics` file from the body data emitted from the typed Identity source. The event assumes a six-hour reception; adjust `6 * 60 * 60 * 1000` in [`src/scripts/guest.ts`](src/scripts/guest.ts) if you need a different duration.
 
 ---
 
 ## Deploy
 
-The site is hosted on **Cloudflare Workers static assets** at `https://daleandlaura.wedding`. There is no build step: the repository root is the asset directory.
+The site is hosted on **Cloudflare Workers static assets** at `https://daleandlaura.wedding`. Astro generates the explicit deployable directory `dist/`.
 
 ```bash
+npm run build
+VISUAL_BASELINE_REF=<known-good-commit-or-tag> npm run visual:parity
 npx wrangler deploy --dry-run
 npx wrangler deploy
 ```
 
+The visual runner compares the guest page in both modes and the rendered guide at 390×844 and 1280×800, plus no-JavaScript and print output. A candidate cannot cut over until every comparison is at or below 0.5% changed pixels, the full test suite is green, and the exact previous Worker/configuration plus static asset set are retained together for rollback.
+
 [`wrangler.jsonc`](wrangler.jsonc) pins the asset directory, the `ASSETS` and Flagship bindings, the `compatibility_date`, the apex and `www` custom-domain routes, branded 404 handling, and Worker-first routing. The Worker redirects `www` to the HTTPS apex, gates RSVP in the guest-facing HTML, and preserves `/api/*` as an explicit `no-store` 404.
 
-**What ships is decided by [`.assetsignore`](.assetsignore)**, which is load-bearing. The repository root is public by default, so anything not matched there is uploaded. It currently keeps these off the internet:
+**What ships is explicit:** Wrangler uploads only `dist/`, which Astro assembles from page source and `public/`. It excludes:
 
 - `archive/` — the retired Amelia & James specimen and the superseded style guides
-- `.scratch/`, `docs/`, `src/`, `test/` — planning, decisions, Worker code, and checks
+- `.scratch/`, `docs/`, source under `src/`, and `test/` — planning, decisions, source, Worker code, and checks
 - `README.md`, `GLOSSARY.md`, `AGENTS.md` — repo documentation
 - Local credentials and tool state, including `.env*`, `.dev.vars*`, and `.wrangler/`
 
-`style-guide.html` and `STYLE-GUIDE.md` do ship: the design guide is reachable but never linked from the page. Add a new directory to the repo and you must decide, each time, whether it is public.
+`style-guide.html` and `STYLE-GUIDE.md` do ship: the design guide is reachable but never linked from the page. Only files intentionally placed in `public/` or generated by Astro can enter the release artifact.
 
 [`.gitignore`](.gitignore) separately keeps local planning (`.scratch/`), retired drafts (`archive/`), dependencies, and credentials out of Git. Keep API tokens in your environment or a local ignored file. The Flagship app ID in [`wrangler.jsonc`](wrangler.jsonc) identifies the app; it is not a token.
 
-[`_headers`](_headers) supplies baseline security and cache headers for static assets. [`404.html`](404.html) is the branded response for unknown static paths.
+[`public/_headers`](public/_headers) supplies baseline security and cache headers for static assets. [`public/404.html`](public/404.html) is the branded response for unknown static paths.
 
 After deployment, verify the apex page and public design guide, the permanent `www` redirect, static and API 404s, headers, and excluded paths. To recover a failed Worker version, list deployments and use `npx wrangler rollback <version-id>`, then repeat those smoke checks.
 

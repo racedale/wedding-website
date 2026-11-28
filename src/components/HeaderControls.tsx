@@ -1,0 +1,261 @@
+import type { ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import { identity } from "../data/identity";
+
+const particleColors = ["#F6D98A", "#F5C6D0", "#F3D9B8", "#E9B7C2", "#FBEBC4"];
+
+type Cameo = {
+  layer: HTMLDivElement;
+  artwork: HTMLImageElement;
+  animation: Animation | null;
+};
+
+export default function HeaderControls() {
+  const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<"laura" | "dale">("laura");
+  const [motionOff, setMotionOff] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const toastTimerRef = useRef<number | undefined>(undefined);
+  const toastHideTimerRef = useRef<number | undefined>(undefined);
+  const canAnimate = ready && !motionOff && !reducedMotion;
+
+  const showToast = (message: string) => {
+    const toast = document.querySelector<HTMLElement>("#toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    window.clearTimeout(toastTimerRef.current);
+    window.clearTimeout(toastHideTimerRef.current);
+    window.requestAnimationFrame(() => toast.classList.add("is-visible"));
+    toastTimerRef.current = window.setTimeout(() => {
+      toast.classList.remove("is-visible");
+      toastHideTimerRef.current = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 300);
+    }, 2200);
+  };
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const nav = document.querySelector<HTMLElement>("#primary-nav");
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setMode(root.dataset.mode === "dale" ? "dale" : "laura");
+    setReducedMotion(preference.matches);
+    setReady(true);
+
+    const handleScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+    const closeMenu = () => setMenuOpen(false);
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 900) closeMenu();
+    };
+    const handlePreference = () => setReducedMotion(preference.matches);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("keydown", handleKeydown);
+    window.addEventListener("resize", handleResize);
+    preference.addEventListener("change", handlePreference);
+
+    const navLinks = Array.from(nav?.querySelectorAll<HTMLAnchorElement>("a[href^='#']") ?? []);
+    navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+    const sections = navLinks
+      .map((link) => document.querySelector<HTMLElement>(link.getAttribute("href") ?? ""))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const spy = "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+              });
+            });
+          },
+          { rootMargin: "-42% 0px -52% 0px", threshold: 0 },
+        )
+      : null;
+    sections.forEach((section) => spy?.observe(section));
+
+    return () => {
+      body.classList.remove("nav-open");
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("keydown", handleKeydown);
+      window.removeEventListener("resize", handleResize);
+      preference.removeEventListener("change", handlePreference);
+      navLinks.forEach((link) => link.removeEventListener("click", closeMenu));
+      spy?.disconnect();
+      window.clearTimeout(toastTimerRef.current);
+      window.clearTimeout(toastHideTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("nav-open", menuOpen);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.mode = mode;
+    const field = document.querySelector<HTMLElement>(".petals");
+    field?.replaceChildren();
+    if (!field || !canAnimate) return;
+    const snow = mode === "dale";
+    for (let index = 0; index < 14; index += 1) {
+      const particle = document.createElement("span");
+      particle.className = snow ? "snowflake" : "petal";
+      particle.style.setProperty("--x", `${Math.random() * 100}%`);
+      particle.style.setProperty("--delay", `${-Math.random() * 22}s`);
+      particle.style.setProperty("--dur", `${15 + Math.random() * 14}s`);
+      particle.style.setProperty("--drift", `${Math.random() * 90 - 45}px`);
+      const size = 7 + Math.random() * 5;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${snow ? size : 10 + Math.random() * 6}px`;
+      particle.style.opacity = `${(snow ? 0.55 : 0.35) + Math.random() * 0.35}`;
+      if (!snow) particle.style.background = particleColors[index % particleColors.length];
+      field.appendChild(particle);
+    }
+    return () => field.replaceChildren();
+  }, [canAnimate, mode]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute("data-motion-off", !canAnimate);
+  }, [canAnimate]);
+
+  useEffect(() => {
+    if (!canAnimate) return;
+    let cameoTimer: number | undefined;
+    let activeCameo: Cameo | undefined;
+
+    const removeCameo = () => {
+      if (!activeCameo) return;
+      const cameo = activeCameo;
+      activeCameo = undefined;
+      cameo.artwork.onload = null;
+      cameo.artwork.onerror = null;
+      if (cameo.animation) {
+        cameo.animation.onfinish = null;
+        cameo.animation.oncancel = null;
+        cameo.animation.cancel();
+      }
+      cameo.layer.remove();
+    };
+
+    const syncCameos = () => {
+      if (document.hidden || !canAnimate) {
+        window.clearTimeout(cameoTimer);
+        cameoTimer = undefined;
+        removeCameo();
+        return;
+      }
+      if (cameoTimer !== undefined || activeCameo) return;
+      cameoTimer = window.setTimeout(startCameo, 30_000 + Math.floor(Math.random() * 30_001));
+    };
+
+    const startCameo = () => {
+      cameoTimer = undefined;
+      if (document.hidden || !canAnimate) return;
+      const scene = Math.random() < 0.5 ? "cat" : "dog";
+      const layer = document.createElement("div");
+      layer.className = "cameo";
+      layer.setAttribute("aria-hidden", "true");
+      const artwork = new Image(200, 112);
+      artwork.alt = "";
+      layer.appendChild(artwork);
+      const cameo: Cameo = { layer, artwork, animation: null };
+      activeCameo = cameo;
+
+      const finish = () => {
+        removeCameo();
+        syncCameos();
+      };
+      artwork.onload = () => {
+        if (document.hidden || !canAnimate) {
+          finish();
+          return;
+        }
+        document.body.appendChild(layer);
+        cameo.animation = artwork.animate(
+          [
+            { transform: "translateX(-110%)" },
+            { transform: "translateX(calc(100vw + 10%))" },
+          ],
+          { duration: 7200, fill: "both" },
+        );
+        cameo.animation.onfinish = finish;
+        cameo.animation.oncancel = finish;
+      };
+      artwork.onerror = () => {
+        console.warn(`Could not load the ${scene} cameo.`);
+        finish();
+      };
+      artwork.src = `assets/img/cameos/${scene}.svg`;
+    };
+
+    document.addEventListener("visibilitychange", syncCameos);
+    syncCameos();
+    return () => {
+      window.clearTimeout(cameoTimer);
+      document.removeEventListener("visibilitychange", syncCameos);
+      removeCameo();
+    };
+  }, [canAnimate]);
+
+  const changeMode = (event: ChangeEvent<HTMLSelectElement>) => {
+    const next = event.target.value === "dale" ? "dale" : "laura";
+    setMode(next);
+    document.documentElement.dataset.mode = next;
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--ivory").trim();
+    try {
+      window.localStorage.setItem("wedding-mode", next);
+    } catch {
+      showToast("Site mode changed, but this browser couldn't save your choice.");
+    }
+  };
+
+  const toggleMotion = () => {
+    if (reducedMotion) return;
+    setMotionOff((current) => !current);
+  };
+
+  return (
+    <div className="header-actions" ref={controlsRef}>
+      <select className="mode-select" aria-label="Site mode" value={mode} onChange={changeMode} hidden={!ready}>
+        <option value="laura">{identity.firstNames[0]} mode</option>
+        <option value="dale">{identity.firstNames[1]} mode</option>
+      </select>
+      <button
+        className="motion-toggle"
+        type="button"
+        aria-label="Decorative motion"
+        aria-pressed={canAnimate}
+        aria-disabled={reducedMotion || undefined}
+        aria-describedby={reducedMotion ? "motion-system-note" : undefined}
+        hidden={!ready}
+        onClick={toggleMotion}
+      >
+        Motion <span aria-hidden="true">{canAnimate ? "on" : "off"}</span>
+      </button>
+      <span id="motion-system-note" hidden={!reducedMotion}>
+        Off because your device requests reduced motion.
+      </span>
+      <button
+        className="nav-toggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-nav"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen((current) => !current)}
+      >
+        <span /><span /><span />
+      </button>
+    </div>
+  );
+}

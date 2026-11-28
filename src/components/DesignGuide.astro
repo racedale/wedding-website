@@ -1,10 +1,16 @@
+---
+import GuideInteractions from "./GuideInteractions";
+import { identity } from "../data/identity";
+import ColorSwatchGrid from "./ColorSwatchGrid";
+import { accentColors, daleColors, groundColors } from "../data/guide-colors";
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper &amp; Petals — Combined Style Guide</title>
-<meta name="description" content="The unified Laura &amp; Dale design system: the clean spring palette, typography and motion, printed on handmade paper with refined botanical motifs.">
+<meta name="description" content={`The unified ${identity.couple} design system: the clean spring palette, typography and motion, printed on handmade paper with refined botanical motifs.`}>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,104 +101,17 @@
         </div>
 
         <p class="subhead">Grounds &amp; ink</p>
-        <div class="color-grid color-grid--grounds">
-          <button class="color" type="button" data-name="Ivory" data-hex="#FBF7EF">
-            <span class="color-chip" style="--chip:#FBF7EF"></span>
-            <span class="color-body"><strong>Ivory</strong><code>#FBF7EF</code><small>Page background</small></span>
-          </button>
-          <button class="color" type="button" data-name="Cream" data-hex="#F6EEDF">
-            <span class="color-chip" style="--chip:#F6EEDF"></span>
-            <span class="color-body"><strong>Cream</strong><code>#F6EEDF</code><small>Alternating band</small></span>
-          </button>
-          <button class="color" type="button" data-name="Paper" data-hex="#FFFDF8">
-            <span class="color-chip" style="--chip:#FFFDF8"></span>
-            <span class="color-body"><strong>Paper</strong><code>#FFFDF8</code><small>Cards &amp; forms</small></span>
-          </button>
-          <button class="color" type="button" data-name="Ink" data-hex="#3C4436">
-            <span class="color-chip" style="--chip:#3C4436"></span>
-            <span class="color-body"><strong>Ink</strong><code>#3C4436</code><small>Headings, body</small></span>
-          </button>
-          <button class="color" type="button" data-name="Ink soft" data-hex="#666D5B">
-            <span class="color-chip" style="--chip:#666D5B"></span>
-            <span class="color-body"><strong>Ink soft</strong><code>#666D5B</code><small>Secondary copy</small></span>
-          </button>
-          <button class="color" type="button" data-name="Fern deep" data-hex="#56705F">
-            <span class="color-chip" style="--chip:#56705F"></span>
-            <span class="color-body"><strong>Fern deep</strong><code>#56705F</code><small>Buttons, footer</small></span>
-          </button>
-        </div>
+        <ColorSwatchGrid colors={groundColors} />
 
         <p class="subhead">Spring accents</p>
-        <div class="color-grid color-grid--accents">
-          <button class="color" type="button" data-name="Peach" data-hex="#F6D3B4">
-            <span class="color-chip" style="--chip:#F6D3B4"></span>
-            <span class="color-body"><strong>Peach</strong><code>#F6D3B4</code><small>Warm fill</small></span>
-          </button>
-          <button class="color" type="button" data-name="Buttercup" data-hex="#F7E08A">
-            <span class="color-chip" style="--chip:#F7E08A"></span>
-            <span class="color-body"><strong>Buttercup</strong><code>#F7E08A</code><small>Daffodil petals</small></span>
-          </button>
-          <button class="color" type="button" data-name="Coral" data-hex="#E98C7B">
-            <span class="color-chip" style="--chip:#E98C7B"></span>
-            <span class="color-body"><strong>Coral</strong><code>#E98C7B</code><small>Punctuation</small></span>
-          </button>
-          <button class="color" type="button" data-name="Blossom" data-hex="#F5C6D0">
-            <span class="color-chip" style="--chip:#F5C6D0"></span>
-            <span class="color-body"><strong>Blossom</strong><code>#F5C6D0</code><small>Blush, selection</small></span>
-          </button>
-          <button class="color" type="button" data-name="Lilac" data-hex="#CDBBE3">
-            <span class="color-chip" style="--chip:#CDBBE3"></span>
-            <span class="color-body"><strong>Lilac</strong><code>#CDBBE3</code><small>Bookcloth</small></span>
-          </button>
-          <button class="color" type="button" data-name="Seaspray" data-hex="#BFE0DC">
-            <span class="color-chip" style="--chip:#BFE0DC"></span>
-            <span class="color-body"><strong>Seaspray</strong><code>#BFE0DC</code><small>Cool accent</small></span>
-          </button>
-          <button class="color" type="button" data-name="Fern" data-hex="#6E8E78">
-            <span class="color-chip" style="--chip:#6E8E78"></span>
-            <span class="color-body"><strong>Fern</strong><code>#6E8E78</code><small>Icons, focus</small></span>
-          </button>
-          <button class="color" type="button" data-name="Rose ink" data-hex="#9A4F57">
-            <span class="color-chip" style="--chip:#9A4F57"></span>
-            <span class="color-body"><strong>Rose ink</strong><code>#9A4F57</code><small>Eyebrows, links</small></span>
-          </button>
-          <button class="color" type="button" data-name="Gold" data-hex="#C9A45C">
-            <span class="color-chip" style="--chip:#C9A45C"></span>
-            <span class="color-body"><strong>Gold</strong><code>#C9A45C</code><small>Hairlines, gilt rule</small></span>
-          </button>
-        </div>
+        <ColorSwatchGrid colors={accentColors} className="color-grid color-grid--accents" />
 
         <p class="subhead">Rules</p>
         <p class="lede" style="max-width:58ch">No brown. Bark was retired with the alternate direction. Pastels stay on surfaces, body copy is ink on ivory or paper, and rose ink is the only accent safe for small text.</p>
 
         <p class="subhead">Dale mode</p>
         <p class="lede" style="max-width:58ch">The guest-facing site defaults to Laura mode and remembers an explicit choice. Dale mode brings dark slate paper and light ink to the same typography and paper gestures.</p>
-        <div class="color-grid color-grid--grounds">
-          <button class="color" type="button" data-name="Night slate" data-hex="#171D29">
-            <span class="color-chip" style="--chip:#171D29"></span>
-            <span class="color-body"><strong>Night slate</strong><code>#171D29</code><small>Page and navigation</small></span>
-          </button>
-          <button class="color" type="button" data-name="Slate paper" data-hex="#252E3D">
-            <span class="color-chip" style="--chip:#252E3D"></span>
-            <span class="color-body"><strong>Slate paper</strong><code>#252E3D</code><small>Cards and form surrounds</small></span>
-          </button>
-          <button class="color" type="button" data-name="Frost ink" data-hex="#F4F2EF">
-            <span class="color-chip" style="--chip:#F4F2EF"></span>
-            <span class="color-body"><strong>Frost ink</strong><code>#F4F2EF</code><small>Headings and body</small></span>
-          </button>
-          <button class="color" type="button" data-name="Mist ink" data-hex="#C5CEDC">
-            <span class="color-chip" style="--chip:#C5CEDC"></span>
-            <span class="color-body"><strong>Mist ink</strong><code>#C5CEDC</code><small>Secondary copy</small></span>
-          </button>
-          <button class="color" type="button" data-name="Winter rose" data-hex="#F1AEBF">
-            <span class="color-chip" style="--chip:#F1AEBF"></span>
-            <span class="color-body"><strong>Winter rose</strong><code>#F1AEBF</code><small>Links, eyebrows and focus</small></span>
-          </button>
-          <button class="color" type="button" data-name="Pale fern" data-hex="#A9CFC0">
-            <span class="color-chip" style="--chip:#A9CFC0"></span>
-            <span class="color-body"><strong>Pale fern</strong><code>#A9CFC0</code><small>Primary controls</small></span>
-          </button>
-        </div>
+        <ColorSwatchGrid colors={daleColors} />
       </div>
     </section>
 
@@ -205,7 +124,7 @@
 
       <div class="specimen">
         <div class="specimen-label">Display<code>Cormorant Garamond</code></div>
-        <div class="spec-display">Joy Burns Center</div>
+        <div class="spec-display">{identity.venue}</div>
       </div>
       <div class="specimen">
         <div class="specimen-label">Section heading<code>clamp(2.1rem, 4vw, 3.1rem)</code></div>
@@ -236,9 +155,9 @@
         <article class="paper-card deckle" data-reveal>
           <p class="eyebrow">The invitation block</p>
           <h3 style="font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;margin-top:.5rem">Together with their families</h3>
-          <p style="font-family:var(--serif);font-size:2.1rem;line-height:1.1;color:var(--ink);margin:.3rem 0">Laura <span style="font-family:var(--script);color:var(--rose-ink)">&amp;</span> Dale</p>
+          <p style="font-family:var(--serif);font-size:2.1rem;line-height:1.1;color:var(--ink);margin:.3rem 0">{identity.firstNames[0]} <span style="font-family:var(--script);color:var(--rose-ink)">&amp;</span> {identity.firstNames[1]}</p>
           <p style="font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.6rem">April the seventeenth, two thousand twenty-seven</p>
-          <p class="note">Joy Burns Center, Denver</p>
+          <p class="note">{identity.venue}, Denver</p>
         </article>
 
         <article class="paper-card" data-reveal>
@@ -325,7 +244,7 @@
       <div style="margin-top:2.2rem" data-reveal>
         <div class="bookplate">
           <p class="hand" style="margin:0">Ex Libris</p>
-          <h3>Laura &amp; Dale</h3>
+          <h3>{identity.couple}</h3>
           <p>Denver · 2027</p>
         </div>
         <p class="lede" style="text-align:center;max-width:44ch;margin:1rem auto 0;font-size:1rem">One bookplate, once — on the story or registry section. It is a stamp, not a pattern.</p>
@@ -514,122 +433,6 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script>
-(() => {
-  "use strict";
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-
-  /* Toast -------------------------------------------------- */
-  const toast = $("#toast");
-  let toastTimer;
-  const showToast = (message) => {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    requestAnimationFrame(() => toast.classList.add("is-visible"));
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("is-visible");
-      setTimeout(() => { toast.hidden = true; }, 300);
-    }, 2200);
-  };
-
-  /* Copy swatches ------------------------------------------ */
-  const copyText = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (error) {
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.opacity = "0";
-      document.body.appendChild(helper);
-      helper.select();
-      let ok = false;
-      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-      helper.remove();
-      return ok;
-    }
-  };
-
-  $$(".color").forEach((swatch) => {
-    swatch.addEventListener("click", async () => {
-      const copied = await copyText(swatch.dataset.hex);
-      showToast(copied
-        ? `${swatch.dataset.name} ${swatch.dataset.hex} copied`
-        : `${swatch.dataset.name} is ${swatch.dataset.hex}`);
-    });
-  });
-
-  const toastDemo = $("[data-toast-demo]");
-  if (toastDemo) {
-    toastDemo.addEventListener("click", () => showToast("This is the toast — visible for 2.2 seconds"));
-  }
-
-  /* Reveal on scroll --------------------------------------- */
-  const revealItems = $$("[data-reveal]");
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    revealItems.forEach((el) => {
-      const siblings = Array.from(el.parentElement.children).filter((n) => n.hasAttribute("data-reveal"));
-      el.style.transitionDelay = `${Math.min(siblings.indexOf(el) * 90, 360)}ms`;
-    });
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    revealItems.forEach((el) => observer.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* Petals -------------------------------------------------- */
-  const colors = ["#F5C6D0", "#F7E08A", "#F6D3B4", "#EFB7C4", "#FBEBC4"];
-  const spawnPetals = (field, count) => {
-    if (!field || reduceMotion) return;
-    for (let i = 0; i < count; i += 1) {
-      const petal = document.createElement("span");
-      petal.className = "petal";
-      petal.style.setProperty("--x", `${Math.random() * 100}%`);
-      petal.style.setProperty("--delay", `${-Math.random() * 18}s`);
-      petal.style.setProperty("--dur", `${16 + Math.random() * 12}s`);
-      petal.style.setProperty("--drift", `${Math.random() * 80 - 40}px`);
-      petal.style.background = colors[i % colors.length];
-      field.appendChild(petal);
-    }
-  };
-  spawnPetals($(".petals"), 10);
-  spawnPetals($("[data-petal-box]"), 9);
-
-  /* Accordion ----------------------------------------------- */
-  const faqItems = $$(".faq-item");
-  faqItems.forEach((item) => {
-    const button = $(".faq-q", item);
-    if (!button) return;
-    button.addEventListener("click", () => {
-      const open = item.classList.contains("is-open");
-      faqItems.forEach((other) => {
-        other.classList.remove("is-open");
-        $(".faq-q", other).setAttribute("aria-expanded", "false");
-        $(".faq-a", other).setAttribute("aria-hidden", "true");
-      });
-      if (!open) {
-        item.classList.add("is-open");
-        button.setAttribute("aria-expanded", "true");
-        $(".faq-a", item).setAttribute("aria-hidden", "false");
-      }
-    });
-  });
-})();
-</script>
+  <GuideInteractions client:load />
 </body>
 </html>

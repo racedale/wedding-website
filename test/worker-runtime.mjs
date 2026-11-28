@@ -1,6 +1,6 @@
 import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
-export function startWorker() {
+export function startWorker({ assetsDirectory = "dist" } = {}) {
   return new Miniflare(convertV4MiniflareOptions({
     name: "wedding-test",
     compatibilityDate: "2026-11-28",
@@ -36,7 +36,7 @@ export function startWorker() {
       { type: "ESModule", path: "src/worker.js" },
     ],
     assets: {
-      directory: ".",
+      directory: assetsDirectory,
       binding: "ASSETS",
       run_worker_first: true,
       routerConfig: { has_user_worker: true },

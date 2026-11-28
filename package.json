@@ -2,11 +2,27 @@
   "name": "wedding-website",
   "private": true,
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "wrangler dev",
+    "visual:parity": "node test/visual-parity.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.1",
     "miniflare": "5.20261127.0-beta",
     "playwright": "1.65.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
     "wrangler": "4.169.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 import { startWorker } from "./worker-runtime.mjs";
@@ -28,6 +29,7 @@ async function openCameoPage(t, options, random = 0) {
   await page.clock.pauseAt(new Date(start.getTime() + 1000));
   await page.addInitScript((random) => { Math.random = () => random; }, random);
   await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Decorative motion" }).waitFor();
   return page;
 }
 
@@ -290,6 +292,63 @@ test("direct links in the off state stay RSVP-free and readable without JavaScri
   assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
 });
 
+test("unavailable RSVP cannot be restored by storage or hydrated interactions", async (t) => {
+  for (const flag of ["off", "missing", "disabled", "mismatch", "throws"]) {
+    const page = await openPage(t, {
+      extraHTTPHeaders: { "test-flag": flag },
+      reducedMotion: "no-preference",
+      viewport: { width: 360, height: 640 },
+    });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      localStorage.setItem("amelia-james-rsvp-2027", JSON.stringify({
+        name: "Returning Guest",
+        email: "guest@example.test",
+        attending: "yes",
+        guests: "2",
+      }));
+    });
+    await page.goto(new URL("/index.html#rsvp", await runtime.ready).href);
+    await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+    await page.getByRole("button", { name: "Decorative motion" }).click();
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("link", { name: "FAQ" }).first().click();
+    await page.getByRole("button", { name: "Can I bring a plus one?" }).click();
+    await page.waitForTimeout(750);
+    await page.reload();
+    assert.equal(await page.locator("#rsvp, a[href='#rsvp'], #rsvp-form, #faq-a6").count(), 0, flag);
+    assert.equal(
+      await page.locator('astro-island[component-url*="RsvpSection"], astro-island[component-export="RsvpDeadlineFaq"]').count(),
+      0,
+      flag,
+    );
+    assert.deepEqual(errors, [], flag);
+  }
+});
+
+test("the design guide keeps its no-JavaScript and interactive behavior distinct", async (t) => {
+  const withoutJavaScript = await openPage(t, { javaScriptEnabled: false });
+  await withoutJavaScript.goto(new URL("/style-guide.html", await runtime.ready).href);
+  assert.equal(
+    await withoutJavaScript.locator("#foundations [data-reveal]").first().evaluate((element) => getComputedStyle(element).opacity),
+    "1",
+  );
+
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto(new URL("/style-guide.html", await runtime.ready).href);
+  await page.getByRole("button", { name: /Ivory #FBF7EF/ }).click();
+  await page.getByRole("status").waitFor();
+  assert.match(await page.getByRole("status").innerText(), /Ivory.*#FBF7EF/);
+  const plusOne = page.getByRole("button", { name: "Can I bring a plus-one?" });
+  const parking = page.getByRole("button", { name: "Is there parking?" });
+  assert.equal(await plusOne.getAttribute("aria-expanded"), "true");
+  await parking.click();
+  assert.equal(await plusOne.getAttribute("aria-expanded"), "false");
+  assert.equal(await parking.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator(".petal").count(), 0);
+});
+
 test("the torn top of each deckled card joins both side borders", async (t) => {
   const page = await openPage(t, { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
 
@@ -356,6 +415,7 @@ test("with RSVP enabled a guest can validate, save and edit a demo reply in Dale
   const name = page.getByRole("textbox", { name: "Full name" });
   await send.click();
   assert.equal(await name.getAttribute("aria-invalid"), "true");
+  assert.equal(await name.evaluate((input) => input === document.activeElement), true);
   await name.fill("Test Guest");
   await page.getByRole("textbox", { name: "Email" }).fill("guest@example.test");
   await page.getByText("Joyfully accepts", { exact: true }).click();
@@ -366,6 +426,56 @@ test("with RSVP enabled a guest can validate, save and edit a demo reply in Dale
   assert.equal(await name.inputValue(), "Test Guest");
   await page.reload();
   assert.equal(await name.inputValue(), "Test Guest");
+});
+
+test("a guest can decline the demo RSVP without making a network submission", async (t) => {
+  const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
+  const submitted = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") submitted.push(request.url());
+  });
+  await page.goto((await runtime.ready).href);
+  await page.getByRole("textbox", { name: "Full name" }).fill("Declining Guest");
+  await page.getByRole("textbox", { name: "Email" }).fill("guest@example.test");
+  await page.getByText("Regretfully declines", { exact: true }).click();
+  assert.equal(await page.getByRole("combobox", { name: "Number of guests" }).isHidden(), true);
+  await page.getByRole("button", { name: "Send my reply" }).click();
+  await page.getByRole("heading", { name: "Thank you, Declining!" }).waitFor();
+  assert.match(await page.locator("#rsvp-success").innerText(), /Regretfully declines/);
+  assert.deepEqual(submitted, []);
+});
+
+test("calendar downloads preserve the existing event data and filename", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.clock.install({ time: new Date("2026-11-28T12:34:56Z") });
+  await page.goto((await runtime.ready).href);
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Add to calendar" }).first().click();
+  const download = await downloadPromise;
+  assert.equal(download.suggestedFilename(), "laura-dale-wedding.ics");
+  const calendar = readFileSync(await download.path(), "utf8");
+  assert.match(calendar, /DTSTAMP:20261128T123456Z/);
+  assert.match(calendar, /DTSTART:20270314T000000Z/);
+  assert.match(calendar, /DTEND:20270314T060000Z/);
+  assert.match(calendar, /SUMMARY:Laura & Dale — Wedding/);
+  assert.match(calendar, /LOCATION:Joy Burns Center\\, 2044 E\. Evans Ave\.\\, Denver\\, CO 80208/);
+  assert.match(calendar, /Ceremony at 4:00 PM\. Garden formal/);
+});
+
+test("the mixed FAQ keeps one answer open without owning the gated deadline item", async (t) => {
+  const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const faqList = page.locator(".faq-list");
+  assert.ok(await faqList.locator("> astro-island").count() >= 2);
+
+  const plusOne = page.getByRole("button", { name: "Can I bring a plus one?" });
+  const deadline = page.getByRole("button", { name: "When is the RSVP deadline?" });
+  await plusOne.click();
+  assert.equal(await plusOne.getAttribute("aria-expanded"), "true");
+  assert.equal(await deadline.getAttribute("aria-expanded"), "false");
+  await deadline.click();
+  assert.equal(await plusOne.getAttribute("aria-expanded"), "false");
+  assert.equal(await deadline.getAttribute("aria-expanded"), "true");
 });
 
 test("essential text, field boundaries and keyboard focus meet contrast minimums in both modes", async (t) => {
