@@ -23,7 +23,7 @@ const beforeDeadline: FaqEntry[] = [
   {
     id: "faq-a3",
     question: "What should I wear?",
-    answer: "Cocktail formal: soft florals, warm tones, and something you can dance in. Everything is indoors, so leave the snow boots at home.",
+    answer: "From dressy casual up to cocktail attire — or anything that makes you feel comfortable and celebratory. We care about being with you, not about what you’re wearing.",
   },
   {
     id: "faq-a4",
@@ -41,7 +41,7 @@ const afterDeadline: FaqEntry[] = [
   {
     id: "faq-a7",
     question: "Can I take photos?",
-    answer: "Please keep phones and cameras away during the ceremony. After that, snap away — the shared album is where they all come together.",
+    answer: "Please turn off or silence phones and keep them stowed away during the ceremony. We promise to share photos afterwards! After that, snap away — the shared album is where they all come together.",
   },
 ];
 

@@ -543,7 +543,43 @@ test("calendar downloads preserve the existing event data and filename", async (
   assert.match(calendar, /DTEND:20270314T070000Z/);
   assert.match(calendar, /SUMMARY:Laura & Dale — Wedding/);
   assert.match(calendar, /LOCATION:Joy Burns Center\\, 2044 E\. Evans Ave\.\\, Denver\\, CO 80208/);
-  assert.match(calendar, /Ceremony at 5:00 PM\. Cocktail formal/);
+  assert.match(calendar, /Ceremony at 5:00 PM\. Dressy casual to cocktail attire/);
+});
+
+test("the details section explains flexible attire and ceremony phone etiquette", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const details = page.locator("#details");
+
+  assert.equal(
+    await details.getByRole("heading", { name: "From dressy casual up to cocktail attire…" }).count(),
+    1
+  );
+  assert.equal(
+    await details.getByText("Or anything that makes you feel comfortable and celebratory.", { exact: true }).count(),
+    1
+  );
+  assert.match(
+    await details.locator(".section-head").innerText(),
+    /We care about being with you, not about what you’re wearing!/
+  );
+  assert.equal(
+    await details
+      .getByText(
+        "Please turn off or silence phones and keep them stowed away during the ceremony. We promise to share photos afterwards!",
+        { exact: true }
+      )
+      .count(),
+    1
+  );
+  assert.equal(
+    await details.getByRole("heading", { name: "During the ceremony", exact: true }).count(),
+    1
+  );
+  assert.match(
+    await details.innerText(),
+    /The city can be sixty and sunny or twenty and snowing, often in the same week\. Bring a coat, and know that every part of the day is under a roof\./
+  );
 });
 
 test("the day lists the confirmed wedding schedule", async (t) => {

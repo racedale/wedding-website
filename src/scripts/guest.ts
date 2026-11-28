@@ -86,7 +86,7 @@ const downloadCalendar = () => {
     `SUMMARY:${escapeIcs(`${config.couple} — Wedding`)}`,
     `LOCATION:${escapeIcs(`${config.venue}, ${config.location}`)}`,
     "DESCRIPTION:" +
-      escapeIcs("Ceremony at 5:00 PM. Cocktail formal. Dinner, dancing and dessert to follow."),
+      escapeIcs("Ceremony at 5:00 PM. Dressy casual to cocktail attire. Dinner, dancing and dessert to follow."),
     "END:VEVENT",
     "END:VCALENDAR",
   ];
