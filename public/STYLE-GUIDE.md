@@ -4,7 +4,7 @@ The unified direction: **the clean guide's colour, type and motion**, printed on
 
 Daffodils, torn edges, drifting petals, Cormorant Garamond — and no brown anywhere. This is the version to build if you want the warmth of the alternate direction without giving up the airy spring palette.
 
-- Rendered version: [`style-guide.html`](style-guide.html)
+- Rendered version: [`style-guide.html`](https://daleandlaura.wedding/style-guide.html)
 - Predecessors: the clean and handmade spring guides, retained only in the local archive.
 - The guest-facing site uses this direction. The guide example values are the site's real identity: Laura & Dale at the Joy Burns Center, March 13, 2027.
 
@@ -343,7 +343,7 @@ Warm, direct, first person plural. One gentle wink per page, then back to the we
 
 ## 11. Applying it to the site
 
-The combined guide is standalone (`assets/css/combined-guide.css`). The site copies the paper utilities into `assets/css/styles.css`, which is the single source of truth; the guide's stylesheet stays a reference for `style-guide.html` alone. The site never links it — see [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md).
+The combined guide is standalone (`assets/css/combined-guide.css`). The site copies the paper utilities into `assets/css/styles.css`, which is the single source of truth; the guide's stylesheet stays a reference for `style-guide.html` alone. The site never links it — see [`docs/adr/0003`](../docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md).
 
 What the site carries today:
 

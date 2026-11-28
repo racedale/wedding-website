@@ -302,7 +302,7 @@ test("unavailable RSVP cannot be restored by storage or hydrated interactions", 
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.addInitScript(() => {
-      localStorage.setItem("amelia-james-rsvp-2027", JSON.stringify({
+      localStorage.setItem("laura-dale-rsvp-2027", JSON.stringify({
         name: "Returning Guest",
         email: "guest@example.test",
         attending: "yes",

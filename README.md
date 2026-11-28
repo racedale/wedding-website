@@ -55,24 +55,19 @@ wedding-website/
 │   ├── scripts/guest.ts        # Reveal, calendar, and toast behavior
 │   └── worker.js               # Canonical redirect and Flagship RSVP gate
 ├── public/
-│   ├── css/
-│   │   ├── styles.css          # Site tokens, components, paper gestures, responsive rules
-│   │   ├── combined-guide.css  # "Paper & petals" guide styles (guide page only)
-│   │   └── hobbit-guide.css    # Archived "handmade spring" guide styles
-│   └── img/
-│       ├── garden-arch.svg     # Hero illustration
-│       ├── bouquet.svg         # Our Story illustration
-│       ├── corner-sprig.svg    # Decorative botanical corner
-│       ├── favicon.svg         # L&D monogram favicon
-│       ├── og-card.svg/.png    # Social preview card, 1200×630
-│       ├── cameos/             # Orange-and-white cat and blue merle dog
-│       └── pressed/            # Refined motifs
-│           ├── daffodil.svg    # Hero motif
-│           ├── books.svg       # Story motif
-│           ├── petal.svg       # Registry motif
-│           ├── bee.svg         # Deliberately unused
-│           ├── petal-band.svg  # Seamless pressed-petal band
-│           └── honeycomb.svg   # Archived handmade guide only
+│   ├── assets/
+│   │   ├── css/
+│   │   │   ├── styles.css      # Site tokens, components, paper gestures, responsive rules
+│   │   │   ├── combined-guide.css # Paper & Petals guide styles
+│   │   │   └── hobbit-guide.css # Archived handmade spring guide styles
+│   │   └── img/
+│   │       ├── garden-arch.svg # Hero illustration
+│   │       ├── bouquet.svg     # Our Story illustration
+│   │       ├── corner-sprig.svg # Decorative botanical corner
+│   │       ├── favicon.svg     # L&D monogram favicon
+│   │       ├── og-card.svg/.png # Social preview card, 1200×630
+│   │       ├── cameos/         # Orange-and-white cat and blue merle dog
+│   │       └── pressed/        # Refined motifs
 │   ├── STYLE-GUIDE.md          # "Paper & petals" written system
 │   ├── 404.html                # Branded static 404
 │   └── _headers                # Deployment security and cache headers
@@ -83,6 +78,7 @@ wedding-website/
 ├── docs/adr/                   # Architecture decisions
 ├── wrangler.jsonc              # Cloudflare Workers config: assets, route, compat date
 ├── test/                       # Worker HTTP and browser behavior checks
+├── archive/                    # Local-only retired specimen and guides (ignored)
 └── README.md
 ```
 
@@ -93,7 +89,7 @@ wedding-website/
 The active direction is **Paper & Petals**: the clean spring palette, typography and motion, printed on handmade paper.
 
 - **[`STYLE-GUIDE.md`](public/STYLE-GUIDE.md)** — palette, typography, paper gestures, motifs, components, motion, voice.
-- **[`style-guide.html`](style-guide.html)** — the same direction rendered live.
+- **[`style-guide.html`](https://daleandlaura.wedding/style-guide.html)** — the same direction rendered on the deployed site.
 
 The guide and the site share one identity: **Laura & Dale** at the **Joy Burns Center**, March 13, 2027. The guide ships alongside the site but is never linked from it.
 
@@ -130,11 +126,11 @@ These drive the countdown, the calendar file, and the RSVP summary. Keep the dat
 
 The site is published at **`https://daleandlaura.wedding`**. Note that the domain puts Dale first while the display name and monogram stay Laura-first; that is deliberate, not a typo.
 
-The visible guest copy is composed by `src/pages/index.astro` and the React components:
+The visible guest copy is composed by `src/components/GuestPage.astro` and the focused React components; `src/pages/index.astro` is only the thin Astro route:
 
 | What | Where |
 | --- | --- |
-| Page title and meta description | `src/pages/index.astro` `<head>` |
+| Page title and meta description | `src/components/GuestPage.astro` `<head>` |
 | Monogram `L&D` | `.brand-mark` and `.footer-mono` |
 | Names, date and venue | `.hero` and `.seal` |
 | Countdown label | `Countdown.tsx` |
@@ -180,7 +176,7 @@ All design tokens are at the top of `public/assets/css/styles.css`:
 }
 ```
 
-Change a token once and it updates everywhere. The full palette, type scale, and component rules are documented in [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
+Change a token once and it updates everywhere. The full palette, type scale, and component rules are documented in [`public/STYLE-GUIDE.md`](public/STYLE-GUIDE.md).
 
 The paper gestures — `.deckle`, `.linen`, `.petal-band`, `.bookplate` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md).
 
@@ -252,7 +248,7 @@ The visual runner compares the guest page in both modes and the rendered guide a
 
 **What ships is explicit:** Wrangler uploads only `dist/`, which Astro assembles from page source and `public/`. It excludes:
 
-- `archive/` — the retired Amelia & James specimen and the superseded style guides
+- `archive/` — the retired specimen and superseded style guides
 - `.scratch/`, `docs/`, source under `src/`, and `test/` — planning, decisions, source, Worker code, and checks
 - `README.md`, `GLOSSARY.md`, `AGENTS.md` — repo documentation
 - Local credentials and tool state, including `.env*`, `.dev.vars*`, and `.wrangler/`

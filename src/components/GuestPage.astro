@@ -42,6 +42,7 @@ import { identity } from "../data/identity";
   data-couple={identity.couple}
   data-venue={identity.venue}
   data-location={identity.address}
+  data-rsvp-storage-key={identity.rsvpStorageKey}
   data-rsvp-endpoint="">
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -368,7 +369,9 @@ import { identity } from "../data/identity";
       <script is:inline>
         (() => {
           try {
-            const saved = JSON.parse(localStorage.getItem("amelia-james-rsvp-2027"));
+            const storageKey = document.body.dataset.rsvpStorageKey;
+            if (!storageKey) return;
+            const saved = JSON.parse(localStorage.getItem(storageKey));
             if (!saved || typeof saved !== "object") return;
             const form = document.querySelector("#rsvp-form");
             if (!form) return;

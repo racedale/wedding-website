@@ -16,4 +16,5 @@ export const identity = {
   weddingDateWords: ["Saturday, the thirteenth of March", "two thousand twenty-seven"] as const,
   contact: "hello@daleandlaura.wedding",
   rsvpDeadline: "February 12, 2027",
+  rsvpStorageKey: "laura-dale-rsvp-2027",
 } as const;

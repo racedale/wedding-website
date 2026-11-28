@@ -12,7 +12,7 @@ type Reply = {
   submittedAt?: string;
 };
 
-const storageKey = "amelia-james-rsvp-2027";
+const storageKey = identity.rsvpStorageKey;
 const query = <T extends Element>(selector: string, root: ParentNode) =>
   root.querySelector<T>(selector);
 const queryAll = <T extends Element>(selector: string, root: ParentNode) =>
