@@ -213,10 +213,15 @@
 
   const removeCameo = () => {
     if (!activeCameo) return;
-    const { layer, animation } = activeCameo;
+    const { layer, artwork, animation } = activeCameo;
     activeCameo = undefined;
-    animation.onfinish = null;
-    animation.cancel();
+    artwork.onload = null;
+    artwork.onerror = null;
+    if (animation) {
+      animation.onfinish = null;
+      animation.oncancel = null;
+      animation.cancel();
+    }
     layer.remove();
   };
 
@@ -242,19 +247,31 @@
     layer.setAttribute("aria-hidden", "true");
     const artwork = new Image(200, 112);
     artwork.alt = "";
-    artwork.src = `assets/img/cameos/${scene}.svg`;
     layer.appendChild(artwork);
-    body.appendChild(layer);
 
-    const animation = artwork.animate([
-      { transform: "translateX(-110%)" },
-      { transform: "translateX(calc(100vw + 10%))" },
-    ], { duration: 7200, fill: "both" });
-    activeCameo = { layer, animation };
-    animation.onfinish = () => {
+    const cameo = { layer, artwork, animation: null };
+    activeCameo = cameo;
+    const endCameo = () => {
       removeCameo();
       syncCameos();
     };
+    artwork.onload = () => {
+      if (document.hidden || !canAnimate()) {
+        endCameo();
+        return;
+      }
+      body.appendChild(layer);
+      cameo.animation = artwork.animate([
+        { transform: "translateX(-110%)" },
+        { transform: "translateX(calc(100vw + 10%))" },
+      ], { duration: 7200, fill: "both" });
+      cameo.animation.onfinish = cameo.animation.oncancel = endCameo;
+    };
+    artwork.onerror = () => {
+      console.warn(`Could not load the ${scene} cameo.`);
+      endCameo();
+    };
+    artwork.src = `assets/img/cameos/${scene}.svg`;
   };
 
   const syncMotion = () => {

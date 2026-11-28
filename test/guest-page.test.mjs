@@ -55,6 +55,50 @@ test("cameos wait 30 to 60 seconds and a second scene cannot start before the fi
   assert.match(await artwork.getAttribute("src"), /\/dog\.svg$/);
 });
 
+test("a cancelled crossing is removed and the next scene gets a fresh delay", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" });
+  const artwork = page.locator(".cameo img");
+  await page.clock.runFor(30_000);
+  await artwork.evaluate((img) => img.getAnimations()[0].cancel());
+  await page.locator(".cameo").waitFor({ state: "detached" });
+  await page.clock.runFor(29_999);
+  assert.equal(await artwork.count(), 0);
+  await page.clock.runFor(1);
+  await artwork.waitFor();
+});
+
+test("the crossing waits for its artwork, even when the first request is slow", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" });
+  const cat = "**/cameos/cat.svg";
+  const { promise: held, resolve: release } = Promise.withResolvers();
+  await page.route(cat, (route) => held.then(() => route.continue()));
+  const requested = page.waitForRequest(cat);
+  await page.clock.runFor(30_000);
+  await requested;
+  const artwork = page.locator(".cameo img");
+  const crossingStarted = await artwork.evaluateAll((images) =>
+    images.some((img) => img.getAnimations().some((animation) => animation.playState === "running"))
+  );
+  release();
+  assert.equal(crossingStarted, false);
+  await artwork.waitFor();
+  assert.equal(await artwork.evaluate((img) => img.complete && img.naturalWidth > 0), true);
+  assert.equal(await artwork.evaluate((img) => img.getAnimations()[0].playState), "running");
+});
+
+test("an unavailable scene is skipped until the next scheduled crossing", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" });
+  await page.route("**/cameos/cat.svg", (route) => route.abort());
+  const warning = page.waitForEvent("console", (msg) => msg.type() === "warning" && msg.text().includes("cat"));
+  await page.clock.runFor(30_000);
+  await warning;
+  await page.evaluate(() => { Math.random = () => 0.5; });
+  await page.clock.runFor(29_999);
+  assert.equal(await page.locator(".cameo").count(), 0);
+  await page.clock.runFor(1);
+  await page.locator('.cameo img[src$="/dog.svg"]').waitFor();
+});
+
 test("guests can disable decorative motion by keyboard but cannot override reduced motion", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "reduce" });
   const motion = page.getByRole("button", { name: "Decorative motion" });
