@@ -1,0 +1,275 @@
+# Laura & Dale — Wedding Website
+
+A single-page wedding website in the **Paper & Petals** direction: daffodils, soft pastels, gilt paper rules, pressed petals, fine serifs, hand-drawn botanical illustrations, and a torn paper edge.
+
+Built with plain HTML, CSS, and JavaScript. No build step, framework, or runtime npm packages. A Cloudflare Worker controls RSVP availability.
+
+![Style](https://img.shields.io/badge/style-paper%20%26%20petals-E98C7B) ![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-56705F)
+
+---
+
+## What's included
+
+- **Hero** with names, date, venue, RSVP call-to-action, and an illustrated garden arch
+- **Live countdown** to the ceremony
+- **Our story** with a four-milestone timeline and a bookplate
+- **The day** schedule — ceremony, cocktails, dinner, dancing, all in named rooms
+- **Venue & travel** with an address card, a maps link, parking, flights, transit, and March weather
+- **Dress code** guidance, plus a QR placeholder for the shared photo album
+- **Registry**, **FAQ accordion**, and a full **RSVP form**
+- **Add to calendar** generates a downloadable `.ics` file
+- Deckled cards, a woven linen panel, one pressed-petal band, and gilt rules
+- Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals and Dale mode with falling snowflakes
+- Accessible form validation, focus management, reduced-motion support
+- Hand-coded SVG artwork (no stock photography, no generated images)
+
+---
+
+## Quick start
+
+Use Node.js 22+ and Wrangler to preview the guest-facing site with the same RSVP gate as production:
+
+```bash
+npm ci
+npx wrangler dev --port 4173
+```
+
+Open <http://localhost:4173>. RSVP is hidden until you seed and turn on the flag in the local store (see below). Do not use a plain static server to verify RSVP availability: it serves the source HTML without applying the Worker gate.
+
+The deployment has no build step or runtime npm dependencies. For local checks, run `npx playwright install chromium` once and then `npm test`. To use an already installed Google Chrome, run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm test` instead.
+
+---
+
+## File structure
+
+```
+wedding-website/
+├── index.html                  # The guest-facing site and icon sprite
+├── assets/
+│   ├── css/
+│   │   ├── styles.css          # Site tokens, components, paper gestures, responsive rules
+│   │   ├── combined-guide.css  # "Paper & petals" guide styles (guide page only)
+│   │   └── hobbit-guide.css    # Archived "handmade spring" guide styles
+│   ├── js/
+│   │   └── main.js             # Countdown, nav, FAQ, RSVP, calendar, reveals
+│   └── img/
+│       ├── garden-arch.svg     # Hero illustration
+│       ├── bouquet.svg         # Our Story illustration
+│       ├── corner-sprig.svg    # Decorative botanical corner
+│       ├── favicon.svg         # L&D monogram favicon
+│       ├── og-card.svg/.png    # Social preview card, 1200×630
+│       └── pressed/            # Refined motifs
+│           ├── daffodil.svg    # Hero motif
+│           ├── books.svg       # Story motif
+│           ├── petal.svg       # Registry motif
+│           ├── bee.svg         # Deliberately unused
+│           ├── petal-band.svg  # Seamless pressed-petal band
+│           └── honeycomb.svg   # Archived handmade guide only
+├── style-guide.html            # "Paper & petals" rendered guide
+├── STYLE-GUIDE.md              # "Paper & petals" written system
+├── GLOSSARY.md                 # Project vocabulary
+├── docs/adr/                   # Architecture decisions
+├── wrangler.jsonc              # Cloudflare Workers config: assets, route, compat date
+├── .assetsignore               # What deploys — repo root is the asset directory
+├── src/
+│   └── worker.js               # Canonical redirect and Flagship RSVP gate
+├── test/                       # Worker HTTP and browser behavior checks
+└── README.md
+```
+
+---
+
+## Design reference
+
+The active direction is **Paper & Petals**: the clean spring palette, typography and motion, printed on handmade paper.
+
+- **[`STYLE-GUIDE.md`](STYLE-GUIDE.md)** — palette, typography, paper gestures, motifs, components, motion, voice.
+- **[`style-guide.html`](style-guide.html)** — the same direction rendered live.
+
+The guide and the site share one identity: **Laura & Dale** at the **Joy Burns Center**, March 13, 2027. The guide ships alongside the site but is never linked from it.
+
+**Paper gestures.** A deckled top edge on travel and registry cards, a woven linen panel on the venue card, one faded pressed-petal band between story and day, and a gilt rule on the RSVP card. The FAQ is deliberately left flat.
+
+**Retired directions** are kept in a local `archive/` directory, excluded from both Git and deployment.
+
+Open the rendered guide while the server is running:
+
+- <http://localhost:4173/style-guide.html>
+
+---
+
+## Make it yours
+
+### 1. Identity, the canonical values
+
+The page is written for **Laura & Dale**, a placeholder couple, at the **Joy Burns Center**, 2044 E. Evans Ave., Denver, CO 80208, on **March 13, 2027**.
+
+The machine-readable values live on the `<body>` tag in `index.html`:
+
+```html
+<body
+  data-wedding-date="2027-03-13T17:00:00-07:00"
+  data-couple="Laura &amp; Dale"
+  data-venue="Joy Burns Center"
+  data-location="2044 E. Evans Ave., Denver, CO 80208"
+  data-rsvp-endpoint="">
+```
+
+These drive the countdown, the calendar file, and the RSVP summary. Keep the date in ISO 8601 format, including the UTC offset — `-07:00` is US Mountain Standard Time, and March 13 falls before daylight saving.
+
+**The date and time are confirmed:** a 5:00 pm ceremony on March 13, 2027, US Mountain Standard Time. The `-07:00` offset matters — a wrong one silently shifts the countdown and the calendar event by an hour.
+
+The site is published at **`https://daleandlaura.wedding`**. Note that the domain puts Dale first while the display name and monogram stay Laura-first; that is deliberate, not a typo.
+
+The visible copy is spread across `index.html`:
+
+| What | Where |
+| --- | --- |
+| Page title and meta description | `<head>` |
+| Monogram `L&D` | `.brand-mark` and `.footer-mono` |
+| Names, date and venue | `.hero` and `.seal` |
+| Countdown label | `.countdown-band` |
+| Story, timeline, signature, bookplate | `#story` |
+| Schedule and dress-code note | `#day` |
+| Venue, address, travel | `#travel` |
+| Dress code and photo QR | `#details` |
+| Registry | `#registry` |
+| FAQ | `#faq` |
+| RSVP intro and deadline | `#rsvp` |
+| Footer | `.site-footer` |
+
+Also update the email address `hello@daleandlaura.wedding`. It appears twice in `index.html` and once as a fallback message in `assets/js/main.js`.
+
+For the favicon, edit the letters in `assets/img/favicon.svg`. For the social preview, edit `assets/img/og-card.svg` and re-export the PNG.
+
+### 2. Copy still to be supplied
+
+Two slots are deliberately left blank rather than invented, because getting them wrong would mislead a guest:
+
+- `[FILL: hotel block]` in the travel section
+- `[FILL: kids policy]` in the FAQ
+- `[FILL: QR code linking to the shared photo album]` in the Details section, beside a placeholder graphic
+
+Replace each marker with the real answer. The registry's charity card also carries `[FILL: two charities]`.
+
+The story milestones, drive and transit times, and Registry descriptions are invented placeholder copy — true-shaped but not yet true. Replace them before the site is shared.
+
+### 3. Colours and type
+
+All design tokens are at the top of `assets/css/styles.css`:
+
+```css
+:root {
+  --ivory: #FBF7EF;
+  --blossom: #F5C6D0;
+  --fern: #6E8E78;
+  --ink: #3C4436;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", cursive;
+  --sans: "Jost", system-ui, sans-serif;
+  /* … */
+}
+```
+
+Change a token once and it updates everywhere. The full palette, type scale, and component rules are documented in [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
+
+The paper gestures — `.deckle`, `.linen`, `.petal-band`, `.bookplate` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md).
+
+The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette and drifting petals. **Dale mode** uses dark slate paper, light ink, and falling snowflakes in the hero. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
+
+### 4. Illustrations and photos
+
+The site ships with hand-coded SVG illustrations. To use your own photographs:
+
+- `garden-arch.svg` can be replaced with a portrait photo (roughly **3:4** or **4:5**). The arch frame crops with `border-radius`, so keep faces away from the top curve.
+- `bouquet.svg` can be replaced with a square-ish or portrait photo.
+- Keep the `width`/`height` attributes on each `<img>` and update the `alt` text.
+- Photos with warm, natural light and plenty of negative space sit best in this design.
+
+If you replace the hero illustration with a photo, you may want to soften the frame's inner outline by removing `.arch-frame::after` in the CSS.
+
+### 5. Control RSVP availability
+
+The Worker evaluates the boolean `rsvp-enabled` flag using the `FLAGS` binding in [`wrangler.jsonc`](wrangler.jsonc). Create the flag in the configured [Flagship app](https://developers.cloudflare.com/flagship/get-started/) with `on=true` and `off=false`. Keep `off` as the default. To show RSVP to everyone, add an unconditional rule serving `on` and enable the flag. Disable the flag to hide RSVP, including the navigation links and deadline reminders. A missing flag or evaluation failure also hides RSVP and is logged by the Worker.
+
+For an offline local test, use the app ID from the binding configuration. These commands do not change production:
+
+```bash
+APP_ID=19736e2b-7315-4f1d-9a75-1f13cc7c865b
+npx wrangler flagship flags create "$APP_ID" rsvp-enabled --rule 'serve=on' --local
+npx wrangler dev --port 4173
+```
+
+In another terminal, with the same `APP_ID`, run `npx wrangler flagship flags disable "$APP_ID" rsvp-enabled --local` to hide RSVP or use `enable` to restore it. Restart the dev server if it does not pick up a local update. In production, allow up to 30 seconds for flag changes to propagate, then reload the page; already-open pages do not update in place. The guest page is not cached so an enabled response is not reused after the flag is turned off.
+
+When RSVP is visible, it still runs in **demo mode**: it validates, shows a success state, and saves the reply in the visitor's browser. Nothing is sent anywhere. Keep `data-rsvp-endpoint` empty until a separate real collection flow is implemented.
+
+### 6. Registry links
+
+The registry cards currently show a “Registry opening soon” pill instead of a link. When your registry is ready, replace the pill with a button:
+
+```html
+<a class="btn btn--small" href="https://your-registry.example" target="_blank" rel="noopener">
+  View registry
+</a>
+```
+
+### 7. Add to calendar
+
+The “Add to calendar” buttons generate an `.ics` file from `data-wedding-date`, `data-couple`, `data-venue`, and `data-location`. Change the body attributes and the file updates automatically. The event assumes a six-hour reception; adjust `6 * 60 * 60 * 1000` in `main.js` if you need a different duration.
+
+---
+
+## Deploy
+
+The site is hosted on **Cloudflare Workers static assets** at `https://daleandlaura.wedding`. There is no build step: the repository root is the asset directory.
+
+```bash
+npx wrangler deploy --dry-run
+npx wrangler deploy
+```
+
+[`wrangler.jsonc`](wrangler.jsonc) pins the asset directory, the `ASSETS` and Flagship bindings, the `compatibility_date`, the apex and `www` custom-domain routes, branded 404 handling, and Worker-first routing. The Worker redirects `www` to the HTTPS apex, gates RSVP in the guest-facing HTML, and preserves `/api/*` as an explicit `no-store` 404.
+
+**What ships is decided by [`.assetsignore`](.assetsignore)**, which is load-bearing. The repository root is public by default, so anything not matched there is uploaded. It currently keeps these off the internet:
+
+- `archive/` — the retired Amelia & James specimen and the superseded style guides
+- `.scratch/`, `docs/`, `src/`, `test/` — planning, decisions, Worker code, and checks
+- `README.md`, `GLOSSARY.md`, `AGENTS.md` — repo documentation
+- Local credentials and tool state, including `.env*`, `.dev.vars*`, and `.wrangler/`
+
+`style-guide.html` and `STYLE-GUIDE.md` do ship: the design guide is reachable but never linked from the page. Add a new directory to the repo and you must decide, each time, whether it is public.
+
+[`.gitignore`](.gitignore) separately keeps local planning (`.scratch/`), retired drafts (`archive/`), dependencies, and credentials out of Git. Keep API tokens in your environment or a local ignored file. The Flagship app ID in [`wrangler.jsonc`](wrangler.jsonc) identifies the app; it is not a token.
+
+[`_headers`](_headers) supplies baseline security and cache headers for static assets. [`404.html`](404.html) is the branded response for unknown static paths.
+
+After deployment, verify the apex page and public design guide, the permanent `www` redirect, static and API 404s, headers, and excluded paths. To recover a failed Worker version, list deployments and use `npx wrangler rollback <version-id>`, then repeat those smoke checks.
+
+`og:image` and `og:url` are absolute and point at the live domain. Update both if the domain changes.
+
+---
+
+## Accessibility notes
+
+- Skip link to main content
+- Semantic landmarks, headings, and lists
+- Visible `:focus-visible` styles throughout
+- Form labels, inline errors, `aria-invalid`, and focus on the first invalid field
+- FAQ uses `aria-expanded` and `aria-hidden`; only one panel open at a time
+- Decorative illustrations are hidden from assistive technology; meaningful images have alt text
+- Countdown updates are not announced every second; a static sentence describes the date
+- `prefers-reduced-motion` disables reveals, petals or snowflakes, the rotating seal, and smooth scrolling
+- Colour contrast targets WCAG AA for body text; decorative pastels are not used for essential copy
+
+## Browser support
+
+Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). The layout uses CSS Grid, `clamp()`, and `IntersectionObserver`. When JavaScript is unavailable, the page stays readable in Laura mode. The mode control, countdown, and RSVP demo interaction require JavaScript.
+
+## Credits
+
+- Typefaces: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script), and [Jost](https://fonts.google.com/specimen/Jost) via Google Fonts (SIL Open Font License).
+- Illustrations, monogram, and social card: hand-authored SVG for this project.
+- Inspiration: a spring-garden Pinterest board — daffodils, pastel palette cards, pressed petals, gilt invitation rules, and airy editorial layouts.
+
+This is a personal template. Use it, change it, and make it yours.

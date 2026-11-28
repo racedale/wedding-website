@@ -1,0 +1,190 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright";
+import { startWorker } from "./worker-runtime.mjs";
+
+const runtime = startWorker();
+let browser;
+before(async () => {
+  browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL });
+});
+after(async () => {
+  await browser?.close();
+  await runtime.dispose();
+});
+
+async function openPage(t, options) {
+  const page = await browser.newPage(options);
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  await page.route(/https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, (route) => route.abort());
+  return page;
+}
+
+test("guests get Laura mode by default and can tab to the control and remember Dale mode", async (t) => {
+  const page = await openPage(t, { colorScheme: "dark", reducedMotion: "no-preference" });
+  await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  assert.equal(await mode.inputValue(), "laura");
+  assert.equal(await page.locator(".petal").count(), 14);
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "FAQ" }).focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await mode.evaluate((control) => control === control.ownerDocument.activeElement), true);
+
+  await mode.selectOption({ label: "Dale mode" });
+  assert.equal(await page.locator(".petal").count(), 0);
+  assert.equal(await page.locator(".snowflake").count(), 14);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(await mode.inputValue(), "dale");
+  assert.equal(await page.locator(".snowflake").count(), 14);
+});
+
+test("mobile guests can change mode when storage is blocked and reduced motion removes active decorations", async (t) => {
+  const page = await openPage(t, { viewport: { width: 360, height: 640 }, reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage unavailable", "SecurityError"); },
+    });
+  });
+  await page.goto((await runtime.ready).href);
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  const particles = page.locator(".petal, .snowflake");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("link", { name: "Our Story" }).first().waitFor();
+  for (const choice of ["dale", "laura", "dale"]) {
+    await mode.selectOption(choice);
+    assert.equal(await particles.count(), 14);
+  }
+  assert.match(await page.getByRole("status").innerText(), /couldn't save your choice/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(() => !document.querySelector(".petal, .snowflake"));
+  await mode.selectOption("laura");
+  assert.equal(await particles.count(), 0);
+  await page.reload();
+  assert.equal(await mode.inputValue(), "laura");
+  assert.equal(await particles.count(), 0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await particles.first().waitFor();
+  assert.equal(await page.locator(".petal").count(), 14);
+});
+
+test("direct links in the off state stay RSVP-free and readable without JavaScript", async (t) => {
+  const page = await openPage(t, { javaScriptEnabled: false, colorScheme: "dark" });
+  await page.goto(new URL("/index.html#rsvp", await runtime.ready).href);
+  assert.equal(await page.locator("#rsvp, a[href='#rsvp']").count(), 0);
+  assert.equal(await page.getByRole("combobox", { name: "Site mode" }).count(), 0);
+  assert.equal(await page.locator("#story [data-reveal]").first().evaluate((el) => getComputedStyle(el).opacity), "1");
+  assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
+});
+
+test("the torn top of each deckled card joins both side borders", async (t) => {
+  const page = await openPage(t, { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+
+  for (const [mode, direction, path, selectors] of [
+    ["laura", -1, "/", [".travel-card.deckle", ".registry-card.deckle"]],
+    ["dale", 1, "/", [".travel-card.deckle", ".registry-card.deckle"]],
+    [null, -1, "/style-guide.html", [".paper-card.deckle"]],
+  ]) {
+    await page.goto(new URL(path, await runtime.ready).href);
+    if (mode) await page.getByRole("combobox", { name: "Site mode" }).selectOption(mode);
+    for (const selector of selectors) {
+      const box = await page.locator(selector).first().evaluate((el) => {
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        const { left, right, top } = el.getBoundingClientRect();
+        return { left, right, top };
+      });
+      const screenshot = await page.screenshot({ scale: "css" });
+      const { gapRows, seam, hairline } = await page.evaluate(async ({ box, direction, png }) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+        const brightness = (x, y) => {
+          const [red, green, blue] = context.getImageData(x, y, 1, 1).data;
+          return (red + green + blue) / 3;
+        };
+        const top = Math.round(box.top);
+        const gapRows = [];
+        for (const [side, x, inward] of [["left", Math.round(box.left), 1], ["right", Math.round(box.right) - 1, -1]]) {
+          for (let offset = -5; offset <= 12; offset += 1) {
+            const y = top + offset;
+            const edge = brightness(x, y);
+            if ([x - inward * 3, x + inward * 3].some((neighbor) => direction * (edge - brightness(neighbor, y)) < 10)) {
+              gapRows.push(`${side} ${offset}px`);
+            }
+          }
+        }
+        const center = Math.round((box.left + box.right) / 2);
+        const wave = Math.round(box.left) + 16;
+        return {
+          gapRows,
+          seam: Math.abs(brightness(center, top) - brightness(center, top + 5)),
+          hairline: Math.max(...[-11, -10, -9].map((dy) => direction * (brightness(wave, top + dy) - brightness(wave, top + 5)))),
+        };
+      }, { box, direction, png: screenshot.toString("base64") });
+      const card = `${mode ?? "guide"} ${selector}`;
+      assert.deepEqual(gapRows, [], `${card} has a break where the torn top meets the card`);
+      assert.ok(seam < 3, `${card} has a straight seam under the tear`);
+      assert.ok(hairline >= 7, `${card} lacks a visible hairline along the tear`);
+    }
+  }
+});
+
+test("with RSVP enabled a guest can validate, save and edit a demo reply in Dale mode", async (t) => {
+  const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+  await page.getByRole("link", { name: "Kindly RSVP" }).click();
+  const send = page.getByRole("button", { name: "Send my reply" });
+  const name = page.getByRole("textbox", { name: "Full name" });
+  await send.click();
+  assert.equal(await name.getAttribute("aria-invalid"), "true");
+  await name.fill("Test Guest");
+  await page.getByRole("textbox", { name: "Email" }).fill("guest@example.test");
+  await page.getByText("Joyfully accepts", { exact: true }).click();
+  await send.click();
+  await page.getByRole("heading", { name: "Thank you, Test!" }).waitFor();
+  assert.match(await page.locator("#rsvp-success").innerText(), /saved in this browser only/);
+  await page.getByRole("button", { name: "Edit my reply" }).click();
+  assert.equal(await name.inputValue(), "Test Guest");
+  await page.reload();
+  assert.equal(await name.inputValue(), "Test Guest");
+});
+
+test("essential text, field boundaries and keyboard focus meet contrast minimums in both modes", async (t) => {
+  const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  const luminance = (rgb) => rgb.match(/\d+/g).slice(0, 3).map((value) => {
+    const channel = Number(value) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+
+  for (const choice of ["laura", "dale"]) {
+    await mode.selectOption(choice);
+    await page.getByRole("button", { name: "Send my reply" }).click();
+    const samples = await page.evaluate(() => {
+      const read = (selector, property) => getComputedStyle(document.querySelector(selector))[property];
+      return [
+        ["FAQ body", read(".faq-intro .lede", "color"), read(".faq", "backgroundColor"), 4.5],
+        ["FAQ link", read(".faq-intro a", "color"), read(".faq", "backgroundColor"), 4.5],
+        ["mode selector", read(".mode-select", "color"), read(".mode-select", "backgroundColor"), 4.5],
+        ["RSVP button", read(".form-actions .btn", "color"), read(".form-actions .btn", "backgroundColor"), 4.5],
+        ["RSVP label", read("label[for='rsvp-name']", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
+        ["RSVP error", read("#err-name", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
+        ["field border", read("#rsvp-message", "borderColor"), read(".rsvp-card", "backgroundColor"), 3],
+        ["field focus", read("#rsvp-name", "outlineColor"), read(".rsvp-card", "backgroundColor"), 3],
+      ];
+    });
+
+    for (const [label, ink, ground, minimum] of samples) {
+      const values = [luminance(ink), luminance(ground)];
+      const ratio = (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
+      assert.ok(ratio >= minimum, `${choice} ${label} contrast: ${ratio.toFixed(2)} (expected ${minimum})`);
+    }
+  }
+});

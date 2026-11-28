@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="qrTitle qrDesc">
+  <title id="qrTitle">Placeholder QR code</title>
+  <desc id="qrDesc">A dashed QR-shaped frame marked QR. It encodes nothing and is waiting for the real photo-album link.</desc>
+
+  <rect width="240" height="240" fill="#FFFDF8"/>
+
+  <!-- three finder squares, drawn as frames -->
+  <g fill="none" stroke="#56705F" stroke-opacity=".45" stroke-width="9">
+    <rect x="24" y="24" width="52" height="52" rx="3"/>
+    <rect x="164" y="24" width="52" height="52" rx="3"/>
+    <rect x="24" y="164" width="52" height="52" rx="3"/>
+  </g>
+  <g fill="#56705F" fill-opacity=".45">
+    <rect x="46" y="46" width="8" height="8"/>
+    <rect x="186" y="46" width="8" height="8"/>
+    <rect x="46" y="186" width="8" height="8"/>
+  </g>
+
+  <!-- scattered modules, deliberately sparse so nothing decodes -->
+  <g fill="#6E8E78" fill-opacity=".26">
+    <rect x="96" y="30" width="10" height="10"/>
+    <rect x="120" y="30" width="10" height="10"/>
+    <rect x="140" y="52" width="10" height="10"/>
+    <rect x="30" y="96" width="10" height="10"/>
+    <rect x="52" y="118" width="10" height="10"/>
+    <rect x="96" y="96" width="10" height="10"/>
+    <rect x="140" y="140" width="10" height="10"/>
+    <rect x="186" y="96" width="10" height="10"/>
+    <rect x="200" y="140" width="10" height="10"/>
+    <rect x="96" y="200" width="10" height="10"/>
+    <rect x="140" y="200" width="10" height="10"/>
+    <rect x="186" y="200" width="10" height="10"/>
+  </g>
+
+  <!-- centre label -->
+  <g transform="translate(120 120)">
+    <circle r="34" fill="#FFFDF8" stroke="#C9A45C" stroke-opacity=".45"/>
+    <text y="9" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="28" letter-spacing="1" fill="#9A4F57">QR</text>
+  </g>
+</svg>

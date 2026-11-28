@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper &amp; Petals — Combined Style Guide</title>
+<meta name="description" content="The unified Laura &amp; Dale design system: the clean spring palette, typography and motion, printed on handmade paper with refined botanical motifs.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/combined-guide.css?v=20261128-deckle">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">L<em>&amp;</em>D</a>
+      <nav class="topnav" aria-label="Guide sections">
+        <a href="#colour">Colour</a>
+        <a href="#type">Type</a>
+        <a href="#paper">Paper</a>
+        <a href="#motifs">Motifs</a>
+        <a href="#components">Components</a>
+        <a href="#motion">Motion</a>
+        <span class="topnav-sep" aria-hidden="true"></span>
+        <a href="index.html" data-offsite>Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -------------------------------------------------- -->
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Unified design system · March 2027</p>
+        <h1>Paper<br><em>&amp;</em> petals</h1>
+        <p class="subtitle">The combined style guide</p>
+        <p class="lede">The spring palette, typography and motion of the first guide, printed on the handmade paper of the second. Daffodils, deckled edges, drifting petals — and nothing brown.</p>
+        <ul class="hero-meta">
+          <li>Clean palette</li>
+          <li>Cormorant + Jost</li>
+          <li>Torn paper</li>
+          <li>Petal motion</li>
+        </ul>
+      </div>
+
+      <figure class="hero-art">
+        <div class="art-frame">
+          <img src="assets/img/pressed/books.svg" width="280" height="240" alt="A stack of cloth-bound books with a vase of daffodils">
+          <figcaption class="art-caption">pressed from the garden</figcaption>
+        </div>
+        <div class="petals" aria-hidden="true"></div>
+      </figure>
+    </section>
+
+    <!-- 01 Foundations ---------------------------------------- -->
+    <section class="wrap section" id="foundations">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">01</span> Three good ideas, kept</h2>
+        <p class="lede">The combination is deliberately narrow: borrow the paper, keep everything else. If a choice is not on this page, it belongs to one of the earlier guides.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="paper-card deckle" data-reveal>
+          <p class="eyebrow">From the clean guide</p>
+          <h3>The spring palette</h3>
+          <p>Ivory, peach, buttercup, coral, blossom, lilac, seaspray and fern. The colours are unchanged — not warmed, not earthed, not browned.</p>
+          <p class="note">the flowers stay flowers.</p>
+        </article>
+
+        <article class="paper-card deckle" data-reveal>
+          <p class="eyebrow">From the handmade guide</p>
+          <h3>Paper you can feel</h3>
+          <p>A deckled top edge, a woven linen panel, one drift of pressed petals. Texture sits on the surface; it never gets behind the words.</p>
+          <p class="note">made, not manufactured.</p>
+        </article>
+
+        <article class="paper-card deckle" data-reveal>
+          <p class="eyebrow">From the clean guide</p>
+          <h3>A breeze, not a show</h3>
+          <p>Reveals drift up 18px, petals fall slowly, hovers lift two or three. Everything is slow enough to ignore and easy to switch off.</p>
+          <p class="note">nothing bounces.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 Colour --------------------------------------------- -->
+    <section class="section section--cream" id="colour">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2><span class="num">02</span> Colour</h2>
+          <p class="lede">Laura mode keeps the original spring palette. Click any swatch below to copy its hex.</p>
+        </div>
+
+        <p class="subhead">Grounds &amp; ink</p>
+        <div class="color-grid color-grid--grounds">
+          <button class="color" type="button" data-name="Ivory" data-hex="#FBF7EF">
+            <span class="color-chip" style="--chip:#FBF7EF"></span>
+            <span class="color-body"><strong>Ivory</strong><code>#FBF7EF</code><small>Page background</small></span>
+          </button>
+          <button class="color" type="button" data-name="Cream" data-hex="#F6EEDF">
+            <span class="color-chip" style="--chip:#F6EEDF"></span>
+            <span class="color-body"><strong>Cream</strong><code>#F6EEDF</code><small>Alternating band</small></span>
+          </button>
+          <button class="color" type="button" data-name="Paper" data-hex="#FFFDF8">
+            <span class="color-chip" style="--chip:#FFFDF8"></span>
+            <span class="color-body"><strong>Paper</strong><code>#FFFDF8</code><small>Cards &amp; forms</small></span>
+          </button>
+          <button class="color" type="button" data-name="Ink" data-hex="#3C4436">
+            <span class="color-chip" style="--chip:#3C4436"></span>
+            <span class="color-body"><strong>Ink</strong><code>#3C4436</code><small>Headings, body</small></span>
+          </button>
+          <button class="color" type="button" data-name="Ink soft" data-hex="#666D5B">
+            <span class="color-chip" style="--chip:#666D5B"></span>
+            <span class="color-body"><strong>Ink soft</strong><code>#666D5B</code><small>Secondary copy</small></span>
+          </button>
+          <button class="color" type="button" data-name="Fern deep" data-hex="#56705F">
+            <span class="color-chip" style="--chip:#56705F"></span>
+            <span class="color-body"><strong>Fern deep</strong><code>#56705F</code><small>Buttons, footer</small></span>
+          </button>
+        </div>
+
+        <p class="subhead">Spring accents</p>
+        <div class="color-grid color-grid--accents">
+          <button class="color" type="button" data-name="Peach" data-hex="#F6D3B4">
+            <span class="color-chip" style="--chip:#F6D3B4"></span>
+            <span class="color-body"><strong>Peach</strong><code>#F6D3B4</code><small>Warm fill</small></span>
+          </button>
+          <button class="color" type="button" data-name="Buttercup" data-hex="#F7E08A">
+            <span class="color-chip" style="--chip:#F7E08A"></span>
+            <span class="color-body"><strong>Buttercup</strong><code>#F7E08A</code><small>Daffodil petals</small></span>
+          </button>
+          <button class="color" type="button" data-name="Coral" data-hex="#E98C7B">
+            <span class="color-chip" style="--chip:#E98C7B"></span>
+            <span class="color-body"><strong>Coral</strong><code>#E98C7B</code><small>Punctuation</small></span>
+          </button>
+          <button class="color" type="button" data-name="Blossom" data-hex="#F5C6D0">
+            <span class="color-chip" style="--chip:#F5C6D0"></span>
+            <span class="color-body"><strong>Blossom</strong><code>#F5C6D0</code><small>Blush, selection</small></span>
+          </button>
+          <button class="color" type="button" data-name="Lilac" data-hex="#CDBBE3">
+            <span class="color-chip" style="--chip:#CDBBE3"></span>
+            <span class="color-body"><strong>Lilac</strong><code>#CDBBE3</code><small>Bookcloth</small></span>
+          </button>
+          <button class="color" type="button" data-name="Seaspray" data-hex="#BFE0DC">
+            <span class="color-chip" style="--chip:#BFE0DC"></span>
+            <span class="color-body"><strong>Seaspray</strong><code>#BFE0DC</code><small>Cool accent</small></span>
+          </button>
+          <button class="color" type="button" data-name="Fern" data-hex="#6E8E78">
+            <span class="color-chip" style="--chip:#6E8E78"></span>
+            <span class="color-body"><strong>Fern</strong><code>#6E8E78</code><small>Icons, focus</small></span>
+          </button>
+          <button class="color" type="button" data-name="Rose ink" data-hex="#9A4F57">
+            <span class="color-chip" style="--chip:#9A4F57"></span>
+            <span class="color-body"><strong>Rose ink</strong><code>#9A4F57</code><small>Eyebrows, links</small></span>
+          </button>
+          <button class="color" type="button" data-name="Gold" data-hex="#C9A45C">
+            <span class="color-chip" style="--chip:#C9A45C"></span>
+            <span class="color-body"><strong>Gold</strong><code>#C9A45C</code><small>Hairlines, gilt rule</small></span>
+          </button>
+        </div>
+
+        <p class="subhead">Rules</p>
+        <p class="lede" style="max-width:58ch">No brown. Bark was retired with the alternate direction. Pastels stay on surfaces, body copy is ink on ivory or paper, and rose ink is the only accent safe for small text.</p>
+
+        <p class="subhead">Dale mode</p>
+        <p class="lede" style="max-width:58ch">The guest-facing site defaults to Laura mode and remembers an explicit choice. Dale mode brings dark slate paper and light ink to the same typography and paper gestures.</p>
+        <div class="color-grid color-grid--grounds">
+          <button class="color" type="button" data-name="Night slate" data-hex="#171D29">
+            <span class="color-chip" style="--chip:#171D29"></span>
+            <span class="color-body"><strong>Night slate</strong><code>#171D29</code><small>Page and navigation</small></span>
+          </button>
+          <button class="color" type="button" data-name="Slate paper" data-hex="#252E3D">
+            <span class="color-chip" style="--chip:#252E3D"></span>
+            <span class="color-body"><strong>Slate paper</strong><code>#252E3D</code><small>Cards and form surrounds</small></span>
+          </button>
+          <button class="color" type="button" data-name="Frost ink" data-hex="#F4F2EF">
+            <span class="color-chip" style="--chip:#F4F2EF"></span>
+            <span class="color-body"><strong>Frost ink</strong><code>#F4F2EF</code><small>Headings and body</small></span>
+          </button>
+          <button class="color" type="button" data-name="Mist ink" data-hex="#C5CEDC">
+            <span class="color-chip" style="--chip:#C5CEDC"></span>
+            <span class="color-body"><strong>Mist ink</strong><code>#C5CEDC</code><small>Secondary copy</small></span>
+          </button>
+          <button class="color" type="button" data-name="Winter rose" data-hex="#F1AEBF">
+            <span class="color-chip" style="--chip:#F1AEBF"></span>
+            <span class="color-body"><strong>Winter rose</strong><code>#F1AEBF</code><small>Links, eyebrows and focus</small></span>
+          </button>
+          <button class="color" type="button" data-name="Pale fern" data-hex="#A9CFC0">
+            <span class="color-chip" style="--chip:#A9CFC0"></span>
+            <span class="color-body"><strong>Pale fern</strong><code>#A9CFC0</code><small>Primary controls</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Typography ----------------------------------------- -->
+    <section class="wrap section" id="type">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">03</span> Typography</h2>
+        <p class="lede">The original trio, unchanged: Cormorant Garamond for feeling, Jost for information, Pinyon Script for a single word.</p>
+      </div>
+
+      <div class="specimen">
+        <div class="specimen-label">Display<code>Cormorant Garamond</code></div>
+        <div class="spec-display">Joy Burns Center</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Section heading<code>clamp(2.1rem, 4vw, 3.1rem)</code></div>
+        <div class="spec-h2">Where &amp; when</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Lede<code>italic · 1.15–1.4rem</code></div>
+        <div class="spec-lede">A late-winter evening in Denver — daffodils, long tables, and dancing until the candles burn down.</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Body<code>Jost · 1.02rem / 1.75</code></div>
+        <div class="spec-body">We are so glad you are here. Our story began with a shared umbrella and a very slow walk home, and it has been the best kind of weather ever since.</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Small body<code>Jost · .86rem</code></div>
+        <div class="spec-small">Ceremony at four, dinner at six, dancing when the band says so. Shuttles run from the inn every twenty minutes.</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Eyebrow<code>.71rem / .28em</code></div>
+        <div class="spec-eyebrow">The celebration</div>
+      </div>
+      <div class="specimen">
+        <div class="specimen-label">Script accent<code>Pinyon Script · 1.7–2.6rem</code></div>
+        <div class="spec-script">With love</div>
+      </div>
+
+      <div class="grid-2" style="margin-top:2rem">
+        <article class="paper-card deckle" data-reveal>
+          <p class="eyebrow">The invitation block</p>
+          <h3 style="font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;margin-top:.5rem">Together with their families</h3>
+          <p style="font-family:var(--serif);font-size:2.1rem;line-height:1.1;color:var(--ink);margin:.3rem 0">Laura <span style="font-family:var(--script);color:var(--rose-ink)">&amp;</span> Dale</p>
+          <p style="font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.6rem">April the seventeenth, two thousand twenty-seven</p>
+          <p class="note">Joy Burns Center, Denver</p>
+        </article>
+
+        <article class="paper-card" data-reveal>
+          <h3>Three rules of type</h3>
+          <p><strong>Serif is emotion.</strong> Names, titles, dates, the <span style="font-family:var(--script);color:var(--rose-ink)">&amp;</span>. Never set a form label in it.</p>
+          <p><strong>Sans is information.</strong> Navigation, buttons, labels, body copy. It should disappear.</p>
+          <p><strong>Script is one word.</strong> An ampersand, a signature, a caption. Never a sentence and never a button.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 Paper ---------------------------------------------- -->
+    <section class="section section--sage" id="paper">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2><span class="num">04</span> Paper &amp; texture</h2>
+          <p class="lede">Four gestures, all optional, all quiet: torn paper, woven linen, a drift of pressed petals and a gilt rule. Colour comes from the spring palette; the texture supplies the handmade feel.</p>
+        </div>
+
+        <div class="texture-grid">
+          <figure class="texture" data-reveal>
+            <div class="texture-demo linen">
+              <div class="paper-card deckle" style="width:100%;max-width:230px;padding:1.7rem 1.2rem 1.2rem">
+                <p class="hand" style="font-size:1.45rem;margin:0">torn, not cut</p>
+                <p style="margin:.3rem 0 0;font-size:.8rem">One deckled edge, outlined in ink and filled with the card's own paper.</p>
+              </div>
+            </div>
+            <figcaption><strong>Deckled paper</strong>From the handmade guide. A hairline along the tear and a border up each side keep it visible on cream.</figcaption>
+          </figure>
+
+          <figure class="texture" data-reveal>
+            <div class="texture-demo">
+              <div class="weave linen" role="img" aria-label="A woven linen swatch"></div>
+            </div>
+            <figcaption><strong>Woven linen</strong>Two fine gradients at 4px. Under 7% ink, so type stays crisp.</figcaption>
+          </figure>
+
+          <figure class="texture" data-reveal>
+            <div class="texture-demo">
+              <div class="petal-band" role="img" aria-label="A band of pressed blossom and buttercup petals"></div>
+            </div>
+            <figcaption><strong>Pressed petals</strong>One faded band between sections. Blossom and buttercup, pressed flat — never behind body copy.</figcaption>
+          </figure>
+
+          <figure class="texture" data-reveal>
+            <div class="texture-demo" style="background:var(--sage-tint)">
+              <div class="paper-card gilt" style="width:100%;max-width:230px;padding:1.5rem 1.2rem 1.2rem">
+                <p class="hand" style="font-size:1.45rem;margin:0">a gilt rule</p>
+                <p style="margin:.3rem 0 0;font-size:.8rem">A single gold hairline set in from the edge, like a bookplate's rule.</p>
+              </div>
+            </div>
+            <figcaption><strong>Gilt rule</strong>From the clean guide, refined. One inset hairline in gold — the clean counterpoint to the torn edge.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Motifs --------------------------------------------- -->
+    <section class="wrap section" id="motifs">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">05</span> Motifs</h2>
+        <p class="lede">Redrawn for this guide: finer strokes, no cartoon faces, no heavy outlines. Botanical first, decorative second.</p>
+      </div>
+
+      <div class="motif-grid">
+        <figure class="motif motif--tall" data-reveal>
+          <img src="assets/img/pressed/daffodil.svg" width="160" height="260" alt="A fine-line botanical daffodil">
+          <span>daffodil</span>
+        </figure>
+        <figure class="motif" data-reveal>
+          <img src="assets/img/pressed/bee.svg" width="120" height="80" alt="A fine-line honeybee">
+          <span>honeybee</span>
+        </figure>
+        <figure class="motif motif--tall" data-reveal>
+          <img src="assets/img/pressed/books.svg" width="280" height="240" alt="A stack of cloth-bound books with a vase of daffodils">
+          <span>the bookshelf</span>
+        </figure>
+        <figure class="motif" data-reveal>
+          <img src="assets/img/pressed/petal.svg" width="120" height="120" alt="A pressed blossom petal">
+          <span>a pressed petal</span>
+        </figure>
+      </div>
+
+      <div style="margin-top:2.2rem" data-reveal>
+        <div class="bookplate">
+          <p class="hand" style="margin:0">Ex Libris</p>
+          <h3>Laura &amp; Dale</h3>
+          <p>Denver · 2027</p>
+        </div>
+        <p class="lede" style="text-align:center;max-width:44ch;margin:1rem auto 0;font-size:1rem">One bookplate, once — on the story or registry section. It is a stamp, not a pattern.</p>
+      </div>
+    </section>
+
+    <!-- 06 Components ----------------------------------------- -->
+    <section class="section section--cream" id="components">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2><span class="num">06</span> Components</h2>
+          <p class="lede">The clean guide's shapes in the spring palette, finished with paper edges where they add warmth.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="paper-card" data-reveal>
+            <p class="subhead" style="margin-top:0">Buttons</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
+              <a class="btn" href="#components">Reply with joy</a>
+              <a class="btn btn--ghost" href="#components">See the venue</a>
+            </div>
+            <p style="margin-top:.9rem"><a class="btn btn--text" href="#components">A tertiary link</a></p>
+            <p style="font-size:.78rem">Fern-deep fill, ivory label, two-pixel lift. One primary button per view.</p>
+          </article>
+
+          <article class="paper-card" data-reveal>
+            <p class="subhead" style="margin-top:0">Labels &amp; icons</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+              <span class="label">march 2027</span>
+              <span class="label">cocktail formal</span>
+            </div>
+            <div style="display:flex;gap:1rem;margin-top:1.2rem;color:var(--fern-deep)">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Leaf icon"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5C4.5 10.5 9.5 4.8 20 4.5c.3 10.4-6 15-15.5 15Z"/><path d="M4.5 19.5c4.2-4.4 8-8.4 11.5-11.2"/></g></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Pin icon"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></g></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Calendar icon"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></g></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Rings icon"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.4 13.9 6 12 8.6 10.1 6 12 3.4Z"/><circle cx="9.3" cy="14" r="5"/><circle cx="14.7" cy="14" r="5"/></g></svg>
+            </div>
+            <p style="font-size:.78rem">The leaf is redrawn: one clean outline and a single midrib, no stray curve.</p>
+          </article>
+
+          <article class="paper-card deckle" data-reveal>
+            <p class="subhead" style="margin-top:0">The deckled card</p>
+            <h3>Where to stay</h3>
+            <p>Paper, a torn top edge, a hairline in ink. One soft shadow, never a hard drop.</p>
+            <p class="note">ask for the garden rooms.</p>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.2rem">
+          <article class="paper-card linen" data-reveal>
+            <p class="subhead" style="margin-top:0">Fields</p>
+            <div class="grid-2" style="gap:.9rem">
+              <div class="field">
+                <label for="cg-name">Full name</label>
+                <input id="cg-name" type="text" placeholder="Laura Vance">
+              </div>
+              <div class="field" style="margin-top:0">
+                <label for="cg-email">Email</label>
+                <input id="cg-email" type="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <p style="margin-top:.9rem;font-size:.78rem">Paper ground, fern focus ring. The input is a sheet laid on the page, not a floating box.</p>
+          </article>
+
+          <article class="paper-card" data-reveal>
+            <p class="subhead" style="margin-top:0">Accordion</p>
+            <div class="faq">
+              <div class="faq-item is-open">
+                <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="true">Can I bring a plus-one?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+                <div class="faq-a" aria-hidden="false"><div><p>Your invitation names everyone we have room for. If it says “and guest”, bring them — and tell us their name in the RSVP.</p></div></div>
+              </div>
+              <div class="faq-item">
+                <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false">Is there parking?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+                <div class="faq-a" aria-hidden="true"><div><p>Yes — free on-site parking, plus a shuttle from the inn every twenty minutes.</p></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Motion --------------------------------------------- -->
+    <section class="wrap section" id="motion">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">07</span> Motion</h2>
+        <p class="lede">The first guide's timings, unchanged. Slow, soft, and entirely optional.</p>
+      </div>
+
+      <table class="motion-table">
+        <thead>
+          <tr><th scope="col">Interaction</th><th scope="col">Spec</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Scroll reveal</td><td>700ms · 18px rise · 90ms stagger</td></tr>
+          <tr><td>Button hover</td><td>300ms · 2px lift · soft shadow</td></tr>
+          <tr><td>Card hover</td><td>350ms · 3–4px lift</td></tr>
+          <tr><td>Laura mode petals / Dale mode snowflakes</td><td>15–29s fall · 14 max · 45px drift</td></tr>
+          <tr><td>Toast</td><td>300ms fade · visible 2.2s</td></tr>
+          <tr><td>Accordion</td><td>400ms grid-row expand</td></tr>
+          <tr><td>Reduced motion</td><td>All of it off</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top:1.6rem">
+        <div class="motion-demo" data-reveal>
+          <div class="motion-card"><span>Hover to feel the lift</span><code>translateY(-4px)</code></div>
+          <div class="motion-card"><span>Petals drift, they do not spin</span><code>280deg / 20s</code></div>
+          <button class="btn btn--ghost" type="button" data-toast-demo style="justify-self:start">Test the toast</button>
+        </div>
+
+        <div class="petal-box" aria-hidden="true" data-petal-box></div>
+      </div>
+    </section>
+
+    <!-- 08 Voice ---------------------------------------------- -->
+    <section class="wrap section" id="voice">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">08</span> Voice</h2>
+        <p class="lede">Warm, direct, first person plural. The handmade direction contributed one rule worth keeping: one gentle wink per page, then back to the wedding.</p>
+      </div>
+
+      <div class="voice">
+        <div class="voice-row"><span>Yes</span><p>“We can’t wait to celebrate with you.”</p></div>
+        <div class="voice-row"><span>Yes</span><p>“Ceremony at four. Dinner at six. Dancing when the band says so.”</p></div>
+        <div class="voice-row"><span>Once</span><p>“There will, of course, be second breakfast.”</p></div>
+        <div class="voice-row is-no"><span>No</span><p>“Join us for our special day!!!”</p></div>
+        <div class="voice-row is-no"><span>No</span><p>“We’re getting hitched 🎉”</p></div>
+      </div>
+    </section>
+
+    <!-- 09 Rules ---------------------------------------------- -->
+    <section class="wrap section" id="rules">
+      <div class="section-head" data-reveal>
+        <h2><span class="num">09</span> Do &amp; don’t</h2>
+      </div>
+
+      <div class="rules">
+        <div class="paper-card rules--yes" data-reveal>
+          <h3>Do</h3>
+          <ul>
+            <li>Keep the spring palette exactly as it is.</li>
+            <li>Use Cormorant, Jost and Pinyon in their assigned roles.</li>
+            <li>Tear one edge, then stop.</li>
+            <li>Let the paper carry the handmade feeling.</li>
+            <li>Use one motif per section.</li>
+            <li>Respect reduced motion.</li>
+            <li>Keep the words warmer than the ornament.</li>
+          </ul>
+        </div>
+        <div class="paper-card rules--no" data-reveal>
+          <h3>Don’t</h3>
+          <ul>
+            <li>Add brown, bark or sepia back in.</li>
+            <li>Deckle every card and box.</li>
+            <li>Run a petal band behind body copy.</li>
+            <li>Set paragraphs in the display or script face.</li>
+            <li>Use more than one wink per page.</li>
+            <li>Let a motif become a mascot.</li>
+            <li>Let the theme outgrow the wedding.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap divider" aria-hidden="true">
+      <img src="assets/img/pressed/daffodil.svg" width="22" height="40" alt="">
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="index.html">L<em>&amp;</em>D</a>
+        <p>Paper &amp; petals · unified direction</p>
+      </div>
+      <nav aria-label="Footer links">
+        <span>Prior directions archived internally</span>
+        <a href="index.html">The site</a>
+        <a href="#foundations">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* Toast -------------------------------------------------- */
+  const toast = $("#toast");
+  let toastTimer;
+  const showToast = (message) => {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    requestAnimationFrame(() => toast.classList.add("is-visible"));
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+      setTimeout(() => { toast.hidden = true; }, 300);
+    }, 2200);
+  };
+
+  /* Copy swatches ------------------------------------------ */
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      helper.remove();
+      return ok;
+    }
+  };
+
+  $$(".color").forEach((swatch) => {
+    swatch.addEventListener("click", async () => {
+      const copied = await copyText(swatch.dataset.hex);
+      showToast(copied
+        ? `${swatch.dataset.name} ${swatch.dataset.hex} copied`
+        : `${swatch.dataset.name} is ${swatch.dataset.hex}`);
+    });
+  });
+
+  const toastDemo = $("[data-toast-demo]");
+  if (toastDemo) {
+    toastDemo.addEventListener("click", () => showToast("This is the toast — visible for 2.2 seconds"));
+  }
+
+  /* Reveal on scroll --------------------------------------- */
+  const revealItems = $$("[data-reveal]");
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealItems.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children).filter((n) => n.hasAttribute("data-reveal"));
+      el.style.transitionDelay = `${Math.min(siblings.indexOf(el) * 90, 360)}ms`;
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealItems.forEach((el) => observer.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* Petals -------------------------------------------------- */
+  const colors = ["#F5C6D0", "#F7E08A", "#F6D3B4", "#EFB7C4", "#FBEBC4"];
+  const spawnPetals = (field, count) => {
+    if (!field || reduceMotion) return;
+    for (let i = 0; i < count; i += 1) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.setProperty("--x", `${Math.random() * 100}%`);
+      petal.style.setProperty("--delay", `${-Math.random() * 18}s`);
+      petal.style.setProperty("--dur", `${16 + Math.random() * 12}s`);
+      petal.style.setProperty("--drift", `${Math.random() * 80 - 40}px`);
+      petal.style.background = colors[i % colors.length];
+      field.appendChild(petal);
+    }
+  };
+  spawnPetals($(".petals"), 10);
+  spawnPetals($("[data-petal-box]"), 9);
+
+  /* Accordion ----------------------------------------------- */
+  const faqItems = $$(".faq-item");
+  faqItems.forEach((item) => {
+    const button = $(".faq-q", item);
+    if (!button) return;
+    button.addEventListener("click", () => {
+      const open = item.classList.contains("is-open");
+      faqItems.forEach((other) => {
+        other.classList.remove("is-open");
+        $(".faq-q", other).setAttribute("aria-expanded", "false");
+        $(".faq-a", other).setAttribute("aria-hidden", "true");
+      });
+      if (!open) {
+        item.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+        $(".faq-a", item).setAttribute("aria-hidden", "false");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

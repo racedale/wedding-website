@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-labelledby="t">
+  <title id="t">A fine-line honeybee</title>
+  <g fill="none" stroke="#3C4436" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 58c17-19 31-25 45-19" stroke-width="1" stroke-dasharray="1 5" opacity=".4"/>
+    <g transform="translate(78 40) rotate(-12)" stroke-width="1.1">
+      <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#F7E08A" fill-opacity=".45"/>
+      <path d="M-6-9.2c2 5 2 13 0 18.4" stroke-width=".9"/>
+      <path d="M2-9.6c2 5 2 14 0 19.2" stroke-width=".9"/>
+      <path d="M9-8c1.5 4 1.5 12 0 16" stroke-width=".9"/>
+      <ellipse cx="-4" cy="-12" rx="10" ry="5" fill="#FFFDF8" fill-opacity=".65" transform="rotate(-24 -4 -12)" stroke-width=".9"/>
+      <path d="M-10-14c3-2 7-2 9 0" stroke-width=".7" stroke-opacity=".6"/>
+      <path d="M-14-3c-4-1-6-3-7-6M-14 3c-4 1-6 3-7 5" stroke-width=".9"/>
+      <circle cx="-15" cy="0" r="3.1" fill="#3C4436" stroke="none"/>
+    </g>
+  </g>
+</svg>

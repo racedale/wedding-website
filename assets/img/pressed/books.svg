@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" role="img" aria-labelledby="t">
+  <title id="t">A stack of cloth-bound books with a vase of daffodils</title>
+  <ellipse cx="140" cy="216" rx="86" ry="6.5" fill="#3C4436" fill-opacity=".05"/>
+  <g fill="none" stroke="#3C4436" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="36" y="182" width="196" height="26" rx="3" fill="#CDBBE3" fill-opacity=".38"/>
+    <path d="M52 182v26"/>
+    <path d="M220 186h6v18h-6" fill="#FFFDF8" fill-opacity=".7" stroke-width=".85"/>
+    <path d="M38 188h192" stroke-width=".7" stroke-opacity=".3"/>
+
+    <rect x="50" y="156" width="166" height="26" rx="3" fill="#BFE0DC" fill-opacity=".45"/>
+    <path d="M64 156v26"/>
+    <path d="M204 160h6v18h-6" fill="#FFFDF8" fill-opacity=".7" stroke-width=".85"/>
+    <path d="M52 162h162" stroke-width=".7" stroke-opacity=".3"/>
+
+    <rect x="44" y="130" width="178" height="26" rx="3" fill="#F5C6D0" fill-opacity=".5"/>
+    <path d="M58 130v26"/>
+    <path d="M210 134h6v18h-6" fill="#FFFDF8" fill-opacity=".7" stroke-width=".85"/>
+    <path d="M72 143h46" stroke-width=".8" stroke-opacity=".4"/>
+
+    <path d="M122 130l2-31h32l2 31" fill="#F6EEDF" fill-opacity=".85"/>
+    <path d="M119 99h42" stroke-width="1"/>
+    <path d="M124 106h32" stroke-width=".7" stroke-opacity=".4"/>
+
+    <path d="M138 99c-2-14-1-27 2-39"/>
+    <path d="M148 99c2-10 5-17 9-25"/>
+    <path d="M135 100c-8-2-14-7-18-14 8 1 14 6 19 13" fill="#BFD8BF" fill-opacity=".35" stroke-width=".9"/>
+    <path d="M152 100c7-3 12-8 15-15-7 2-12 7-16 13" fill="#BFD8BF" fill-opacity=".35" stroke-width=".9"/>
+
+    <g transform="translate(140 55) scale(.62)">
+      <g fill="#F7E08A" fill-opacity=".55">
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(60)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(120)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(180)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(240)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(300)"/>
+      </g>
+      <g stroke-width=".8" stroke-opacity=".4">
+        <path d="M0-10V-28"/>
+        <path d="M0-10V-28" transform="rotate(60)"/>
+        <path d="M0-10V-28" transform="rotate(120)"/>
+        <path d="M0-10V-28" transform="rotate(180)"/>
+        <path d="M0-10V-28" transform="rotate(240)"/>
+        <path d="M0-10V-28" transform="rotate(300)"/>
+      </g>
+      <path d="M-9-5c0 12 4 19 9 19s9-7 9-19" fill="#EFC75E" fill-opacity=".5"/>
+      <path d="M-9-5c3-2.6 6-3.8 9-3.8S6-7.6 9-5"/>
+    </g>
+
+    <g transform="translate(159 70) scale(.46)">
+      <g fill="#F7E08A" fill-opacity=".55">
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(60)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(120)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(180)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(240)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(300)"/>
+      </g>
+      <path d="M-9-5c0 12 4 19 9 19s9-7 9-19" fill="#EFC75E" fill-opacity=".5"/>
+      <path d="M-9-5c3-2.6 6-3.8 9-3.8S6-7.6 9-5"/>
+    </g>
+  </g>
+</svg>

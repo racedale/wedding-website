@@ -1,0 +1,45 @@
+# Files Wrangler must not upload as public assets.
+# Same syntax as .gitignore, read from the assets directory root.
+
+# Repo-only documentation and working material
+archive/
+.scratch/
+docs/
+test/
+AGENTS.md
+README.md
+GLOSSARY.md
+
+# Deployment plumbing
+src/
+wrangler.jsonc
+.assetsignore
+_headers
+.git
+.gitignore
+.wrangler/
+.cloudflare/
+node_modules/
+package*.json
+
+# Local configuration and credentials
+.env
+.env.*
+.envrc
+.dev.vars
+.dev.vars.*
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Stylesheet for the archived handmade guide, which does not deploy
+assets/css/hobbit-guide.css
+
+# Editor and OS noise
+.DS_Store
+*.log

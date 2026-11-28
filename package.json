@@ -1,0 +1,12 @@
+{
+  "name": "wedding-website",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261127.0-beta",
+    "playwright": "1.65.1",
+    "wrangler": "4.169.0"
+  }
+}

@@ -1,0 +1,25 @@
+# Dependencies and local tool state
+node_modules/
+.wrangler/
+.cloudflare/
+.DS_Store
+*.log
+
+# Local planning and retired site drafts
+.scratch/
+archive/
+
+# Local configuration and credentials
+.env
+.env.*
+.envrc
+.dev.vars
+.dev.vars.*
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx

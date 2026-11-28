@@ -1,0 +1,34 @@
+{
+  // Cloudflare Workers static assets. No build step: the repository root is
+  // the asset directory, and .assetsignore keeps repo-only material out.
+  // See docs/adr/0004-cloudflare-workers-static-assets.md
+  "name": "wedding-website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-28",
+  "flagship": [
+    {
+      "binding": "FLAGS",
+      "app_id": "19736e2b-7315-4f1d-9a75-1f13cc7c865b"
+    }
+  ],
+  "observability": {
+    "logs": { "enabled": true, "invocation_logs": false }
+  },
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "routes": [
+    {
+      "pattern": "daleandlaura.wedding",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.daleandlaura.wedding",
+      "custom_domain": true
+    }
+  ]
+}

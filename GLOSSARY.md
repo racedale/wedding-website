@@ -1,0 +1,84 @@
+# Wedding Website
+
+A single-page wedding site for **Laura & Dale**, told in one active design direction and documented by a rendered **design guide** that ships unlinked. The vocabulary below is the shared language for the site, the guide, and the plan to adopt one onto the other.
+
+## Language
+
+**Paper & Petals**:
+The active design direction — the clean guide's colour, type and motion printed on handmade paper. The only direction the **guest-facing site** uses.
+_Avoid_: combined guide, Paper and Petals, the new look
+
+**Guest-facing site**:
+The one page a guest sees, at the repository root. The only surface whose copy must be truthful.
+_Avoid_: live site (ambiguous — it has meant both this page and the retired **specimen**)
+
+**Design guide**:
+The rendered and written reference for **Paper & Petals**. Published alongside the site but never linked from it.
+_Avoid_: style guide, reference page
+
+**Specimen**:
+A retired page kept only to show a superseded direction as it once rendered, excluded from deployment.
+_Avoid_: draft, old version
+
+**Identity**:
+The single set of couple, venue, date and contact facts the site states about itself. One set exists at a time, shared by the site and the **design guide**.
+_Avoid_: details, metadata, config
+
+**Laura & Dale**:
+The standing **placeholder** couple for this repository. The names are not real people; the **Identity** fields that reference them are real-shaped but invented.
+_Avoid_: Amelia & James
+
+**Canonical values**:
+The **Identity** facts the site treats as authoritative — names, venue, address, ceremony date and time, email. Every restatement elsewhere is a copy of these.
+
+**Venue**:
+Joy Burns Center, 2044 E. Evans Ave., Denver, CO 80208 — the name the site states, in copy and in the calendar file alike.
+_Avoid_: Knoebel Events (the operating brand at the same address; see ADR-0002)
+
+**Room**:
+A named space inside the **Venue** where part of the day happens: Tuscan Ballroom, Hamill Atrium, Banfi Wine Cellar.
+_Avoid_: location, site
+
+**Gesture**:
+A single handmade surface treatment carried by one component. Four exist: the **deckle**, **linen**, **gilt** and **petal band**. A component carries at most one.
+_Avoid_: texture, treatment, decoration
+
+**Deckle**:
+One torn top edge with an inked hairline, on a component with clean other edges.
+_Avoid_: torn edge, scallop
+
+**Linen**:
+A fine woven pattern filling a panel of short facts, never long copy.
+
+**Gilt rule**:
+A single inset gold hairline just inside a component's own edge. The only gesture on the **RSVP** card.
+_Avoid_: gold border, gold fill
+
+**Petal band**:
+One faded horizontal band of pressed petals laid between sections, never behind copy.
+_Avoid_: petal divider, petal strip
+
+**Motif**:
+A small botanical ornament. At most one per section; none is a mascot. The honeybee motif is deliberately unused.
+
+**Bookplate**:
+A single double-ruled stamp, used once per page, on the story.
+_Avoid_: ex libris card, seal
+
+**Quiet zone**:
+The section deliberately left without a **gesture**, so the page has somewhere to rest. The FAQ.
+
+**Placeholder copy**:
+Invented text that reads as final but is not yet true, marked so it cannot be mistaken for fact.
+_Avoid_: dummy text, lorem
+
+**Marked blank**:
+A copy slot held empty for a fact only the couple can supply — lodging, party policy — rather than invented.
+_Avoid_: TODO, placeholder
+
+**RSVP deadline**:
+February 12, 2027. Stated to guests as copy; not enforced by any behaviour.
+_Avoid_: cutoff, expiry
+
+**Demo mode**:
+The RSVP form's state when no endpoint exists: it validates and stores locally and sends nothing. The site ships in this state and stays there — connecting it is outside the current effort.

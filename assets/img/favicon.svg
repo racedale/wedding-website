@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Laura and Dale monogram">
+  <circle cx="32" cy="32" r="32" fill="#56705F"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#FBF7EF" stroke-opacity=".45"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#FBF7EF">L<tspan fill="#F5C6D0" font-style="italic">&amp;</tspan>D</text>
+</svg>

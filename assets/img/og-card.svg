@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Laura &amp; Dale — March 13, 2027</title>
+  <desc id="ogDesc">A cream card with a fern monogram, the couple's names, and the Joy Burns Center in Denver.</desc>
+
+  <rect width="1200" height="630" fill="#FBF7EF"/>
+  <rect x="34" y="34" width="1132" height="562" fill="#FFFDF8"/>
+  <rect x="42" y="42" width="1116" height="546" fill="none" stroke="#C9A45C" stroke-opacity=".45"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#3C4436" stroke-opacity=".1"/>
+
+  <!-- pressed daffodil, lower left -->
+  <g transform="translate(96 404) scale(.62)" fill="none" stroke="#3C4436" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M80 250c-1.5-46-2-92 0-138"/>
+    <path d="M79 224c-13-8-22-22-24-39 12 5 22 19 27 35Z" fill="#BFD8BF" fill-opacity=".4"/>
+    <path d="M81 210c13-10 22-24 24-42-12 7-21 20-26 37Z" fill="#BFD8BF" fill-opacity=".4"/>
+    <g transform="translate(80 86) scale(1.2)">
+      <g fill="#F7E08A" fill-opacity=".6">
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(60)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(120)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(180)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(240)"/>
+        <path d="M0-7C-8-13-11-25 0-35 11-25 8-13 0-7Z" transform="rotate(300)"/>
+      </g>
+      <circle r="8" fill="#E9A63C" fill-opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- pressed petal, upper right -->
+  <g transform="translate(1010 210) rotate(-18) scale(1.9)" fill="none" stroke="#3C4436" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <path d="M0 0C-22-12-30-38-16-62 2-83 28-80 38-58 50-31 34-13 0 0Z" fill="#F5C6D0" fill-opacity=".4"/>
+    <path d="M0 0C1-22 8-42 24-58" stroke-width=".5" stroke-opacity=".55"/>
+    <circle cx="1" cy="-2" r="2.1" fill="#C9A45C" stroke="none" opacity=".8"/>
+  </g>
+
+  <!-- monogram -->
+  <g transform="translate(600 176)">
+    <circle r="46" fill="#56705F"/>
+    <circle r="41" fill="none" stroke="#FBF7EF" stroke-opacity=".45"/>
+    <text y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#FBF7EF">L<tspan fill="#F5C6D0" font-style="italic">&amp;</tspan>D</text>
+  </g>
+
+  <text x="600" y="330" text-anchor="middle" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="104" letter-spacing="1" fill="#3C4436">Laura <tspan font-style="italic" fill="#9A4F57">&amp;</tspan> Dale</text>
+
+  <g fill="none" stroke="#C9A45C" stroke-opacity=".55" stroke-width="1.2">
+    <path d="M470 372h260"/>
+  </g>
+
+  <text x="600" y="418" text-anchor="middle" font-family="Jost, 'Avenir Next', system-ui, sans-serif" font-size="27" letter-spacing="6.5" fill="#666D5B">MARCH 13, 2027</text>
+  <text x="600" y="462" text-anchor="middle" font-family="Jost, 'Avenir Next', system-ui, sans-serif" font-size="21" letter-spacing="4" fill="#666D5B">JOY BURNS CENTER &#183; DENVER</text>
+
+  <text x="600" y="548" text-anchor="middle" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-style="italic" font-size="30" fill="#9A4F57">We can&#8217;t wait to celebrate with you.</text>
+</svg>
