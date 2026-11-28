@@ -618,7 +618,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
 .split {
   display: grid;
   grid-template-columns: .92fr 1.08fr;
-  align-items: center;
+  align-items: start;
   gap: clamp(2.5rem, 6vw, 6rem);
 }
 
@@ -629,34 +629,57 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
 .story-copy h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: 1.3rem; }
 .story-copy > p:not(.eyebrow):not(.signature) { color: var(--ink-soft); max-width: 54ch; }
 
-.timeline {
-  list-style: none;
-  margin: 2.1rem 0 1.9rem;
-  padding: 0;
-  border-left: 1px solid var(--line);
+.checkout-card {
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px 4px 22px 22px;
+  box-shadow: 0 14px 28px -24px rgba(60, 68, 54, .65);
 }
-.timeline li { position: relative; padding: 0 0 1.55rem 1.8rem; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: -4.5px;
-  top: .55rem;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--blossom);
-  box-shadow: 0 0 0 4px var(--ivory);
+
+.checkout-card__head,
+.checkout-card li {
+  display: grid;
+  grid-template-columns: minmax(116px, .45fr) 1fr;
+  gap: 1.15rem;
 }
-.tl-date {
-  display: block;
+
+.checkout-card__head {
+  padding: .55rem 1rem;
+  color: var(--rose-ink);
   font-size: .64rem;
-  font-weight: 500;
-  letter-spacing: .22em;
+  font-weight: 600;
+  letter-spacing: .2em;
   text-transform: uppercase;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.checkout-card ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checkout-card li {
+  align-items: baseline;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.checkout-card li:last-child {
+  border-bottom: 0;
+}
+.checkout-card time {
+  font-family: var(--serif);
+  font-size: .92rem;
+  font-weight: 500;
   color: var(--rose-ink);
 }
-.timeline h3 { font-size: 1.5rem; margin: .15rem 0 .2rem; }
-.timeline p { margin: 0; font-size: .94rem; line-height: 1.65; color: var(--ink-soft); max-width: 46ch; }
+.checkout-event {
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
 
 .signature { font-family: var(--script); font-size: 2.4rem; color: var(--rose-ink); margin: 0; }
 
@@ -1612,8 +1635,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .story-copy .eyebrow { justify-content: center; }
   .story-copy .eyebrow::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .55; }
   .story-copy > p { margin-inline: auto; }
-  .timeline { text-align: left; max-width: 520px; margin-inline: auto; }
-  .timeline p { margin-inline: 0; }
+  .checkout-card { max-width: 520px; text-align: left; }
 
   .faq-layout, .rsvp-layout { grid-template-columns: 1fr; }
   .faq-intro, .rsvp-intro { position: static; }

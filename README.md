@@ -12,7 +12,7 @@ Built with Astro, TypeScript, and focused React islands. Astro emits complete st
 
 - **Hero** with names, date, venue, RSVP call-to-action, and an illustrated garden arch
 - **Live countdown** to the ceremony
-- **Our story** with a four-milestone timeline and a bookplate
+- **Our story** with a four-milestone library checkout-card timeline
 - **The day** schedule — ceremony, cocktails, dinner, dancing, all in named rooms
 - **Venue & travel** with an address card, a maps link, parking, flights, transit, and March weather
 - **Dress code** guidance, plus a QR placeholder for the shared photo album
@@ -134,7 +134,7 @@ The visible guest copy is composed by `src/components/GuestPage.astro` and the f
 | Monogram `L&D` | `.brand-mark` and `.footer-mono` |
 | Names, date and venue | `.hero` and `.seal` |
 | Countdown label | `Countdown.tsx` |
-| Story, timeline, signature, bookplate | `#story` |
+| Story, checkout-card timeline, signature | `#story` |
 | Schedule and dress-code note | `#day` |
 | Venue, address, travel | `#travel` |
 | Dress code and photo QR | `#details` |
@@ -157,7 +157,7 @@ Two slots are deliberately left blank rather than invented, because getting them
 
 Replace each marker with the real answer. The registry's charity card also carries `[FILL: two charities]`.
 
-The story milestones, drive and transit times, and Registry descriptions are invented placeholder copy — true-shaped but not yet true. Replace them before the site is shared.
+Drive and transit times and Registry descriptions are invented placeholder copy — true-shaped but not yet true. Replace them before the site is shared.
 
 ### 3. Colours and type
 
@@ -178,7 +178,7 @@ All design tokens are at the top of `public/assets/css/styles.css`:
 
 Change a token once and it updates everywhere. The full palette, type scale, and component rules are documented in [`public/STYLE-GUIDE.md`](public/STYLE-GUIDE.md).
 
-The paper gestures — `.deckle`, `.linen`, `.petal-band`, `.bookplate` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md).
+The paper gestures — `.deckle`, `.linen`, and `.petal-band` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md). The story's library checkout-card timeline is a site-specific component rather than a paper gesture.
 
 The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette and drifting petals. **Dale mode** uses dark slate paper, light ink, and falling snowflakes in the hero. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
 

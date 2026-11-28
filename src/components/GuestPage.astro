@@ -148,39 +148,36 @@ import { identity } from "../data/identity";
 
         <div class="story-copy">
           <p class="eyebrow" data-reveal>Our story</p>
-          <h2 data-reveal>It began with a borrowed umbrella</h2>
-          <p class="lede" data-reveal>On a rainy afternoon, {identity.firstNames[0]} ducked under the awning of a tiny bookshop. {identity.firstNames[1]} was already there, pretending to read the same battered copy of <em>The Secret Garden</em>.</p>
-          <p data-reveal>By the time the rain stopped, they had planned a walk, a coffee, and &mdash; though neither would admit it yet &mdash; a life. Six years, one scruffy terrier, and a thousand Sunday breakfasts later, we are ready to say yes in front of everyone we love.</p>
+          <h2 data-reveal>It began with hot chocolate and snow</h2>
+          <p class="lede" data-reveal>{identity.firstNames[0]} and {identity.firstNames[1]}&rsquo;s first date took place at Cultura Chocolate, over shared flights of drinking chocolate and atoles. A few minutes in, it began to snow big, fluffy snowflakes which {identity.firstNames[1]} immediately labeled as &ldquo;Hallmark Christmas movie snow.&rdquo;</p>
+          <p data-reveal>{identity.firstNames[0]} had recently said goodbye to her sweet, needy cat named Winston and apparently the universe had decided it was time for a sweet, even needier dog named Zuko to become part of her life. Luckily, it turned out she liked Zuko&rsquo;s dad {identity.firstNames[1]} a lot too.</p>
 
-          <ol class="timeline" data-reveal>
-            <li>
-              <span class="tl-date">Spring 2019</span>
-              <h3>A rainy afternoon</h3>
-              <p>A borrowed umbrella, a shared book, and a walk that lasted three hours.</p>
-            </li>
-            <li>
-              <span class="tl-date">Summer 2022</span>
-              <h3>The little blue house</h3>
-              <p>We adopted a scruffy terrier named Basil and learned to make Sunday breakfasts together.</p>
-            </li>
-            <li>
-              <span class="tl-date">October 2025</span>
-              <h3>The proposal</h3>
-              <p>On a hillside of late daffodils, {identity.firstNames[1]} asked. {identity.firstNames[0]} said yes before he finished.</p>
-            </li>
-            <li>
-              <span class="tl-date">March 2027</span>
-              <h3>Forever begins</h3>
-              <p>A warm room, a long table, and every person we love.</p>
-            </li>
-          </ol>
           <p class="signature" data-reveal>{identity.firstNames[0]} Landes &amp; {identity.firstNames[1]} Race</p>
 
           <img class="story-motif" src="assets/img/pressed/books.svg" alt="" aria-hidden="true" width="132" height="113">
-          <div class="bookplate" data-reveal>
-            <p class="hand">Ex Libris</p>
-            <h3>{identity.couple}</h3>
-            <p>Denver &middot; 2027</p>
+          <div class="checkout-card" data-reveal>
+            <div class="checkout-card__head" aria-hidden="true">
+              <span>Date</span>
+              <span>Chapter</span>
+            </div>
+            <ol aria-label="Our story timeline">
+              <li>
+                <time datetime="2024-04-20">April 20, 2024</time>
+                <span class="checkout-event">Hallmark movie magic-style first date</span>
+              </li>
+              <li>
+                <time datetime="2026-08-31">August 31, 2026</time>
+                <span class="checkout-event">{identity.firstNames[1]} proposed in a cozy pub in Dublin</span>
+              </li>
+              <li>
+                <time datetime="2026-09-16">September 16, 2026</time>
+                <span class="checkout-event">{identity.firstNames[0]} proposed back, with Zuko looking on</span>
+              </li>
+              <li>
+                <time datetime={identity.weddingDate.split("T")[0]}>{identity.weddingDateLabel}</time>
+                <span class="checkout-event">Time to celebrate!</span>
+              </li>
+            </ol>
           </div>
         </div>
       </div>

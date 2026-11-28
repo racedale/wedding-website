@@ -62,7 +62,7 @@ _Avoid_: petal divider, petal strip
 A small botanical ornament. At most one per section; none is a mascot. The honeybee motif is deliberately unused.
 
 **Bookplate**:
-A single double-ruled stamp, used once per page, on the story.
+An optional double-ruled stamp. The guest-facing story currently uses a library checkout-card timeline in its place.
 _Avoid_: ex libris card, seal
 
 **Quiet zone**:

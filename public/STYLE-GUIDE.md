@@ -230,7 +230,7 @@ Section motifs are hand-authored SVG in `assets/img/pressed/`. Redrawn for this 
 - One motif per section.
 - No faces on the bee, no shadows under every object, no thick uniform outlines.
 - Ornament is decorative: `aria-hidden` or empty `alt`, and behind content.
-- The bookplate is a stamp, used once.
+- The bookplate is an optional stamp, used at most once.
 
 The original [orange-and-white cat](assets/img/cameos/cat.svg) and [blue merle dog](assets/img/cameos/dog.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. Use dark ink and a light outer edge so the silhouettes read on both pale and dark paper.
 
@@ -244,7 +244,7 @@ The original [orange-and-white cat](assets/img/cameos/cat.svg) and [blue merle d
 </div>
 ```
 
-Double-ruled, fern border, paper ground. Use on the story or registry section.
+Double-ruled, fern border, paper ground. Use on the story or registry section when a bookplate fits the content. The guest-facing story currently uses a library checkout-card timeline instead.
 
 ---
 
@@ -347,7 +347,7 @@ The combined guide is standalone (`assets/css/combined-guide.css`). The site cop
 
 What the site carries today:
 
-1. `.deckle` on the travel and registry cards, `.linen` on the venue card, `.gilt` on the RSVP card, `.petal-band` between the story and day sections, and one `.bookplate` on the story. The FAQ is deliberately left flat.
+1. `.deckle` on the travel and registry cards, `.linen` on the venue card, `.gilt` on the RSVP card, and `.petal-band` between the story and day sections. The story replaces the former bookplate with a `.checkout-card` timeline. The FAQ is deliberately left flat.
 2. The refined `assets/img/pressed/` motifs where the guide names them: a daffodil in the hero, books on the story, a petal accent in the registry. The bee is deliberately unused, so no section carries two motifs.
 3. Laura mode's original spring palette and drifting petals; Dale mode's dark palette and falling snowflakes. Typography and paper gestures are shared.
 4. The redrawn leaf symbol, the finer `corner-sprig.svg`, and the L&D favicon.

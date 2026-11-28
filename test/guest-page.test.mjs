@@ -292,6 +292,50 @@ test("direct links in the off state stay RSVP-free and readable without JavaScri
   assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
 });
 
+test("the story leads with the bouquet and presents the chocolate-and-snow history as a checkout card", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
+  await page.goto((await runtime.ready).href);
+
+  const story = page.locator("#story");
+  assert.equal(
+    await story.getByRole("heading", { name: "It began with hot chocolate and snow" }).count(),
+    1,
+  );
+  assert.equal(
+    await story.getByText("Laura and Dale’s first date took place at Cultura Chocolate, over shared flights of drinking chocolate and atoles. A few minutes in, it began to snow big, fluffy snowflakes which Dale immediately labeled as “Hallmark Christmas movie snow.”").count(),
+    1,
+  );
+  assert.equal(
+    await story.getByText("Laura had recently said goodbye to her sweet, needy cat named Winston and apparently the universe had decided it was time for a sweet, even needier dog named Zuko to become part of her life. Luckily, it turned out she liked Zuko’s dad Dale a lot too.").count(),
+    1,
+  );
+  assert.deepEqual(
+    await story.locator(".checkout-card time").allTextContents(),
+    [
+      "April 20, 2024",
+      "August 31, 2026",
+      "September 16, 2026",
+      "March 13, 2027",
+    ],
+  );
+  assert.deepEqual(
+    await story.locator(".checkout-card .checkout-event").allTextContents(),
+    [
+      "Hallmark movie magic-style first date",
+      "Dale proposed in a cozy pub in Dublin",
+      "Laura proposed back, with Zuko looking on",
+      "Time to celebrate!",
+    ],
+  );
+  assert.equal(await story.locator(".bookplate").count(), 0);
+
+  const [art, copy] = await Promise.all([
+    story.locator(".story-art").boundingBox(),
+    story.locator(".story-copy").boundingBox(),
+  ]);
+  assert.ok(art.y <= copy.y + 1, `bouquet starts at ${art.y}px, story copy starts at ${copy.y}px`);
+});
+
 test("unavailable RSVP cannot be restored by storage or hydrated interactions", async (t) => {
   for (const flag of ["off", "missing", "disabled", "mismatch", "throws"]) {
     const page = await openPage(t, {
@@ -501,6 +545,8 @@ test("essential text, field boundaries and keyboard focus meet contrast minimums
         ["RSVP error", read("#err-name", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
         ["field border", read("#rsvp-message", "borderColor"), read(".rsvp-card", "backgroundColor"), 3],
         ["field focus", read("#rsvp-name", "outlineColor"), read(".rsvp-card", "backgroundColor"), 3],
+        ["Story date", read(".checkout-card time", "color"), read(".checkout-card", "backgroundColor"), 4.5],
+        ["Story event", read(".checkout-event", "color"), read(".checkout-card", "backgroundColor"), 4.5],
       ];
     });
 
