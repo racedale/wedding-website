@@ -73,7 +73,7 @@ import { identity } from "../data/identity";
     <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.3 10.8 7-3.6M8.3 13.2l7 3.6"/></g></symbol>
   </svg>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="#top" aria-label={`${identity.shortCouple} — home`}>
         <span class="brand-mark">L<span class="brand-amp">&amp;</span>D</span>
@@ -91,7 +91,7 @@ import { identity } from "../data/identity";
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title">
       <img class="sprig sprig--tl" src="assets/img/corner-sprig.svg" alt="" aria-hidden="true">
       <img class="sprig sprig--br" src="assets/img/corner-sprig.svg" alt="" aria-hidden="true">
       <div class="petals" aria-hidden="true"></div>

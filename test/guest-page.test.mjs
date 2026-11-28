@@ -259,6 +259,22 @@ test("guests get Laura mode by default and can tab to the control and remember D
   assert.equal(await page.locator(".snowflake").count(), 14);
 });
 
+test("guests can return from the footer to the top of the guest-facing site", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const backToTop = page.getByRole("link", { name: "Back to top" });
+
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), "auto");
+  await backToTop.scrollIntoViewIfNeeded();
+  assert.ok(await page.evaluate(() => window.scrollY > 0));
+  await backToTop.focus();
+  await page.keyboard.press("Enter");
+
+  assert.equal(new URL(page.url()).hash, "#top");
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "top");
+});
+
 test("mobile guests can change mode when storage is blocked and reduced motion removes active decorations", async (t) => {
   const page = await openPage(t, { viewport: { width: 360, height: 640 }, reducedMotion: "no-preference" });
   await page.addInitScript(() => {
