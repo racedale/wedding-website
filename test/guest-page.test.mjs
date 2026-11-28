@@ -347,7 +347,7 @@ test("the story leads with the bouquet and presents the chocolate-and-snow histo
     [
       "Hallmark movie magic-style first date",
       "Dale proposed in a cozy pub in Dublin",
-      "Laura proposed back, with Zuko looking on",
+      "Laura proposed back, with Zuko supervising",
       "Time to celebrate!",
     ],
   );
