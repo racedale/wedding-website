@@ -163,9 +163,9 @@ export default function HeaderControls() {
       if (document.hidden || !canAnimate) return;
       const scene = Math.random() < 0.5 ? "cat" : "dog";
       const layer = document.createElement("div");
-      layer.className = "cameo";
+      layer.className = `cameo cameo--${scene}`;
       layer.setAttribute("aria-hidden", "true");
-      const artwork = new Image(200, 112);
+      const artwork = new Image();
       artwork.alt = "";
       layer.appendChild(artwork);
       const cameo: Cameo = { layer, artwork, animation: null };
@@ -181,11 +181,20 @@ export default function HeaderControls() {
           return;
         }
         document.body.appendChild(layer);
+        const keyframes: Keyframe[] = scene === "cat"
+          ? [
+              { transform: "translate3d(45%, 110%, 0) scale(.82)", opacity: 0, offset: 0 },
+              { transform: "translate3d(0, 0, 0) scale(1.03)", opacity: 1, offset: 0.16 },
+              { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, offset: 0.22 },
+              { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, offset: 0.78 },
+              { transform: "translate3d(45%, 110%, 0) scale(.86)", opacity: 0, offset: 1 },
+            ]
+          : [
+              { transform: "translateX(-110%)" },
+              { transform: "translateX(calc(100vw + 10%))" },
+            ];
         cameo.animation = artwork.animate(
-          [
-            { transform: "translateX(-110%)" },
-            { transform: "translateX(calc(100vw + 10%))" },
-          ],
+          keyframes,
           { duration: 7200, fill: "both" },
         );
         cameo.animation.onfinish = finish;
@@ -195,7 +204,8 @@ export default function HeaderControls() {
         console.warn(`Could not load the ${scene} cameo.`);
         finish();
       };
-      artwork.src = `assets/img/cameos/${scene}.svg`;
+      const version = scene === "cat" ? "?v=20261128-cute-cat" : "";
+      artwork.src = `assets/img/cameos/${scene}.svg${version}`;
     };
 
     document.addEventListener("visibilitychange", syncCameos);

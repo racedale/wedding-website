@@ -539,6 +539,13 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   width: clamp(6.5rem, 16vw, 11rem);
   height: auto;
 }
+.cameo--cat img {
+  left: auto;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: clamp(9rem, 22vw, 14rem);
+  transform-origin: right bottom;
+}
 
 /* Countdown ------------------------------------------------ */
 .countdown-band {

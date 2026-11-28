@@ -184,7 +184,7 @@ The **Site mode** control is available in the header on desktop and mobile. **La
 
 The header's **Motion** switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. A system reduced-motion preference always wins and takes effect immediately.
 
-The orange-and-white cat and blue merle dog are the intentional exception to botanical-only ornament, not section motifs. The site picks a scene at random after 30–60 seconds. Its 7.2-second crossing starts once the artwork loads. If the image fails to load or the crossing ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
+The orange-and-white cat and blue merle dog are the intentional exception to botanical-only ornament, not section motifs. The site picks a scene at random after 30–60 seconds. Once the artwork loads, the cat pops up in the bottom-right corner or the dog makes a 7.2-second crossing. If the image fails to load or the cameo ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
 
 To add another scene, put its SVG in [`public/assets/img/cameos/`](public/assets/img/cameos/) and add its basename to the scene selection in [`HeaderControls.tsx`](src/components/HeaderControls.tsx). All scenes share one scheduler.
 

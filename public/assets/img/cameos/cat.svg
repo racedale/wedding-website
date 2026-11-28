@@ -1,270 +1,628 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 224">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="catTitle catDesc">
+  <title id="catTitle">Cute Fluffy Orange and White Cat</title>
+  <desc id="catDesc">A cute vector illustration of a fluffy long-haired orange and white cat with a white forehead blaze, olive-green eyes, a pink nose, a tiny orange whisker-pad freckle, a thick white chest mane, white paws, and a plush curled ginger tail.</desc>
   <defs>
-    <!-- Far hindleg: supple feline stride under the fluffy belly, ginger thigh + white sock + cushiony round cat paw -->
-    <path id="far-hind" d="M 196 146 C 205 150, 209 157, 207 165 C 205 171, 198 176, 196 181 C 194 185, 196 190, 198 194 C 203 195, 206 197.5, 206 200 C 206 202, 203 202.5, 198 202.5 L 186 202.5 C 182 202.5, 181 200, 182 196 C 183 190, 183 184, 181 178 C 180 174, 184 169, 187 163 C 184 157, 183 151, 185 146 Z"/>
+    <!-- Soft pastel mint-aqua backdrop inspired by the patterned blanket -->
+    <radialGradient id="bgGrad" cx="48%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#EDF8F5"/>
+      <stop offset="65%" stop-color="#D4ECE7"/>
+      <stop offset="100%" stop-color="#BFE0D9"/>
+    </radialGradient>
 
-    <!-- Far foreleg: tall snowy-white stocking behind chest ruff + cushiony round kitty mitten -->
-    <path id="far-fore" d="M 269 148 C 278 148, 284 151, 283 158 C 280 168, 273 179, 267 190 C 266 192, 267 194, 270 195 C 275 196, 278 198, 278 200.5 C 278 202.5, 275 202.5, 270 202.5 L 256 202.5 C 251 202.5, 250 200, 251 196 C 254 188, 258 179, 262 169 C 265 161, 267 154, 269 148 Z"/>
+    <pattern id="ginghamPattern" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="24" height="24" fill="none"/>
+      <rect width="12" height="24" fill="#9BCAC1" fill-opacity="0.13"/>
+      <rect width="24" height="12" fill="#9BCAC1" fill-opacity="0.13"/>
+    </pattern>
 
-    <!-- Far wide-flaring feline ear (cat's left ear: ~42° outward flare with soft rounded apex, matching Photo 2) -->
-    <path id="far-ear" d="M 326 43 C 335 34, 345 27, 354 24 C 357 23, 359 25, 358 29 C 354 39, 349 48, 343 56 Z"/>
-
-    <!-- Main long-haired cat silhouette: feathery brush-plume tail, tousled-plush back & croup, windswept ginger neck ruff, wide cheek-tufted feline head, smooth regal cascade into deep snowy chest mane, furry white-sleeved foreleg & cushiony round cat paws -->
-    <path id="body" d="M 280 54 C 292 43, 308 40, 325 42 C 334 43, 340 48, 343 55 C 347 59, 350 63, 351 68 L 347 69 C 350 72, 350 76, 346 80 L 342 80 C 340 82.5, 338 84, 336 85 C 343 94, 347 105, 348 117 L 342 114 C 347 124, 348 136, 341 146 L 336 142 C 338 151, 333 160, 324 166 L 320 161 C 316 166, 311 169, 305 170 C 309 178, 313 186, 316 194 C 322 195, 325 198, 325 203 C 325 207, 322 208, 316 208 L 301 208 C 296 208, 294 205, 294 200 C 294 195, 292 190, 289 183 L 286 185 C 284 177, 281 168, 279 160 C 273 161, 267 160, 262 158 C 254 162, 245 164, 235 162 L 238 158 C 228 162, 217 163, 207 160 L 210 156 C 200 159, 190 157, 181 153 C 179 160, 174 166, 166 171 C 159 175, 153 179, 151 184 C 149 188, 151 192, 153 196 C 158 197, 161 200, 161 204 C 161 207, 158 208, 152 208 L 138 208 C 133 208, 132 205, 133 200 C 134 193, 134 186, 131 179 L 128 181 C 128 175, 131 169, 137 164 C 142 160, 145 155, 145 149 L 138 151 C 141 144, 141 137, 138 131 L 132 134 C 136 126, 138 118, 137 110 C 127 115, 115 118, 103 118 L 108 122 C 94 121, 80 117, 68 110 L 73 115 C 58 108, 45 98, 35 86 L 40 92 C 28 81, 20 68, 17 55 L 22 61 C 16 50, 15 39, 20 32 C 26 32, 34 35, 42 41 L 38 35 C 51 39, 64 49, 78 61 L 74 56 C 91 70, 111 81, 133 85 C 144 86, 156 82, 168 79 L 164 76 C 178 74, 193 75, 208 78 L 204 75 C 219 78, 234 79, 248 76 L 243 73 C 253 71, 261 66, 268 60 L 261 61 C 267 56, 273 54, 280 54 Z"/>
-
-    <!-- Near wide-flaring feline ear (cat's right ear: ~42° outward tilt with soft rounded apex, matching Photo 2) -->
-    <path id="near-ear" d="M 279 55 C 272 44, 267 33, 266 23 C 266 19, 270 18, 273 21 C 285 28, 295 35, 304 43 Z"/>
-
-    <!-- Almond feline eye openings for crisp iris clipping -->
-    <path id="near-eye-shape" d="M 301.8 60.2 C 304.8 56.6, 311.5 57.4, 315.4 62.2 C 316.1 63.1, 316.2 64.2, 315.5 65.2 C 312.2 67.6, 306.5 66.9, 303.2 63.7 C 302.1 62.6, 301.5 61.3, 301.8 60.2 Z"/>
-    <path id="far-eye-shape" d="M 326.2 61.8 C 328.8 57.6, 334.2 56.6, 337.1 59.8 C 337.8 60.7, 338 62, 337.3 63.2 C 334.8 66, 329.8 66.4, 327 64.2 C 326.2 63.5, 325.9 62.6, 326.2 61.8 Z"/>
-
-    <clipPath id="body-clip">
-      <use href="#body"/>
+    <clipPath id="bgCircleClip">
+      <circle cx="300" cy="305" r="252"/>
     </clipPath>
 
-    <clipPath id="near-ear-clip">
-      <use href="#near-ear"/>
-    </clipPath>
+    <!-- Ginger fur gradients -->
+    <radialGradient id="gingerHeadGrad" cx="45%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F7BA72"/>
+      <stop offset="48%" stop-color="#E68D41"/>
+      <stop offset="85%" stop-color="#CE6F2B"/>
+      <stop offset="100%" stop-color="#B65B1E"/>
+    </radialGradient>
 
-    <clipPath id="far-ear-clip">
-      <use href="#far-ear"/>
-    </clipPath>
-
-    <clipPath id="near-eye-clip">
-      <use href="#near-eye-shape"/>
-    </clipPath>
-
-    <clipPath id="far-eye-clip">
-      <use href="#far-eye-shape"/>
-    </clipPath>
-
-    <linearGradient id="ginger-coat" x1=".12" y1=".08" x2=".48" y2=".95">
-      <stop offset="0" stop-color="#fbe0a2"/>
-      <stop offset=".44" stop-color="#ee9d4e"/>
-      <stop offset="1" stop-color="#cf6e33"/>
+    <linearGradient id="gingerBodyGrad" x1="20%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#F1A559"/>
+      <stop offset="45%" stop-color="#DF7F36"/>
+      <stop offset="85%" stop-color="#C26222"/>
+      <stop offset="100%" stop-color="#A84F18"/>
     </linearGradient>
 
-    <linearGradient id="ginger-shag" x1=".1" y1="0" x2=".7" y2="1">
-      <stop offset="0" stop-color="#e5893f"/>
-      <stop offset=".55" stop-color="#ca6930"/>
-      <stop offset="1" stop-color="#b55627"/>
+    <linearGradient id="gingerManeGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#EC9A50"/>
+      <stop offset="55%" stop-color="#D77932"/>
+      <stop offset="100%" stop-color="#B85C20"/>
     </linearGradient>
 
-    <linearGradient id="ruff-white" x1=".35" y1="0" x2=".55" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".75" stop-color="#fdf9f1"/>
-      <stop offset="1" stop-color="#eee6d7"/>
+    <linearGradient id="tailGrad" x1="85%" y1="15%" x2="15%" y2="85%">
+      <stop offset="0%" stop-color="#CD6D29"/>
+      <stop offset="42%" stop-color="#E79348"/>
+      <stop offset="78%" stop-color="#F2B169"/>
+      <stop offset="100%" stop-color="#E58D43"/>
     </linearGradient>
 
-    <linearGradient id="far-white" x1=".25" y1="0" x2=".65" y2="1">
-      <stop offset="0" stop-color="#e3dac9"/>
-      <stop offset=".45" stop-color="#f0e9db"/>
-      <stop offset="1" stop-color="#f9f5ec"/>
+    <linearGradient id="tailHighlightGrad" x1="80%" y1="0%" x2="10%" y2="100%">
+      <stop offset="0%" stop-color="#F8CA8B" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F5B46C" stop-opacity="0"/>
     </linearGradient>
+
+    <!-- Ear gradients -->
+    <linearGradient id="earOuterL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CD7233"/>
+      <stop offset="55%" stop-color="#E69249"/>
+      <stop offset="100%" stop-color="#F1AD66"/>
+    </linearGradient>
+
+    <linearGradient id="earOuterR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CD7233"/>
+      <stop offset="55%" stop-color="#E69249"/>
+      <stop offset="100%" stop-color="#F1AD66"/>
+    </linearGradient>
+
+    <linearGradient id="earInnerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#DF9A92"/>
+      <stop offset="60%" stop-color="#F0BDB5"/>
+      <stop offset="100%" stop-color="#F8D8D2"/>
+    </linearGradient>
+
+    <!-- White fur gradients -->
+    <linearGradient id="whiteRuffBack" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F6F1EC"/>
+      <stop offset="68%" stop-color="#EAE2DA"/>
+      <stop offset="100%" stop-color="#DDD4CB"/>
+    </linearGradient>
+
+    <linearGradient id="whiteRuffMid" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#FBF8F4"/>
+      <stop offset="100%" stop-color="#EDE6DE"/>
+    </linearGradient>
+
+    <linearGradient id="whiteRuffFront" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FDFBF8"/>
+      <stop offset="100%" stop-color="#F3ECE5"/>
+    </linearGradient>
+
+    <radialGradient id="whiteFaceGrad" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="76%" stop-color="#FEFDFB"/>
+      <stop offset="100%" stop-color="#F2ECE5"/>
+    </radialGradient>
+
+    <linearGradient id="whitePawGrad" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#FAF6F2"/>
+      <stop offset="100%" stop-color="#E6DDD5"/>
+    </linearGradient>
+
+    <!-- Olive-hazel-green eye gradients -->
+    <radialGradient id="irisGrad" cx="50%" cy="56%" r="54%">
+      <stop offset="0%" stop-color="#D4CA72"/>
+      <stop offset="34%" stop-color="#B4BC60"/>
+      <stop offset="72%" stop-color="#8B9645"/>
+      <stop offset="93%" stop-color="#5E662E"/>
+      <stop offset="100%" stop-color="#3E421D"/>
+    </radialGradient>
+
+    <linearGradient id="irisLowerGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E4E893" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E4E893" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <!-- Nose & blush -->
+    <linearGradient id="noseGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F2B4AF"/>
+      <stop offset="55%" stop-color="#E2938E"/>
+      <stop offset="100%" stop-color="#C9736F"/>
+    </linearGradient>
+
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F49A8E" stop-opacity="0.46"/>
+      <stop offset="65%" stop-color="#F49A8E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F49A8E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B8E88" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#7EA19B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7EA19B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft drop shadow for subtle depth between layers -->
+    <filter id="softShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5B3920" flood-opacity="0.14"/>
+    </filter>
+    <filter id="lightShadow" x="-10%" y="-10%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#6A482B" flood-opacity="0.11"/>
+    </filter>
+    <filter id="chinShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#755339" flood-opacity="0.11"/>
+    </filter>
   </defs>
 
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- Soft cream paper-cutout halo so silhouette reads cleanly in Laura and Dale modes -->
-    <g fill="#f6ecda" stroke="#f6ecda" stroke-width="5.2">
-      <use href="#far-hind"/>
-      <use href="#far-fore"/>
-      <use href="#far-ear"/>
-      <use href="#body"/>
-      <use href="#near-ear"/>
+  <!-- 1. BACKDROP MEDALLION -->
+  <g id="backdrop">
+    <circle cx="300" cy="305" r="252" fill="url(#bgGrad)"/>
+    <g clip-path="url(#bgCircleClip)">
+      <rect x="48" y="53" width="504" height="504" fill="url(#ginghamPattern)"/>
+      <!-- Soft warm sunlight glow behind cat -->
+      <circle cx="290" cy="245" r="185" fill="#FFF8EC" fill-opacity="0.38"/>
+    </g>
+    <circle cx="300" cy="305" r="252" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="5"/>
+    <!-- Ground shadow under cat -->
+    <ellipse cx="304" cy="495" rx="190" ry="34" fill="url(#groundShadow)"/>
+  </g>
+
+  <!-- 2. CUTE SPARKLES & HEART -->
+  <g id="accents" opacity="0.9">
+    <!-- Left golden 4-point sparkle -->
+    <path d="M 118 176 Q 123 190 137 195 Q 123 200 118 214 Q 113 200 99 195 Q 113 190 118 176 Z" fill="#F8C471"/>
+    <circle cx="136" cy="171" r="4" fill="#FBE3B5"/>
+    <!-- Right sparkle -->
+    <path d="M 484 168 Q 488 178 498 182 Q 488 186 484 196 Q 480 186 470 182 Q 480 178 484 168 Z" fill="#F8C471"/>
+    <!-- Tiny cute coral heart -->
+    <path d="M 465 224 C 465 217 455 214 452 221 C 449 214 439 217 439 224 C 439 232 452 240 452 240 C 452 240 465 232 465 224 Z" fill="#F29B92" transform="rotate(14 452 228)"/>
+    <!-- Little bottom-left dot sparkle -->
+    <circle cx="116" cy="396" r="5" fill="#FFFDF8" fill-opacity="0.85"/>
+    <circle cx="496" cy="340" r="4" fill="#FFFDF8" fill-opacity="0.85"/>
+  </g>
+
+  <!-- 3. CURLED BODY & HAUNCH -->
+  <g id="body">
+    <!-- Left soft shoulder behind ruff -->
+    <path d="M 218 328
+             C 178 334, 154 366, 152 406
+             C 150 434, 166 462, 196 474
+             L 255 466 L 245 340 Z"
+          fill="url(#gingerBodyGrad)"/>
+
+    <!-- Main curled right haunch (fluffy orange back like Photo 2) -->
+    <path d="M 326 276
+             C 378 262, 434 282, 464 328
+             C 476 346, 484 364, 481 384
+             L 491 392 L 478 402
+             C 485 416, 478 438, 462 454
+             C 434 480, 384 488, 326 484
+             L 230 474 L 240 315 Z"
+          fill="url(#gingerBodyGrad)" filter="url(#lightShadow)"/>
+
+    <!-- Fluffy shaggy fur tufts along back contour -->
+    <path d="M 442 302 C 460 304, 472 316, 478 328 C 468 326, 462 329, 460 332
+             C 474 338, 485 352, 489 366 C 478 362, 472 365, 470 368
+             C 484 375, 492 390, 490 404 C 479 400, 472 403, 468 408
+             C 478 418, 478 434, 466 446"
+          fill="url(#gingerBodyGrad)"/>
+
+    <!-- Soft tabby stripes on curled back -->
+    <g fill="#B3551A" opacity="0.34">
+      <path d="M 382 282 C 402 292, 418 312, 424 336 C 414 318, 398 302, 376 292 Z"/>
+      <path d="M 408 294 C 432 306, 448 328, 456 356 C 442 336, 425 316, 400 304 Z"/>
+      <path d="M 426 322 C 448 336, 462 358, 466 386 C 452 366, 438 346, 418 332 Z"/>
+      <path d="M 436 356 C 452 370, 460 390, 460 412 C 448 394, 438 378, 424 366 Z"/>
     </g>
 
-    <!-- Far legs: shaded warm-cream stockings with ginger upper thigh + compact round paws -->
-    <g stroke="#4a3840" stroke-width="1.5">
-      <use href="#far-hind" fill="url(#far-white)"/>
-      <use href="#far-fore" fill="url(#far-white)"/>
-    </g>
-    <path fill="#cb6e35" d="M 185 147 C 192 146, 200 149, 206 156 C 207 161, 204 167, 199 170 C 194 168, 189 166, 187 163 Z"/>
-    <path fill="none" stroke="#685258" stroke-width="1.05" d="M 199 201 Q 199 198 196 197 M 203 201 Q 203 198 200 197 M 271 201 Q 271 198 268 197 M 275 201 Q 275 198 272 197"/>
+    <!-- Soft white flank / belly patch peeking on right side (Photo 2 detail!) -->
+    <path d="M 366 352
+             C 394 358, 412 384, 414 416
+             C 415 436, 400 456, 372 464
+             C 348 468, 336 442, 344 410
+             C 350 384, 354 362, 366 352 Z"
+          fill="url(#whiteRuffBack)" opacity="0.92"/>
+    <!-- Fur wisps blending orange over white flank -->
+    <path d="M 364 350 C 378 362, 386 376, 382 388 C 374 378, 368 370, 360 364 Z" fill="#DF8137"/>
+    <path d="M 384 358 C 398 372, 406 390, 402 404 C 394 390, 386 380, 378 372 Z" fill="#D4742E"/>
 
-    <!-- Far wide-flaring feline ear: warm ginger rim, dusky-rose inner concha, delicate wispy ear furnishings (no solid white stripe!) -->
-    <g clip-path="url(#far-ear-clip)">
-      <rect x="324" y="21" width="36" height="37" fill="#ea9347"/>
-      <path fill="#cd6d33" d="M 350 22 L 360 22 L 346 57 L 339 55 C 344 45, 348 34, 350 22 Z"/>
-      <path fill="#eeb7b3" d="M 328 45 C 336 36, 344 30, 353 26 C 351 35, 347 45, 342 54 Z"/>
-      <path fill="#d88f8f" d="M 332 47 C 338 40, 344 34, 350 30 C 348 38, 345 45, 340 52 Z"/>
-      <!-- Feathery pale ear-tuft wisps sprouting from the inner margin -->
-      <g fill="none" stroke="#fff9f0" stroke-width="1.25" opacity=".88">
-        <path d="M 327 44 C 333 41, 339 39, 345 39"/>
-        <path d="M 328 47 C 334 45, 340 44, 345 45"/>
-        <path d="M 330 50 C 335 49, 339 48.5, 343 49.5"/>
+    <!-- Warm highlight on top of curled back -->
+    <path d="M 342 284 C 384 274, 424 290, 448 324 C 424 304, 386 294, 344 298 Z"
+          fill="#F9C98A" opacity="0.45"/>
+  </g>
+
+  <!-- 4. PLUSH FLUFFY GINGER TAIL (curling around the front like Photo 2) -->
+  <g id="tail" filter="url(#lightShadow)">
+    <!-- Main lush bottle-brush tail body -->
+    <path d="M 464 404
+             C 476 436, 454 474, 406 490
+             C 356 507, 290 508, 224 494
+             C 192 487, 166 474, 152 456
+             C 162 456, 170 454, 174 450
+             C 162 442, 158 430, 166 420
+             C 182 426, 200 426, 214 422
+             C 248 436, 314 446, 368 438
+             C 412 431, 440 412, 452 388
+             C 460 390, 462 396, 464 404 Z"
+          fill="url(#tailGrad)"/>
+
+    <!-- Feathery fur tufts along the outer tail sweep -->
+    <path d="M 454 442 C 458 456, 446 472, 428 480
+             M 412 486 C 396 498, 376 502, 358 500
+             M 250 496 C 232 502, 212 498, 198 488"
+          fill="none" stroke="#C96A27" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Soft cream-apricot highlight sweep on tail plume -->
+    <path d="M 442 422
+             C 424 452, 374 472, 310 476
+             C 254 479, 204 468, 174 446
+             C 208 456, 260 462, 312 458
+             C 370 454, 418 438, 442 422 Z"
+          fill="url(#tailHighlightGrad)"/>
+
+    <!-- Silky fluffy tip strands -->
+    <path d="M 164 446 C 180 448, 198 446, 214 440" fill="none" stroke="#FAD49C" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 176 462 C 194 466, 214 466, 232 462" fill="none" stroke="#F8C884" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- 5. CUTE WHITE FRONT LEGS & PAWS (tucked seamlessly behind the fluffy chest ruff!) -->
+  <g id="paws" filter="url(#softShadow)">
+    <!-- Left white leg & tucked rounded paw -->
+    <path d="M 206 376
+             C 198 416, 198 468, 212 487
+             C 224 500, 252 501, 266 490
+             C 277 482, 279 465, 270 448
+             C 262 430, 256 402, 254 374 Z"
+          fill="url(#whitePawGrad)"/>
+    <!-- Soft toe dividers on left paw -->
+    <path d="M 228 495 C 228 484, 230 476, 232 471" fill="none" stroke="#D3C8BF" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 248 495 C 248 484, 248 476, 246 470" fill="none" stroke="#D3C8BF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Extended front white leg & plush paw resting over the tail (Photo 2 signature pose!) -->
+    <path d="M 358 370
+             C 374 398, 376 436, 364 464
+             C 354 486, 344 506, 325 518
+             C 309 528, 285 526, 277 511
+             C 270 499, 278 480, 293 464
+             C 310 446, 326 414, 330 370 Z"
+          fill="url(#whitePawGrad)"/>
+    <!-- Delicate fluffy fur creases on extended white leg -->
+    <path d="M 344 438 C 336 442, 329 444, 322 442" fill="none" stroke="#E4DBD2" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 334 458 C 325 462, 317 463, 310 460" fill="none" stroke="#E4DBD2" stroke-width="2" stroke-linecap="round"/>
+    <!-- Rounded cute toes on extended front paw -->
+    <path d="M 294 521 C 296 510, 300 500, 304 495" fill="none" stroke="#D3C8BF" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 314 523 C 316 511, 318 502, 320 496" fill="none" stroke="#D3C8BF" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 6. SOFT FLUFFY GINGER NECK MANE (framing the sides organically) -->
+  <g id="ginger-neck-mane">
+    <!-- Left lush orange side-mane -->
+    <path d="M 206 218
+             C 172 228, 148 254, 142 282
+             C 152 282, 158 285, 161 290
+             C 146 306, 144 330, 156 350
+             C 165 346, 173 348, 178 355
+             C 174 370, 182 384, 198 392
+             L 236 334 Z"
+          fill="url(#gingerManeGrad)"/>
+    <!-- Right lush orange side-mane -->
+    <path d="M 394 218
+             C 428 228, 452 254, 458 282
+             C 448 282, 442 285, 439 290
+             C 454 306, 456 330, 444 350
+             C 435 346, 427 348, 422 355
+             C 426 370, 418 384, 402 392
+             L 364 334 Z"
+          fill="url(#gingerManeGrad)"/>
+    <!-- Soft golden highlight streaks on side mane -->
+    <path d="M 186 258 C 168 272, 158 292, 156 314" fill="none" stroke="#F8C684" stroke-width="4.5" stroke-linecap="round" opacity="0.42"/>
+    <path d="M 414 258 C 432 272, 442 292, 444 314" fill="none" stroke="#F8C684" stroke-width="4.5" stroke-linecap="round" opacity="0.42"/>
+  </g>
+
+  <!-- 7. MAGNIFICENT FLUFFY WHITE CHEST RUFF / LION'S MANE (draping seamlessly over top of paws!) -->
+  <g id="chest-ruff" filter="url(#lightShadow)">
+    <!-- Outer soft shadow ruff layer -->
+    <path d="M 192 278
+             C 172 308, 168 346, 180 382
+             C 188 378, 194 382, 196 392
+             C 202 418, 222 436, 246 444
+             C 254 434, 260 436, 266 446
+             C 282 464, 316 466, 334 448
+             C 340 438, 348 436, 356 444
+             C 380 436, 400 416, 406 388
+             C 410 380, 416 378, 422 382
+             C 432 346, 428 308, 408 278 Z"
+          fill="url(#whiteRuffBack)"/>
+
+    <!-- Middle plush cloud-like ruff layer -->
+    <path d="M 202 282
+             C 186 314, 186 352, 200 386
+             C 208 378, 214 382, 218 394
+             C 226 420, 246 434, 268 438
+             C 274 428, 280 430, 285 440
+             C 296 454, 310 454, 320 440
+             C 326 430, 332 428, 338 436
+             C 362 432, 384 414, 392 386
+             C 396 378, 402 378, 406 384
+             C 414 350, 412 314, 396 282 Z"
+          fill="url(#whiteRuffMid)"/>
+
+    <!-- Soft sculpted fur-lock shadows (organic tapered shapes) -->
+    <g fill="#E5DDD5" opacity="0.62">
+      <path d="M 226 306 C 216 340, 220 374, 238 402 C 232 374, 232 342, 238 312 Z"/>
+      <path d="M 264 316 C 258 352, 264 390, 282 420 C 276 388, 274 354, 276 320 Z"/>
+      <path d="M 336 316 C 342 352, 336 390, 318 420 C 324 388, 326 354, 324 320 Z"/>
+      <path d="M 374 306 C 384 340, 380 374, 362 402 C 368 374, 368 342, 362 312 Z"/>
+    </g>
+
+    <!-- Front sunlit cascading fluffy bib right under chin -->
+    <path d="M 232 296
+             C 228 332, 238 368, 256 392
+             C 262 382, 268 384, 272 396
+             C 282 416, 294 422, 302 422
+             C 310 422, 320 414, 328 396
+             C 332 384, 338 382, 344 392
+             C 362 368, 372 332, 368 296 Z"
+          fill="url(#whiteRuffFront)"/>
+
+    <!-- Wispy bright-white fur highlights draping naturally over paws -->
+    <path d="M 244 374 C 242 396, 248 416, 258 430 C 254 412, 254 394, 252 374 Z" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M 356 374 C 358 396, 352 416, 342 430 C 346 412, 346 394, 348 374 Z" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M 294 334 C 292 364, 296 390, 300 412 C 304 390, 308 364, 306 334 Z" fill="#FFFFFF" opacity="0.72"/>
+  </g>
+
+  <!-- 8. HEAD, EARS, AND FACE -->
+  <g id="head-group" filter="url(#chinShadow)">
+
+    <!-- LEFT EAR (tall, slightly flared, warm orange back + rosy pink inside + fluffy white tufts) -->
+    <g id="ear-left">
+      <path d="M 200 176
+               C 186 136, 176 96, 179 73
+               C 181 61, 193 59, 206 68
+               C 231 85, 253 109, 267 136 Z"
+            fill="url(#earOuterL)"/>
+      <!-- Inner pink ear -->
+      <path d="M 205 163
+               C 196 134, 190 102, 192 84
+               C 194 78, 200 78, 208 85
+               C 226 99, 244 119, 254 140 Z"
+            fill="url(#earInnerGrad)"/>
+      <!-- Soft inner ear depth shadow -->
+      <path d="M 207 156 C 202 134, 198 112, 200 94 C 208 110, 218 128, 232 146 Z"
+            fill="#C97E78" opacity="0.26"/>
+      <!-- Delicate fluffy white ear furnishings tucked cleanly INSIDE ear rim -->
+      <path d="M 204 156
+               C 214 146, 226 140, 238 139
+               C 226 147, 220 153, 217 159
+               C 226 153, 236 150, 245 151
+               C 234 158, 226 164, 220 169 Z"
+            fill="#FFFDF9" opacity="0.95"/>
+      <path d="M 200 144 C 209 135, 219 130, 229 131 C 219 136, 212 141, 206 149 Z"
+            fill="#FFFDF9" opacity="0.82"/>
+      <path d="M 197 131 C 204 125, 212 121, 220 122 C 212 126, 206 130, 201 136 Z"
+            fill="#FFFDF9" opacity="0.65"/>
+    </g>
+
+    <!-- RIGHT EAR -->
+    <g id="ear-right">
+      <path d="M 400 176
+               C 414 136, 424 96, 421 73
+               C 419 61, 407 59, 394 68
+               C 369 85, 347 109, 333 136 Z"
+            fill="url(#earOuterR)"/>
+      <!-- Inner pink ear -->
+      <path d="M 395 163
+               C 404 134, 410 102, 408 84
+               C 406 78, 400 78, 392 85
+               C 374 99, 356 119, 346 140 Z"
+            fill="url(#earInnerGrad)"/>
+      <!-- Soft inner ear depth shadow -->
+      <path d="M 393 156 C 398 134, 402 112, 400 94 C 392 110, 382 128, 368 146 Z"
+            fill="#C97E78" opacity="0.26"/>
+      <!-- Delicate fluffy white ear furnishings tucked cleanly INSIDE ear rim -->
+      <path d="M 396 156
+               C 386 146, 374 140, 362 139
+               C 374 147, 380 153, 383 159
+               C 374 153, 364 150, 355 151
+               C 366 158, 374 164, 380 169 Z"
+            fill="#FFFDF9" opacity="0.95"/>
+      <path d="M 400 144 C 391 135, 381 130, 371 131 C 381 136, 388 141, 394 149 Z"
+            fill="#FFFDF9" opacity="0.82"/>
+      <path d="M 403 131 C 396 125, 388 121, 380 122 C 388 126, 394 130, 399 136 Z"
+            fill="#FFFDF9" opacity="0.65"/>
+    </g>
+
+    <!-- MAIN HEAD SILHOUETTE (round & plush with fluffy cheek tufts!) -->
+    <path id="head-base"
+          d="M 300 126
+             C 348 126, 386 146, 402 184
+             C 412 204, 422 216, 434 226
+             C 423 230, 418 235, 416 240
+             C 426 249, 430 261, 422 271
+             C 411 269, 406 273, 402 277
+             C 390 301, 352 317, 300 317
+             C 248 317, 210 301, 198 277
+             C 194 273, 189 269, 178 271
+             C 170 261, 174 249, 184 240
+             C 182 235, 177 230, 166 226
+             C 178 216, 188 204, 198 184
+             C 214 146, 252 126, 300 126 Z"
+          fill="url(#gingerHeadGrad)"/>
+
+    <!-- FOREHEAD TABBY STRIPES (warm cinnamon-ginger vertical marks flanking the white blaze) -->
+    <g id="forehead-stripes" fill="#B5551B" opacity="0.42">
+      <!-- Left side stripes -->
+      <path d="M 276 135 C 272 155, 270 173, 275 187 C 266 175, 262 157, 266 137 Z"/>
+      <path d="M 255 139 C 248 159, 246 177, 252 191 C 242 179, 238 161, 244 143 Z"/>
+      <path d="M 232 151 C 224 167, 222 183, 228 195 C 218 185, 215 169, 222 155 Z"/>
+      <!-- Right side stripes -->
+      <path d="M 324 135 C 328 155, 330 173, 325 187 C 334 175, 338 157, 334 137 Z"/>
+      <path d="M 345 139 C 352 159, 354 177, 348 191 C 358 179, 362 161, 356 143 Z"/>
+      <path d="M 368 151 C 376 167, 378 183, 372 195 C 382 185, 385 169, 378 155 Z"/>
+      <!-- Subtle cheek tabby streaks -->
+      <path d="M 196 228 C 206 232, 216 234, 224 233 C 214 238, 202 238, 192 234 Z"/>
+      <path d="M 404 228 C 394 232, 384 234, 376 233 C 386 238, 398 238, 408 234 Z"/>
+    </g>
+
+    <!-- SIGNATURE WHITE FACIAL BLAZE & LOWER CHEEKS (cleanly covers chin edge with zero orange sliver!) -->
+    <path id="white-blaze"
+          d="M 300 142
+             C 305 156, 311 174, 314 196
+             C 316 212, 319 228, 328 238
+             C 340 248, 364 246, 382 242
+             C 396 239, 408 244, 414 254
+             C 408 258, 406 264, 408 269
+             C 396 298, 354 320, 300 320
+             C 246 320, 204 298, 192 269
+             C 194 264, 192 258, 186 254
+             C 192 244, 204 239, 218 242
+             C 236 246, 260 248, 272 238
+             C 281 228, 284 212, 286 196
+             C 289 174, 295 156, 300 142 Z"
+          fill="url(#whiteFaceGrad)"/>
+
+    <!-- Tiny furry tuft accents at top of white blaze -->
+    <path d="M 296 150 L 300 137 L 304 150 Z" fill="#FFFDFB"/>
+    <path d="M 289 172 L 294 158 L 298 172 Z" fill="#FFFDFB"/>
+    <path d="M 311 172 L 306 158 L 302 172 Z" fill="#FFFDFB"/>
+
+    <!-- SOFT CUTE ROSY CHEEK BLUSHES -->
+    <ellipse cx="222" cy="260" rx="22" ry="12" fill="url(#blushGrad)"/>
+    <ellipse cx="378" cy="260" rx="22" ry="12" fill="url(#blushGrad)"/>
+
+    <!-- SOULFUL OLIVE-GREEN EYES -->
+    <g id="eyes">
+      <!-- LEFT EYE -->
+      <g id="eye-left">
+        <!-- Subtle warm lid shadow -->
+        <ellipse cx="250" cy="222" rx="26" ry="22" fill="#A75421" opacity="0.20"/>
+        <!-- Eye base (almond-round) -->
+        <path d="M 225 220
+                 C 228 202, 250 196, 268 206
+                 C 276 212, 278 223, 274 230
+                 C 266 242, 240 244, 229 233
+                 C 225 229, 224 224, 225 220 Z"
+              fill="#33261B"/>
+        <!-- Olive-hazel-green iris -->
+        <ellipse cx="251" cy="220" rx="22" ry="19.5" fill="url(#irisGrad)"/>
+        <!-- Bright lower-iris olive glow -->
+        <ellipse cx="251" cy="226" rx="17" ry="11.5" fill="url(#irisLowerGlow)"/>
+        <!-- Cute large rounded-almond pupil -->
+        <ellipse cx="252" cy="219" rx="10.2" ry="12.6" fill="#1C1612"/>
+        <!-- Crisp white catchlights -->
+        <ellipse cx="243" cy="211" rx="5.5" ry="4.7" transform="rotate(-20 243 211)" fill="#FFFFFF"/>
+        <circle cx="261" cy="228" r="2.6" fill="#FFFFFF" opacity="0.92"/>
+        <circle cx="239" cy="221" r="1.5" fill="#FFFFFF" opacity="0.65"/>
+        <!-- Dark feline upper eyeliner & subtle lower rim -->
+        <path d="M 222 217
+                 C 228 199, 252 194, 271 206
+                 C 276 210, 278 218, 276 226"
+              fill="none" stroke="#3B271B" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M 227 230 C 239 243, 264 242, 274 229"
+              fill="none" stroke="#573E2D" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+      </g>
+
+      <!-- RIGHT EYE -->
+      <g id="eye-right">
+        <!-- Subtle warm lid shadow -->
+        <ellipse cx="350" cy="222" rx="26" ry="22" fill="#A75421" opacity="0.20"/>
+        <!-- Eye base -->
+        <path d="M 375 220
+                 C 372 202, 350 196, 332 206
+                 C 324 212, 322 223, 326 230
+                 C 334 242, 360 244, 371 233
+                 C 375 229, 376 224, 375 220 Z"
+              fill="#33261B"/>
+        <!-- Olive-hazel-green iris -->
+        <ellipse cx="349" cy="220" rx="22" ry="19.5" fill="url(#irisGrad)"/>
+        <!-- Bright lower-iris olive glow -->
+        <ellipse cx="349" cy="226" rx="17" ry="11.5" fill="url(#irisLowerGlow)"/>
+        <!-- Cute large rounded-almond pupil -->
+        <ellipse cx="348" cy="219" rx="10.2" ry="12.6" fill="#1C1612"/>
+        <!-- Crisp white catchlights -->
+        <ellipse cx="340" cy="211" rx="5.5" ry="4.7" transform="rotate(-20 340 211)" fill="#FFFFFF"/>
+        <circle cx="358" cy="228" r="2.6" fill="#FFFFFF" opacity="0.92"/>
+        <circle cx="337" cy="221" r="1.5" fill="#FFFFFF" opacity="0.65"/>
+        <!-- Dark feline upper eyeliner & subtle lower rim -->
+        <path d="M 378 217
+                 C 372 199, 348 194, 329 206
+                 C 324 210, 322 218, 324 226"
+              fill="none" stroke="#3B271B" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M 373 230 C 361 243, 336 242, 326 229"
+              fill="none" stroke="#573E2D" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
       </g>
     </g>
-    <path fill="none" stroke="#4a3840" stroke-width="1.5" d="M 327 43 C 335 34, 345 27, 354 24 C 357 23, 359 25, 358 29 C 354 39, 349 47, 343 55"/>
 
-    <!-- Unified golden-ginger longhair base coat (seamless from tail tip to head!) -->
-    <use href="#body" fill="url(#ginger-coat)"/>
+    <!-- CUTE PINK NOSE, FRECKLE & SWEET :3 MOUTH -->
+    <g id="nose-and-mouth">
+      <!-- Subtle soft whisker-pad contours -->
+      <ellipse cx="284" cy="274" rx="17" ry="12" fill="#FFFFFF" opacity="0.58"/>
+      <ellipse cx="316" cy="274" rx="17" ry="12" fill="#FFFFFF" opacity="0.58"/>
 
-    <!-- Clipped markings & shaggy long-hair layering inside body silhouette -->
-    <g clip-path="url(#body-clip)">
-      <!-- Sunlit golden-apricot plume & dorsal sheen blended organically through the feathery brush tail -->
-      <path fill="#fde3a7" opacity=".72" d="M 19 32 C 32 33, 47 42, 65 56 C 85 71, 108 82, 134 85 C 151 86, 167 80, 186 78 C 207 76, 228 79, 249 75 C 231 83, 210 84, 189 83 C 169 82, 150 91, 129 91 C 102 91, 77 78, 55 60 C 39 47, 27 38, 18 36 Z"/>
+      <!-- SIGNATURE TINY ORANGE WHISKER-PAD FRECKLE (right side of muzzle, from Photo 2!) -->
+      <ellipse cx="332" cy="274" rx="5.2" ry="3.2" transform="rotate(-10 332 274)" fill="#E29354" opacity="0.58"/>
+      <ellipse cx="331" cy="274" rx="2.8" ry="1.8" transform="rotate(-10 331 274)" fill="#CE783A" opacity="0.45"/>
 
-      <!-- Luxurious feathery brush-plume tail locks in warm marmalade & russet-cinnamon (matching Photo 2's plush brush tail!) -->
-      <path fill="#e0833c" d="M 21 48 C 34 62, 50 75, 69 85 L 64 79 C 82 90, 102 97, 122 98 L 117 93 C 132 97, 147 97, 161 93 C 151 104, 136 112, 118 116 C 92 121, 64 114, 41 96 C 26 84, 18 67, 16 51 Z"/>
-      <path fill="#c8652c" opacity=".68" d="M 24 61 C 39 78, 58 93, 81 103 L 76 97 C 95 107, 115 111, 134 107 L 139 124 L 15 124 Z"/>
+      <!-- Pink rounded triangle nose -->
+      <path d="M 289 257
+               C 289 252, 311 252, 311 257
+               C 311 262, 304 268, 300 269
+               C 296 268, 289 262, 289 257 Z"
+            fill="url(#noseGrad)"/>
+      <!-- Tiny specular shine on nose -->
+      <ellipse cx="297" cy="256" rx="4.5" ry="1.8" fill="#FFE6E3" opacity="0.82"/>
+      <!-- Delicate nostrils -->
+      <path d="M 292 260 C 294 262, 296 262, 297 261" fill="none" stroke="#9E5754" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 308 260 C 306 262, 304 262, 303 261" fill="none" stroke="#9E5754" stroke-width="1.5" stroke-linecap="round"/>
 
-      <!-- Fluffy snowy-white lower flank & low belly cloud (seen in curled bed photo!) -->
-      <path fill="#fffdf9" d="M 176 134 C 188 122, 208 119, 226 126 C 243 132, 260 135, 276 132 L 284 166 L 178 166 Z"/>
-      <path fill="#ece3d3" d="M 181 150 C 199 156, 221 158, 244 156 C 256 155, 267 153, 276 150 L 280 166 L 181 166 Z"/>
+      <!-- Cute cat smile (:3) -->
+      <path d="M 300 269 L 300 275
+               M 300 275 C 296 283, 284 283, 279 276
+               M 300 275 C 304 283, 316 283, 321 276"
+            fill="none" stroke="#8C6358" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <!-- Tousled, clumped long-haired russet-and-marmalade coat locks along back, croup, & flanks (exact Photo 2 shaggy texture!) -->
-      <path fill="url(#ginger-shag)" d="M 140 85 C 158 77, 180 75, 203 78 C 223 81, 241 79, 257 71 C 266 66, 274 60, 281 54 L 288 66 C 277 76, 265 83, 250 89 C 240 93, 230 95, 221 92 L 226 87 C 214 92, 202 94, 192 91 L 197 86 C 185 91, 172 93, 162 90 L 167 85 C 157 89, 147 90, 140 85 Z"/>
-      <!-- Layered russet-marmalade mid-side fur clumps -->
-      <path fill="#d77736" opacity=".65" d="M 150 96 C 165 94, 180 98, 191 107 L 186 101 C 200 100, 214 105, 224 114 L 219 107 C 233 107, 246 112, 256 120 C 243 120, 229 118, 216 114 C 203 115, 190 113, 178 108 C 167 109, 156 106, 147 101 Z"/>
-      <!-- Shaggy golden-ginger side fringe draping in soft feathered locks over the white belly patch -->
-      <path fill="#ee9d4e" d="M 173 116 C 184 115, 195 119, 204 127 L 200 120 C 211 119, 222 124, 231 132 L 227 125 C 238 125, 249 130, 258 137 L 254 130 C 263 130, 271 134, 278 139 L 279 109 L 173 109 Z"/>
+      <!-- Soft fuzzy chin dimple shadow -->
+      <path d="M 291 293 C 296 297, 304 297, 309 293" fill="none" stroke="#DFD4CA" stroke-width="2.2" stroke-linecap="round"/>
 
-      <!-- Fine directional brushy fur strands across tail & coat -->
-      <g fill="none" stroke="#c7652c" stroke-width="1.8" opacity=".42">
-        <path d="M 34 52 C 50 66, 69 78, 90 86"/>
-        <path d="M 55 72 C 73 85, 93 94, 114 97"/>
-        <path d="M 86 86 C 103 94, 120 98, 137 96"/>
-        <path d="M 154 96 C 166 100, 177 106, 186 114"/>
-        <path d="M 182 96 C 195 100, 206 107, 215 116"/>
-        <path d="M 210 96 C 223 100, 234 107, 242 116"/>
-        <path d="M 140 113 C 149 117, 156 123, 161 131"/>
-        <path d="M 139 129 C 147 133, 153 139, 157 147"/>
-      </g>
-
-      <!-- Tall plush snowy-white front sleeve/stocking starting high at the elbow (exact Photo 1 & Photo 2 high white sleeves!) -->
-      <path fill="#ffffff" d="M 271 135 C 282 133, 293 135, 302 141 L 328 198 L 328 211 L 290 211 L 273 155 Z"/>
-      <path fill="#ece3d4" d="M 274 150 C 281 154, 286 162, 290 173 C 294 183, 296 193, 298 203 L 309 208 L 292 210 L 274 158 Z"/>
-
-      <!-- Plush white hind sock with soft feathered ginger hock transition -->
-      <path fill="#ffffff" d="M 129 172 C 137 170, 145 171, 152 176 L 164 201 L 164 211 L 128 211 Z"/>
-      <path fill="#ece3d4" d="M 129 174 L 139 177 C 141 186, 142 195, 144 205 L 130 209 Z"/>
-
-      <!-- Deep, voluminous, cascading snowy-white lion's-mane chest ruff / bib (Photo 1 & Photo 2!) -->
-      <path fill="url(#ruff-white)" d="M 278 75 C 297 72, 320 73, 338 81 L 350 102 L 350 168 L 294 170 C 284 155, 279 135, 279 110 Z"/>
-      <!-- Layered, overlapping V-tuft fur locks inside the snowy-white chest mane (natural plush clumping like Photo 1 & Photo 2, not vertical pinstripes!) -->
-      <g fill="#eae0cf" opacity=".68">
-        <path d="M 304 94 C 308 103, 313 111, 319 116 C 324 110, 327 102, 329 93 C 325 104, 321 114, 318 121 C 312 115, 307 105, 304 94 Z"/>
-        <path d="M 294 114 C 299 125, 305 135, 312 141 C 316 134, 319 125, 320 116 C 318 128, 314 139, 310 146 C 303 139, 297 128, 294 114 Z"/>
-        <path d="M 322 112 C 327 122, 332 131, 338 136 C 340 129, 341 120, 341 111 C 340 123, 337 134, 334 141 C 329 135, 325 124, 322 112 Z"/>
-        <path d="M 308 136 C 312 146, 316 154, 321 159 C 325 152, 328 144, 329 135 C 327 146, 324 156, 320 163 C 315 157, 310 147, 308 136 Z"/>
-      </g>
-
-      <!-- Warm ginger upper-arm cuff & long windswept cinnamon-ginger neck ruff sweeping backward behind the white cheek ruff (exact Photo 1 profile!) -->
-      <path fill="#ee9d4e" d="M 258 111 C 272 109, 284 115, 291 127 C 293 133, 293 138, 289 143 C 285 139, 282 136, 280 132 C 277 137, 273 141, 268 143 C 263 137, 259 130, 258 122 Z"/>
-      <path fill="#f2a75a" d="M 254 58 C 266 52, 279 50, 292 53 L 293 74 C 290 90, 284 106, 276 118 L 279 106 C 272 114, 263 120, 254 123 L 260 111 C 252 114, 245 113, 239 109 C 242 91, 248 72, 254 58 Z"/>
-      <path fill="#cd6c31" opacity=".58" d="M 264 61 C 272 57, 281 57, 288 60 C 287 73, 282 88, 273 101 C 278 90, 279 79, 277 69 C 270 80, 262 91, 251 97 C 255 85, 259 72, 264 61 Z"/>
-
-      <!-- Ginger forehead, wide flat feline crown, & temples -->
-      <path fill="#ee9e4f" d="M 275 54 C 289 43, 307 40, 325 42 C 336 43, 343 50, 346 61 L 346 71 L 281 73 C 273 67, 271 60, 275 54 Z"/>
-      <!-- Soft sunlit golden-apricot brow highlights -->
-      <path fill="#fbdc9b" d="M 296 53 C 304 49, 312 49, 318 53 C 314 57, 305 58, 296 56 Z M 325 52 C 331 49, 337 50, 341 54 C 337 56, 331 56, 325 54 Z"/>
-
-      <!-- Classic ginger tabby 'M' forehead stripes & subtle temple ribbons (Photo 2!) -->
-      <g fill="#c9672d" opacity=".74">
-        <path d="M 305 41 C 309 46, 311 52, 312 58 C 308 55, 305 49, 303 42 Z"/>
-        <path d="M 314 41 C 316 46, 317 51, 317.5 57 C 315.5 54, 313.5 47, 312.5 41 Z"/>
-        <path d="M 326.5 42 C 326.5 47, 325.5 52, 324.5 57 C 323.5 52, 323.5 47, 324.5 42 Z"/>
-        <path d="M 334 44 C 334 49, 333 53, 330 58 C 329 53, 330 48, 332 44 Z"/>
-        <path d="M 297 62 C 289 63, 281 62, 274 59 C 281 59, 289 59, 297 60 Z"/>
-      </g>
-
-      <!-- PHOTO 2 & PHOTO 1 EXACT BLAZE & CHEEK RUFF: narrow vertical white flame between brows & eyes, flaring below eye level into BOTH plush feathered snowy-white cheeks, whisker pads, chin & chest mane! -->
-      <path fill="#ffffff" d="M 321 46 C 322.2 52.5, 323.2 59, 325.2 64.5 C 329.5 67.5, 339 67.2, 352 67.2 L 352 88 C 342 90, 328 91, 312 90 C 302 90, 292 89, 283 87 L 287 83 C 279 84, 271 82, 265 78 L 271 75 C 267 74, 264 72, 262 70 C 273 69, 290 68, 305 67 C 314.5 66, 318.2 63.5, 319.2 57.5 C 319.8 53, 320.3 49.2, 321 46 Z"/>
-      <!-- Warm golden-ginger outer eye/cheekbone curves wrapping gently under the outer corner of each eye (exact Photo 2 marking!) -->
-      <path fill="#ee9e4f" d="M 290 61.5 C 296 61.5, 303 63.8, 308.5 67.2 C 300 69.2, 291 69, 283 66.8 Z M 335.5 62.5 C 339.5 62, 343.5 63.5, 347 66.8 C 343 68.4, 338.5 68.2, 334.5 66.4 Z"/>
-      <!-- Tiny faint warm-ginger smudge on far whisker pad (Photo 2!) & delicate feline chin shadow nestled into the white chest ruff -->
-      <ellipse cx="335.8" cy="75.6" rx="1.75" ry="1.1" fill="#ebb480" opacity=".5"/>
-      <path fill="#e7ded0" d="M 311 82.8 C 319 86.2, 329 86, 336.5 82.6 C 338.5 81.7, 340 80.3, 341 78.8 C 340.5 82.5, 337.5 85.8, 332 87.2 C 324 89, 315 87.5, 309 84 Z"/>
-    </g>
-
-    <!-- Warm plum-charcoal ink outline -->
-    <use href="#body" fill="none" stroke="#4a3840" stroke-width="1.55"/>
-
-    <!-- Near wide-flaring feline ear: ginger outer rim, dusky-rose inner concha, and delicate wispy white ear furnishings -->
-    <g clip-path="url(#near-ear-clip)">
-      <rect x="264" y="17" width="42" height="40" fill="#ec9748"/>
-      <path fill="#cd6d33" d="M 265 18 L 275 18 C 274 30, 277 42, 283 53 L 265 56 Z"/>
-      <path fill="#eeb7b3" d="M 282 50 C 277 40, 273 31, 272 23 C 282 29, 291 36, 299 44 Z"/>
-      <path fill="#d88f8f" d="M 286 48 C 282 41, 279 34, 278 28 C 285 33, 291 38, 296 44 Z"/>
-      <!-- Delicate airy white ear-furnishing wisps fanning from the inner ear base (natural tufts, not a solid white stripe!) -->
-      <g fill="none" stroke="#fffdf9" stroke-width="1.35" opacity=".92">
-        <path d="M 301 43 C 295 41, 289 41, 283 43"/>
-        <path d="M 298 46 C 292 45, 287 45.5, 282 48"/>
-        <path d="M 294 49 C 289 48.5, 285 49.5, 281 51.5"/>
-      </g>
-    </g>
-    <!-- Open ear base so ear fur flows seamlessly into crown -->
-    <path fill="none" stroke="#4a3840" stroke-width="1.5" d="M 280 53 C 272 43, 267 33, 266 23 C 266 19, 270 18, 273 21 C 285 28, 294 35, 303 43"/>
-
-    <!-- Calm, soulful, almond-tilted smoky olive-hazel feline eyes (clipped cleanly inside the lids, exact Photo 2 gaze!) -->
-    <!-- Warm terracotta-rose inner tear-duct corners -->
-    <path fill="#9c5552" d="M 314.3 63.8 C 315.8 63.8, 316.7 64.8, 316.1 65.9 C 314.8 65.9, 313.9 65, 314.3 63.8 Z M 326.8 63.5 C 325.7 64, 325.6 65.1, 326.4 65.9 C 327.4 65.6, 327.6 64.5, 326.8 63.5 Z"/>
-
-    <!-- Near eye (cat's right eye: clipped inside almond feline lid) -->
-    <g clip-path="url(#near-eye-clip)">
-      <rect x="300" y="55" width="18" height="14" fill="#525334"/>
-      <ellipse cx="309.3" cy="62.2" rx="4.7" ry="4.4" fill="#7e7c4b"/>
-      <ellipse cx="309.5" cy="62.3" rx="3.4" ry="3.3" fill="#a49b5d"/>
-      <ellipse cx="309.6" cy="62.2" rx="2.25" ry="3.6" fill="#181815"/>
-      <!-- Subtle upper-lid shadow across top of iris for calm, soulful feline depth -->
-      <path fill="#2e2428" opacity=".28" d="M 300 56 L 318 56 L 318 61.2 C 312 59.2, 305 58.8, 300 60.5 Z"/>
-      <circle cx="308" cy="60.5" r="1.1" fill="#fffdf9" opacity=".92"/>
-      <circle cx="311.2" cy="63.9" r=".5" fill="#f5efc8" opacity=".82"/>
-    </g>
-    <path fill="none" stroke="#34272d" stroke-width="1.45" d="M 301.8 60.2 C 304.8 56.6, 311.5 57.4, 315.4 62.2 C 316.1 63.1, 316.2 64.2, 315.5 65.2"/>
-    <path fill="none" stroke="#6b5652" stroke-width=".95" d="M 315.4 65.2 C 312.2 67.5, 306.5 66.9, 303.2 63.7 C 302.1 62.6, 301.5 61.3, 301.8 60.2"/>
-
-    <!-- Far eye (cat's left eye: matching 3/4 almond feline tilt, clipped cleanly inside lids) -->
-    <g clip-path="url(#far-eye-clip)">
-      <rect x="325" y="55" width="15" height="13" fill="#525334"/>
-      <ellipse cx="332" cy="61.8" rx="3.9" ry="4" fill="#7e7c4b"/>
-      <ellipse cx="332.1" cy="61.9" rx="2.7" ry="3" fill="#a49b5d"/>
-      <ellipse cx="332.2" cy="61.8" rx="1.85" ry="3.35" fill="#181815"/>
-      <path fill="#2e2428" opacity=".28" d="M 325 56 L 340 56 L 340 60.4 C 335 58.6, 329 59.2, 325 61.2 Z"/>
-      <circle cx="330.9" cy="60.2" r=".98" fill="#fffdf9" opacity=".92"/>
-      <circle cx="333.5" cy="63.4" r=".45" fill="#f5efc8" opacity=".82"/>
-    </g>
-    <path fill="none" stroke="#34272d" stroke-width="1.4" d="M 326.2 61.8 C 328.8 57.6, 334.2 56.6, 337.1 59.8 C 337.8 60.7, 338 62, 337.3 63.2"/>
-    <path fill="none" stroke="#6b5652" stroke-width=".9" d="M 337.2 63.3 C 334.8 66, 329.8 66.4, 327 64.2 C 326.2 63.5, 325.9 62.6, 326.2 61.8"/>
-
-    <!-- Dainty rosy-pink triangular feline nose centered right below the narrow white bridge between the eyes -->
-    <path fill="#e5958e" stroke="#9b5657" stroke-width="1" d="M 322.8 70.4 C 325.4 69.3, 329.4 69.4, 331.3 70.6 C 332 71.1, 331.3 72.7, 329.7 74 C 328.3 75.1, 327 75.6, 325.8 74.8 C 324.2 73.7, 322.2 72, 322.8 70.4 Z"/>
-    <path fill="#f9c4bf" d="M 324.4 70.6 C 326.2 70, 328.6 70.1, 329.8 70.8 C 328.7 71.5, 326.2 71.5, 324.4 70.6 Z"/>
-
-    <!-- Serene feline inverted-Y mouth cleft, delicate chin contour over chest mane, and cushiony round cat paw toes -->
-    <g fill="none" stroke="#685156" stroke-width="1.1">
-      <path d="M 327 75.2 L 326.9 77.6 M 326.9 77.6 C 324.8 78.9, 321.8 79.5, 319 79.2 M 326.9 77.6 C 328.9 78.8, 331.5 79.3, 333.8 79"/>
-      <path d="M 314 84.5 C 321 87.2, 329.5 87, 335.5 84.2" stroke="#9b8c82" stroke-width="1"/>
-      <path d="M 279 160 C 277 152, 277 145, 280 139 M 148 172 C 144 175, 140 177, 135 178" opacity=".38"/>
-      <path d="M 152 207 Q 152 203 149 202 M 156 207 Q 156 203 153 202 M 316 207 Q 316 203 313 202 M 320 207 Q 320 203 317 202"/>
-    </g>
-
-    <!-- Long airy white whiskers sweeping from plump whisker pads across the cheek ruff & ginger mane (inside silhouette!) -->
-    <g fill="none">
-      <g stroke="#826860" stroke-width="1.35" opacity=".28">
-        <path d="M 317 75 C 300 73.5, 282 75.5, 265 81.5"/>
-        <path d="M 318 77.8 C 302 79, 285 83.5, 270 91.5"/>
-        <path d="M 320 80 C 306 83, 292 89.5, 279 99"/>
-      </g>
-      <g stroke="#ffffff" stroke-width="1.05">
-        <path d="M 317 75 C 300 73.5, 282 75.5, 265 81.5"/>
-        <path d="M 318 77.8 C 302 79, 285 83.5, 270 91.5"/>
-        <path d="M 320 80 C 306 83, 292 89.5, 279 99"/>
-        <!-- Short far-cheek whiskers staying neatly inside the right cheek ruff -->
-        <path d="M 334 74.8 C 339 74.2, 343 74.8, 346.5 76.2"/>
-        <path d="M 334.5 77.2 C 339 77.4, 342.5 78.5, 345.5 80.2"/>
-      </g>
-      <!-- Delicate translucent brow whiskers arching over the ginger forehead -->
-      <g stroke="#fffdf9" stroke-width=".65" opacity=".52">
-        <path d="M 307 55.5 C 303 50.5, 298 47.5, 293 46"/>
-        <path d="M 310.5 55 C 307.5 50, 304 47, 299.5 45.2"/>
+      <!-- Tiny whisker-pad dots -->
+      <g fill="#C9B7AA" opacity="0.62">
+        <circle cx="277" cy="270" r="1.3"/>
+        <circle cx="272" cy="275" r="1.3"/>
+        <circle cx="281" cy="276" r="1.2"/>
+        <circle cx="323" cy="270" r="1.3"/>
+        <circle cx="328" cy="275" r="1.3"/>
+        <circle cx="319" cy="275" r="1.2"/>
       </g>
     </g>
 
-    <!-- Soft golden-cream fur highlights along feathery tail plume & shaggy back -->
-    <g fill="none" stroke="#fdeab9" stroke-width="1.15" opacity=".72">
-      <path d="M 29 45 C 44 52, 60 63, 76 75 M 48 71 C 64 83, 81 92, 100 97 M 88 86 C 102 93, 117 97, 133 95 M 164 84 L 176 83 M 200 85 L 212 84 M 234 84 L 245 81"/>
+    <!-- DELICATE LONG WHITE WHISKERS & EYEBROW VIBRISSAE -->
+    <g id="whiskers" fill="none" stroke-linecap="round">
+      <!-- Faint warm shadow under whiskers so white reads crisply -->
+      <g stroke="#B3A092" stroke-opacity="0.28" stroke-width="2.2">
+        <!-- Left cheek -->
+        <path d="M 264 269 C 228 264, 184 264, 144 270"/>
+        <path d="M 264 275 C 224 276, 178 282, 136 294"/>
+        <path d="M 266 281 C 232 288, 194 300, 160 316"/>
+        <!-- Right cheek -->
+        <path d="M 336 269 C 372 264, 416 264, 456 270"/>
+        <path d="M 336 275 C 376 276, 422 282, 464 294"/>
+        <path d="M 334 281 C 368 288, 406 300, 440 316"/>
+      </g>
+
+      <!-- Crisp bright white cheek whiskers -->
+      <g stroke="#FFFFFF" stroke-width="1.7">
+        <!-- Left cheek -->
+        <path d="M 264 268 C 228 263, 184 263, 144 269"/>
+        <path d="M 264 274 C 224 275, 178 281, 136 293"/>
+        <path d="M 266 280 C 232 287, 194 299, 160 315"/>
+        <path d="M 268 285 C 242 296, 214 311, 190 326" stroke-width="1.3" opacity="0.82"/>
+        <!-- Right cheek -->
+        <path d="M 336 268 C 372 263, 416 263, 456 269"/>
+        <path d="M 336 274 C 376 275, 422 281, 464 293"/>
+        <path d="M 334 280 C 368 287, 406 299, 440 315"/>
+        <path d="M 332 285 C 358 296, 386 311, 410 326" stroke-width="1.3" opacity="0.82"/>
+      </g>
+
+      <!-- Graceful slender white eyebrow whiskers (signature detail from Photo 1!) -->
+      <g stroke="#FFFFFF" stroke-width="1.35" opacity="0.9">
+        <path d="M 254 191 C 244 168, 228 150, 206 138"/>
+        <path d="M 262 188 C 256 168, 246 150, 232 138"/>
+        <path d="M 346 191 C 356 168, 372 150, 394 138"/>
+        <path d="M 338 188 C 344 168, 354 150, 368 138"/>
+      </g>
     </g>
   </g>
 </svg>

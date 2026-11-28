@@ -40,7 +40,7 @@ test("cameos wait 30 to 60 seconds and a second scene cannot start before the fi
   await page.clock.runFor(29_999);
   assert.equal(await artwork.count(), 0);
   await page.clock.runFor(1);
-  assert.match(await artwork.getAttribute("src"), /\/cat\.svg$/);
+  assert.match(await artwork.getAttribute("src"), /\/cat\.svg\?v=20261128-cute-cat$/);
 
   await artwork.evaluate((img) => {
     img.getAnimations()[0].pause();
@@ -57,7 +57,7 @@ test("cameos wait 30 to 60 seconds and a second scene cannot start before the fi
   assert.match(await artwork.getAttribute("src"), /\/dog\.svg$/);
 });
 
-test("a cancelled crossing is removed and the next scene gets a fresh delay", async (t) => {
+test("a cancelled cameo is removed and the next scene gets a fresh delay", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
   const artwork = page.locator(".cameo img");
   await page.clock.runFor(30_000);
@@ -69,28 +69,28 @@ test("a cancelled crossing is removed and the next scene gets a fresh delay", as
   await artwork.waitFor();
 });
 
-test("the crossing waits for its artwork, even when the first request is slow", async (t) => {
+test("the cameo waits for its artwork, even when the first request is slow", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
-  const cat = "**/cameos/cat.svg";
+  const cat = "**/cameos/cat.svg*";
   const { promise: held, resolve: release } = Promise.withResolvers();
   await page.route(cat, (route) => held.then(() => route.continue()));
   const requested = page.waitForRequest(cat);
   await page.clock.runFor(30_000);
   await requested;
   const artwork = page.locator(".cameo img");
-  const crossingStarted = await artwork.evaluateAll((images) =>
+  const animationStarted = await artwork.evaluateAll((images) =>
     images.some((img) => img.getAnimations().some((animation) => animation.playState === "running"))
   );
   release();
-  assert.equal(crossingStarted, false);
+  assert.equal(animationStarted, false);
   await artwork.waitFor();
   assert.equal(await artwork.evaluate((img) => img.complete && img.naturalWidth > 0), true);
   assert.equal(await artwork.evaluate((img) => img.getAnimations()[0].playState), "running");
 });
 
-test("an unavailable scene is skipped until the next scheduled crossing", async (t) => {
+test("an unavailable scene is skipped until the next scheduled cameo", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
-  await page.route("**/cameos/cat.svg", (route) => route.abort());
+  await page.route("**/cameos/cat.svg*", (route) => route.abort());
   const warning = page.waitForEvent("console", (msg) => msg.type() === "warning" && msg.text().includes("cat"));
   await page.clock.runFor(30_000);
   await warning;
@@ -185,7 +185,7 @@ test("returning to a visible tab starts a fresh delay whether a cameo was pendin
   }
 });
 
-test("cameos are decorative and cross light desktop and dark mobile viewports without interfering with the page", async (t) => {
+test("cameos are decorative and animate in light desktop and dark mobile viewports without interfering with the page", async (t) => {
   for (const { viewport, mode, scene, random } of [
     { viewport: { width: 1280, height: 800 }, mode: "laura", scene: "cat", random: 0 },
     { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 1 - Number.EPSILON },
@@ -202,7 +202,7 @@ test("cameos are decorative and cross light desktop and dark mobile viewports wi
     const mainBox = await page.locator("main").boundingBox();
     await page.clock.runFor(mode === "laura" ? 30_000 : 60_000);
 
-    const artwork = page.locator(`.cameo img[src$="/${scene}.svg"]`);
+    const artwork = page.locator(`.cameo--${scene} img`);
     const stages = await artwork.evaluate(async (img) => {
       const animation = img.getAnimations()[0];
       animation.pause();
@@ -221,10 +221,16 @@ test("cameos are decorative and cross light desktop and dark mobile viewports wi
       });
     });
     const [start, middle, end] = stages;
-    assert.ok(start.right <= 0);
+    if (scene === "cat") {
+      assert.ok(start.top >= viewport.height);
+      assert.ok(end.top >= viewport.height);
+    } else {
+      assert.ok(start.right <= 0);
+      assert.ok(end.left >= viewport.width);
+    }
     assert.ok(middle.left > 0 && middle.right < viewport.width);
     assert.ok(middle.top > 0 && middle.bottom < viewport.height);
-    assert.ok(end.left >= viewport.width);
+    if (scene === "cat") assert.ok(middle.right > viewport.width * 0.7);
     assert.ok(middle.hitThrough);
     assert.ok(middle.decorative);
     for (const stage of stages) assert.equal(stage.scrollWidth, viewport.width);
