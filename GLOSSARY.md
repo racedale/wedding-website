@@ -36,7 +36,7 @@ Joy Burns Center, 2044 E. Evans Ave., Denver, CO 80208 — the name the site sta
 _Avoid_: Knoebel Events (the operating brand at the same address; see ADR-0002)
 
 **Room**:
-A named space inside the **Venue** where part of the day happens: Tuscan Ballroom, Hamill Atrium, Banfi Wine Cellar.
+A named space inside the **Venue** where part of the day happens: Tuscan Ballroom or Hamill Atrium.
 _Avoid_: location, site
 
 **Gesture**:

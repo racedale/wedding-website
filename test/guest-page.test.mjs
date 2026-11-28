@@ -298,6 +298,24 @@ test("direct links in the off state stay RSVP-free and readable without JavaScri
   assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
 });
 
+test("the travel section includes confirmed venue directions and visitor guidance", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+
+  const travel = page.locator("#travel");
+  assert.equal(await travel.locator(".venue-body address").innerText(), "2044 E. Evans Ave.\nDenver, Colorado 80208");
+  assert.match(await travel.locator(".venue-facts").innerText(), /Community Commons Parking Lot/);
+  assert.match(await travel.locator(".venue-facts").innerText(), /walk southeast \(out the back\)/);
+  assert.match(await travel.locator(".venue-facts").innerText(), /main entrance is on the west side/);
+  assert.match(await travel.getByRole("article").filter({ has: page.getByRole("heading", { name: "Flying in" }) }).innerText(), /A-Line train to Union Station/);
+
+  const cards = travel.locator(".travel-card");
+  assert.equal(await cards.nth(3).getByRole("heading").innerText(), "March weather");
+  assert.equal(await cards.nth(4).getByRole("heading").innerText(), "High altitude");
+  assert.match(await cards.nth(4).innerText(), /Mile High City/);
+  assert.match(await cards.nth(4).innerText(), /extra water/);
+});
+
 test("the story leads with the bouquet and presents the chocolate-and-snow history as a checkout card", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
   await page.goto((await runtime.ready).href);
@@ -531,7 +549,7 @@ test("the day lists the confirmed wedding schedule", async (t) => {
       time: "7:30 PM",
       datetime: "19:30",
       event: "Dancing",
-      details: "The Tuscan Ballroom & the Banfi Wine Cellar · dancing, ice cream, and catching up with old friends",
+      details: "The Tuscan Ballroom · dancing, ice cream, and catching up with old friends",
     },
   ]);
 });

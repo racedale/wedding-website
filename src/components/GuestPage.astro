@@ -35,7 +35,7 @@ import { identity } from "../data/identity";
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128-cameos">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261128-travel">
 </head>
 <body
   data-wedding-date={identity.weddingDate}
@@ -58,6 +58,7 @@ import { identity } from "../data/identity";
     <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3l2-5h12l2 5v3"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M6 11h12"/></g></symbol>
     <symbol id="i-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></g></symbol>
     <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6 2.5 2.5 6L21 3Z"/><path d="m9 13 4-4"/></g></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 19 6.7-11 3.4 5 2.5-3.5 6.4 9.5h-19Z"/><path d="m7.4 11 1.8 1.2 1.2-.7M14.4 10.5l1.1 2 1.6-.5"/></g></symbol>
     <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V7M3 12h18v7M21 12v-2a2 2 0 0 0-2-2h-6v4"/><path d="M6 12V9h4v3"/></g></symbol>
     <symbol id="i-dress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4a1.4 1.4 0 1 0-1.4 1.4c0 .5.3.9.7 1.1L4 11h16l-7.3-5c.4-.2.7-.6.7-1.1"/><path d="M8.6 11.4 7 20h10l-1.6-8.6"/><path d="M9.6 11.4c.8 1.4 4 1.4 4.8 0"/></g></symbol>
     <symbol id="i-suit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 12 4.2 8.1v7.8L12 12Zm0 0 7.8-3.9v7.8L12 12Z"/><circle cx="12" cy="12" r="1.5"/></g></symbol>
@@ -216,7 +217,7 @@ import { identity } from "../data/identity";
             <span class="schedule-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
             <time datetime="19:30">7:30 <small>PM</small></time>
             <h3>Dancing</h3>
-            <p>The Tuscan Ballroom &amp; the Banfi Wine Cellar &middot; dancing, ice cream, and catching up with old friends</p>
+            <p>The Tuscan Ballroom &middot; dancing, ice cream, and catching up with old friends</p>
           </article>
         </div>
 
@@ -229,7 +230,7 @@ import { identity } from "../data/identity";
         <header class="section-head" data-reveal>
           <p class="eyebrow">Venue &amp; travel</p>
           <h2>{identity.venue}</h2>
-          <p class="lede">On Evans Avenue in Denver, with a dedicated garage steps from the doors.</p>
+          <p class="lede">All events take place indoors in the same building &mdash; the Joy Burns Center, which is the building with the red &amp; gold dome.</p>
         </header>
 
         <div class="travel-grid">
@@ -242,10 +243,10 @@ import { identity } from "../data/identity";
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
               <ul class="venue-facts">
-                <li>Dedicated on-site parking garage</li>
-                <li>All events indoors</li>
-                <li>Cocktail hour in the Hamill Atrium</li>
-                <li>Dinner in the Tuscan Ballroom</li>
+                <li>On-site parking is a short walk away at the Community Commons Parking Lot, with paid hourly parking for visitors.</li>
+                <li>From the parking garage, walk southeast (out the back) to the Joy Burns Center. The main entrance is on the west side of the building.</li>
+                <li>Ceremony, dinner, and dancing are in the Tuscan Ballroom.</li>
+                <li>Cocktail hour is in the Hamill Atrium, upstairs from the Tuscan Ballroom.</li>
               </ul>
             </div>
           </article>
@@ -262,7 +263,7 @@ import { identity } from "../data/identity";
               <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
               <div>
                 <h3>Flying in</h3>
-                <p>Denver International (DEN) is the closest airport &mdash; roughly 35 to 45 minutes from the venue by car or rideshare.</p>
+                <p>Denver International (DEN) is the closest airport &mdash; roughly 35 to 45 minutes from the venue by car or rideshare. You can also take the A-Line train to Union Station (downtown Denver) and continue your journey from there.</p>
               </div>
             </article>
             <article class="travel-card deckle" data-reveal>
@@ -276,7 +277,14 @@ import { identity } from "../data/identity";
               <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud-sun"/></svg></span>
               <div>
                 <h3>March weather</h3>
-                <p>Denver in March is bright, cold, and changeable &mdash; often sunny, sometimes snowy. Everything happens indoors, so you won&rsquo;t be standing in it.</p>
+                <p>Denver in March is bright, cold, and changeable. It&rsquo;s often sunny and snowy within the same week or day. All events take place indoors, and it&rsquo;s just a short walk from covered parking. If you&rsquo;re traveling from out of town, plan to pack and wear layers!</p>
+              </div>
+            </article>
+            <article class="travel-card deckle" data-reveal>
+              <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+              <div>
+                <h3>High altitude</h3>
+                <p>Speaking of traveling from out of town, Denver is famously known as the Mile High City. We recommend that visitors start drinking lots of extra water in the days leading up to your trip, and continue to do so while in Colorado. You may notice that you become out of breath more easily and that alcohol affects you quicker than usual.</p>
               </div>
             </article>
           </div>

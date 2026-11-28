@@ -14,7 +14,7 @@ Built with Astro, TypeScript, and focused React islands. Astro emits complete st
 - **Live countdown** to the ceremony
 - **Our story** with a four-milestone library checkout-card timeline
 - **The day** schedule — ceremony, cocktails, dinner, dancing, all in named rooms
-- **Venue & travel** with an address card, a maps link, parking, flights, transit, and March weather
+- **Venue & travel** with an address card, maps, parking and arrival directions, flights, transit, March weather, and high-altitude guidance
 - **Dress code** guidance, plus a QR placeholder for the shared photo album
 - **Registry**, **FAQ accordion**, and a full **RSVP form**
 - **Add to calendar** generates a downloadable `.ics` file

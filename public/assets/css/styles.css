@@ -795,8 +795,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   padding: 1.3rem 0 0;
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .65rem 1.2rem;
+  gap: .85rem;
 }
 .venue-facts li {
   position: relative;
