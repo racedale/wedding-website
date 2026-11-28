@@ -69,7 +69,7 @@ const escapeIcs = (value: string) =>
 const downloadCalendar = () => {
   const start = config.date ? new Date(config.date) : new Date(Number.NaN);
   if (Number.isNaN(start.getTime())) return;
-  const end = new Date(start.getTime() + 6 * 60 * 60 * 1000);
+  const end = new Date(start.getTime() + 7 * 60 * 60 * 1000);
   const stamp = new Date();
   const slug = config.couple.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const lines = [
@@ -86,7 +86,7 @@ const downloadCalendar = () => {
     `SUMMARY:${escapeIcs(`${config.couple} — Wedding`)}`,
     `LOCATION:${escapeIcs(`${config.venue}, ${config.location}`)}`,
     "DESCRIPTION:" +
-      escapeIcs("Ceremony at 4:00 PM. Garden formal. Dinner, dancing and dessert to follow."),
+      escapeIcs("Ceremony at 5:00 PM. Cocktail formal. Dinner, dancing and dessert to follow."),
     "END:VEVENT",
     "END:VCALENDAR",
   ];

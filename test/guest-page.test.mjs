@@ -506,10 +506,34 @@ test("calendar downloads preserve the existing event data and filename", async (
   const calendar = readFileSync(await download.path(), "utf8");
   assert.match(calendar, /DTSTAMP:20261128T123456Z/);
   assert.match(calendar, /DTSTART:20270314T000000Z/);
-  assert.match(calendar, /DTEND:20270314T060000Z/);
+  assert.match(calendar, /DTEND:20270314T070000Z/);
   assert.match(calendar, /SUMMARY:Laura & Dale — Wedding/);
   assert.match(calendar, /LOCATION:Joy Burns Center\\, 2044 E\. Evans Ave\.\\, Denver\\, CO 80208/);
-  assert.match(calendar, /Ceremony at 4:00 PM\. Garden formal/);
+  assert.match(calendar, /Ceremony at 5:00 PM\. Cocktail formal/);
+});
+
+test("the day lists the confirmed wedding schedule", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const schedule = await page.locator(".schedule-card").evaluateAll((cards) =>
+    cards.map((card) => ({
+      time: card.querySelector("time")?.textContent?.replace(/\s+/g, " ").trim(),
+      datetime: card.querySelector("time")?.getAttribute("datetime"),
+      event: card.querySelector("h3")?.textContent,
+      details: card.querySelector("p")?.textContent,
+    }))
+  );
+  assert.deepEqual(schedule, [
+    { time: "5:00 PM", datetime: "17:00", event: "Ceremony", details: "The Tuscan Ballroom" },
+    { time: "5:30 PM", datetime: "17:30", event: "Cocktail hour", details: "The Hamill Atrium · drinks & nibbles" },
+    { time: "6:30 PM", datetime: "18:30", event: "Dinner", details: "The Tuscan Ballroom · gather to eat and be merry" },
+    {
+      time: "7:30 PM",
+      datetime: "19:30",
+      event: "Dancing",
+      details: "The Tuscan Ballroom & the Banfi Wine Cellar · dancing, ice cream, and catching up with old friends",
+    },
+  ]);
 });
 
 test("the mixed FAQ keeps one answer open without owning the gated deadline item", async (t) => {
