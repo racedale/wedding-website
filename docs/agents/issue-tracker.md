@@ -1,30 +1,24 @@
-# Issue tracker: Local Markdown
+# Issue tracker: GitHub
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Issues and specs live in GitHub Issues. Use `gh` from this clone. Before the first write, confirm the destination with `gh repo view --json nameWithOwner`.
 
-## Conventions
+## Ticket workflow
 
-- One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- Publish: `gh issue create --title "..." --body-file -`.
+- Fetch: `gh issue view <number> --json number,title,body,labels,comments,state`.
+- List: `gh issue list --state open`, with `--label` as needed.
+- Triage: use the names in [triage-labels.md](triage-labels.md). **PRs as a request surface: no.**
+- Close: record the outcome in an issue comment, then run `gh issue close <number>`.
 
-## When a skill says "publish to the issue tracker"
+## Relationships
 
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+- Parent: `gh issue create --parent <number>` or `gh issue edit <child> --parent <number>`.
+- Blockers: `gh issue create --blocked-by <numbers>` or `gh issue edit <child> --add-blocked-by <numbers>`. A ticket is unblocked when every blocker is closed. Use `gh issue view <number> --json blockedBy` to check.
+- If native relationships are unavailable, record `Part of #<parent>` or `Blocked by: #<number>` in the body.
 
-## When a skill says "fetch the relevant ticket"
+## Wayfinding
 
-Read the file at the referenced path. The user will normally pass the path or the issue number directly.
-
-## Wayfinding operations
-
-Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
-
-- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
-- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
-- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
-- **Claim**: set `Status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
+- A map is a parent issue labelled `wayfinder:map`. Child issues use `wayfinder:<type>` and link to it as sub-issues.
+- Frontier: inspect the map's open children in map order, skipping assigned children and children with open blockers.
+- Claim: `gh issue edit <number> --add-assignee @me` before starting.
+- Resolve: post the answer on the child, close it, and add a gist and link to the map's Decisions so far.

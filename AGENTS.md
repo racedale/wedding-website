@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues and specs live as markdown files under `.scratch/<feature-slug>/` in this repo. See `docs/agents/issue-tracker.md`.
+Read or publish issues and specs in GitHub Issues with `gh`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
