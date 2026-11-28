@@ -21,6 +21,174 @@ async function openPage(t, options) {
   return page;
 }
 
+async function openCameoPage(t, options, random = 0) {
+  const page = await openPage(t, options);
+  const start = new Date("2026-11-28T12:00:00Z");
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 1000));
+  await page.addInitScript((random) => { Math.random = () => random; }, random);
+  await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
+  return page;
+}
+
+test("cameos wait 30 to 60 seconds and a second scene cannot start before the first ends", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" });
+  const artwork = page.locator(".cameo img");
+
+  await page.clock.runFor(29_999);
+  assert.equal(await artwork.count(), 0);
+  await page.clock.runFor(1);
+  assert.match(await artwork.getAttribute("src"), /\/cat\.svg$/);
+
+  await artwork.evaluate((img) => {
+    img.getAnimations()[0].pause();
+    Math.random = () => 1 - Number.EPSILON;
+  });
+  await page.clock.runFor(60_000);
+  assert.equal(await artwork.count(), 1);
+  await artwork.evaluate((img) => img.getAnimations()[0].finish());
+  await artwork.waitFor({ state: "detached" });
+
+  await page.clock.runFor(59_999);
+  assert.equal(await artwork.count(), 0);
+  await page.clock.runFor(1);
+  assert.match(await artwork.getAttribute("src"), /\/dog\.svg$/);
+});
+
+test("guests can disable decorative motion by keyboard but cannot override reduced motion", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "reduce" });
+  const motion = page.getByRole("button", { name: "Decorative motion" });
+  const particles = page.locator(".petal, .snowflake");
+  const cameo = page.locator(".cameo");
+
+  assert.equal(await motion.getAttribute("aria-pressed"), "false");
+  assert.equal(await motion.getAttribute("aria-disabled"), "true");
+  await motion.focus();
+  await page.keyboard.press("Space");
+  await page.clock.runFor(60_000);
+  assert.equal(await cameo.count(), 0);
+  assert.equal(await particles.count(), 0);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await particles.first().waitFor();
+  assert.equal(await motion.getAttribute("aria-pressed"), "true");
+  await page.clock.runFor(30_000);
+  await cameo.waitFor();
+
+  await page.getByRole("combobox", { name: "Site mode" }).focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await motion.evaluate((el) => el === document.activeElement), true);
+  await page.keyboard.press("Space");
+  assert.equal(await motion.getAttribute("aria-pressed"), "false");
+  assert.equal(await cameo.count(), 0);
+  assert.equal(await particles.count(), 0);
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  await mode.selectOption("dale");
+  assert.equal(await particles.count(), 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Decorative motion", disabled: true }).waitFor();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("button", { name: "Decorative motion", disabled: false }).waitFor();
+  await page.clock.runFor(60_000);
+  assert.equal(await cameo.count(), 0);
+  assert.equal(await particles.count(), 0);
+
+  await page.keyboard.press("Enter");
+  assert.equal(await motion.getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator(".snowflake").count(), 14);
+  await page.clock.runFor(10_000);
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(20_000);
+  assert.equal(await cameo.count(), 0);
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(29_999);
+  assert.equal(await cameo.count(), 0);
+  await page.clock.runFor(1);
+  await cameo.waitFor();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await cameo.waitFor({ state: "detached" });
+  assert.equal(await particles.count(), 0);
+  assert.equal(await motion.getAttribute("aria-pressed"), "false");
+});
+
+test("returning to a visible tab starts a fresh delay whether a cameo was pending or active", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 0.5);
+  const cameo = page.locator(".cameo");
+  const setHidden = (hidden) => page.evaluate((hidden) => {
+    Object.defineProperties(document, {
+      hidden: { configurable: true, value: hidden },
+      visibilityState: { configurable: true, value: hidden ? "hidden" : "visible" },
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+
+  await page.clock.runFor(20_000);
+  for (const wasActive of [false, true]) {
+    assert.equal(await cameo.count(), Number(wasActive));
+    await setHidden(true);
+    assert.equal(await cameo.count(), 0);
+    await page.clock.runFor(120_000);
+    assert.equal(await cameo.count(), 0);
+    await setHidden(false);
+    await page.clock.runFor(44_999);
+    assert.equal(await cameo.count(), 0);
+    await page.clock.runFor(1);
+    await cameo.waitFor();
+  }
+});
+
+test("cameos are decorative and cross light desktop and dark mobile viewports without interfering with the page", async (t) => {
+  for (const { viewport, mode, scene, random } of [
+    { viewport: { width: 1280, height: 800 }, mode: "laura", scene: "cat", random: 0 },
+    { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 1 - Number.EPSILON },
+  ]) {
+    const mobile = viewport.width === 320;
+    const page = await openCameoPage(t, { viewport, isMobile: mobile, hasTouch: mobile }, random);
+    const modeSelect = page.getByRole("combobox", { name: "Site mode" });
+    if (mobile) {
+      const menu = await page.getByRole("button", { name: "Open menu" }).boundingBox();
+      assert.ok(menu.x + menu.width <= viewport.width, "the menu button remains fully tappable");
+    }
+    await modeSelect.selectOption(mode);
+    await modeSelect.focus();
+    const mainBox = await page.locator("main").boundingBox();
+    await page.clock.runFor(mode === "laura" ? 30_000 : 60_000);
+
+    const artwork = page.locator(`.cameo img[src$="/${scene}.svg"]`);
+    const stages = await artwork.evaluate(async (img) => {
+      const animation = img.getAnimations()[0];
+      animation.pause();
+      await img.decode();
+      const duration = animation.effect.getComputedTiming().duration;
+      return [0, duration / 2, duration - 1].map((time) => {
+        animation.currentTime = time;
+        const { left, right, top, bottom } = img.getBoundingClientRect();
+        const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+        return {
+          left, right, top, bottom,
+          scrollWidth: document.documentElement.scrollWidth,
+          hitThrough: !!hit && !hit.closest(".cameo"),
+          decorative: img.alt === "" && !!img.closest('[aria-hidden="true"]'),
+        };
+      });
+    });
+    const [start, middle, end] = stages;
+    assert.ok(start.right <= 0);
+    assert.ok(middle.left > 0 && middle.right < viewport.width);
+    assert.ok(middle.top > 0 && middle.bottom < viewport.height);
+    assert.ok(end.left >= viewport.width);
+    assert.ok(middle.hitThrough);
+    assert.ok(middle.decorative);
+    for (const stage of stages) assert.equal(stage.scrollWidth, viewport.width);
+    assert.deepEqual(await page.locator("main").boundingBox(), mainBox);
+    assert.equal(await modeSelect.evaluate((el) => el === document.activeElement), true);
+    await artwork.evaluate((img) => img.getAnimations()[0].finish());
+    await page.locator(".cameo").waitFor({ state: "detached" });
+  }
+});
+
 test("guests get Laura mode by default and can tab to the control and remember Dale mode", async (t) => {
   const page = await openPage(t, { colorScheme: "dark", reducedMotion: "no-preference" });
   await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
@@ -73,6 +241,7 @@ test("direct links in the off state stay RSVP-free and readable without JavaScri
   await page.goto(new URL("/index.html#rsvp", await runtime.ready).href);
   assert.equal(await page.locator("#rsvp, a[href='#rsvp']").count(), 0);
   assert.equal(await page.getByRole("combobox", { name: "Site mode" }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: "Decorative motion" }).count(), 0);
   assert.equal(await page.locator("#story [data-reveal]").first().evaluate((el) => getComputedStyle(el).opacity), "1");
   assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
 });

@@ -20,6 +20,7 @@ Built with plain HTML, CSS, and JavaScript. No build step, framework, or runtime
 - **Add to calendar** generates a downloadable `.ics` file
 - Deckled cards, a woven linen panel, one pressed-petal band, and gilt rules
 - Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals and Dale mode with falling snowflakes
+- Occasional cat and dog cameos in both modes, with a keyboard-accessible **Motion** switch
 - Accessible form validation, focus management, reduced-motion support
 - Hand-coded SVG artwork (no stock photography, no generated images)
 
@@ -51,13 +52,14 @@ wedding-website/
 │   │   ├── combined-guide.css  # "Paper & petals" guide styles (guide page only)
 │   │   └── hobbit-guide.css    # Archived "handmade spring" guide styles
 │   ├── js/
-│   │   └── main.js             # Countdown, nav, FAQ, RSVP, calendar, reveals
+│   │   └── main.js             # Countdown, nav, FAQ, RSVP, calendar, decorative motion
 │   └── img/
 │       ├── garden-arch.svg     # Hero illustration
 │       ├── bouquet.svg         # Our Story illustration
 │       ├── corner-sprig.svg    # Decorative botanical corner
 │       ├── favicon.svg         # L&D monogram favicon
 │       ├── og-card.svg/.png    # Social preview card, 1200×630
+│       ├── cameos/             # Orange-and-white cat and blue merle dog
 │       └── pressed/            # Refined motifs
 │           ├── daffodil.svg    # Hero motif
 │           ├── books.svg       # Story motif
@@ -177,6 +179,10 @@ The paper gestures — `.deckle`, `.linen`, `.petal-band`, `.bookplate` — live
 
 The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette and drifting petals. **Dale mode** uses dark slate paper, light ink, and falling snowflakes in the hero. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
 
+The header's **Motion** switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. A system reduced-motion preference always wins and takes effect immediately.
+
+The orange-and-white cat and blue merle dog are the intentional exception to botanical-only ornament, not section motifs. The site picks a scene at random after 30–60 seconds, then waits another random 30–60 seconds after each crossing. Hiding the page cancels the wait and any active crossing; returning starts a fresh delay. To add another scene, put its SVG in [`assets/img/cameos/`](assets/img/cameos/) and add its basename to `cameoScenes` in [`main.js`](assets/js/main.js). All scenes share one scheduler.
+
 ### 4. Illustrations and photos
 
 The site ships with hand-coded SVG illustrations. To use your own photographs:
@@ -259,12 +265,12 @@ After deployment, verify the apex page and public design guide, the permanent `w
 - FAQ uses `aria-expanded` and `aria-hidden`; only one panel open at a time
 - Decorative illustrations are hidden from assistive technology; meaningful images have alt text
 - Countdown updates are not announced every second; a static sentence describes the date
-- `prefers-reduced-motion` disables reveals, petals or snowflakes, the rotating seal, and smooth scrolling
+- `prefers-reduced-motion` disables cameos, reveals, petals or snowflakes, the rotating seal, and smooth scrolling
 - Colour contrast targets WCAG AA for body text; decorative pastels are not used for essential copy
 
 ## Browser support
 
-Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). The layout uses CSS Grid, `clamp()`, and `IntersectionObserver`. When JavaScript is unavailable, the page stays readable in Laura mode. The mode control, countdown, and RSVP demo interaction require JavaScript.
+Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). The layout uses CSS Grid, `clamp()`, and `IntersectionObserver`. When JavaScript is unavailable, the page stays readable in Laura mode. The mode and motion controls, countdown, and RSVP demo interaction require JavaScript.
 
 ## Credits
 

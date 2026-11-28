@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 112">
+  <defs>
+    <linearGradient id="coat" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#bfcbdc"/>
+      <stop offset="1" stop-color="#7789a7"/>
+    </linearGradient>
+    <path id="dog" d="M56 64C41 65 21 51 9 34c2 12 7 25 18 34l-7-1c10 12 23 17 36 13 0 5 2 8 5 10L47 99c-5-1-11 0-11 4 1 3 9 4 15 2l24-12 10-8 23 1 12-3 3 8 2 9c-3 3-1 6 4 6l12-1c3-2 1-5-4-6l-2-14 12-7 9 5 11 8c0 3 3 5 8 4 4-1 5-4 2-7l-14-13-3-9 6-8 16-2c7-2 10-7 9-11l-20-4c-3-8-9-14-19-15l-5-10c-4-7-12-4-17 1-9 9-10 19-16 25l-11 11c-15-2-33-2-47 1Z"/>
+    <clipPath id="silhouette"><use href="#dog"/></clipPath>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#dog" fill="#ffefda" stroke="#ffefda" stroke-width="5"/>
+    <use href="#dog" fill="url(#coat)"/>
+    <g clip-path="url(#silhouette)">
+      <path fill="#526680" d="M7 32c2 13 11 27 24 34l-4-14Zm31 25c-8 6-8 15-5 22l14 3c-3-4-1-7 3-9l4-11Zm23 4c7 0 8-5 17-5 3 7 12 6 10 12-2 7-13 2-15 9-3 5-10 3-11-1 2-5-6-9-1-15Zm30-9c7 4 16 5 16 11-5 5-1 8 4 10 5 1 12-5 9-10l-9-14Zm13 28c6-1 11-1 12 2l-3 6-12 1Zm24-54c5-6 14-4 17 1-3 8 3 12 0 19-5 3-12 0-13-4 0-8-7-9-4-16Zm26 4c5-3 8 2 11 6l-13 7c-5-3-3-10 2-13Z"/>
+      <path fill="#fff5e8" d="M148 46c1-5 6-7 7-13 3 2 3 6 5 8 4 2 7 2 11 0l19 2 2 13-25 5-7 13-11 6-3-8-6 4 1-10-8 5c1-9 6-14 11-17ZM7 33l20 13-4 9-8-4Zm47 61-3 9-19 6 3-10Zm70 1c5 2 10 0 14-1l6 13-23 1Zm40-8 8-6 9 8-3 7-13-1Z"/>
+      <path fill="#e4b782" d="M152 39c2-4 6-5 9-2 1 3-4 4-8 4Zm-31 45 12-5c-1 4 0 9 3 14-4 3-7 4-13 2Zm34-6 8-5c4 3 6 6 8 9l-7 6Z"/>
+    </g>
+    <use href="#dog" fill="none" stroke="#354254" stroke-width="1.8"/>
+    <path d="M150 27c-7-6-14-2-18 3-6 8-6 19-1 23 5 3 10-3 12-10l3-10" fill="#657993" stroke="#354254" stroke-width="1.5"/>
+    <g fill="none" stroke="#354254" stroke-width="1.25">
+      <path d="M56 80c6-1 11-4 14-8m15 13 5-8m54-7 6-7m-28 25-1-6m44-33c6 4 13 4 19 2m-30-10q4-3 7-1"/>
+      <path d="m26 60 8 5m23 2 8-2m15 5 4-1m11 1 5 2m14-13 5-3m16-13 3-6m-5 11 4-6" opacity=".65"/>
+    </g>
+    <ellipse cx="160" cy="43" rx="2" ry="2.4" fill="#354254"/>
+    <path fill="#354254" d="M184 43c4 0 8 1 7 3-1 3-5 4-8 1-1-1-1-3 1-4Z"/>
+  </g>
+</svg>

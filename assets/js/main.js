@@ -172,17 +172,21 @@
   };
 
   /* ---------------------------------------------------------
-     Site mode and falling decorations
+     Site mode and decorative motion
      --------------------------------------------------------- */
   const modeSelect = $(".mode-select");
+  const motionToggle = $(".motion-toggle");
+  const motionLabel = $("span", motionToggle);
   const root = document.documentElement;
   const fallingField = $(".petals");
   const petalColors = ["#F6D98A", "#F5C6D0", "#F3D9B8", "#E9B7C2", "#FBEBC4"];
+  let motionOff = false;
+  const canAnimate = () => !motionOff && !reduceMotion.matches;
 
   const renderFallingDecorations = () => {
     if (!fallingField) return;
     fallingField.replaceChildren();
-    if (reduceMotion.matches) return;
+    if (!canAnimate()) return;
 
     const snow = root.dataset.mode === "dale";
     const particles = document.createDocumentFragment();
@@ -203,6 +207,82 @@
     fallingField.appendChild(particles);
   };
 
+  const cameoScenes = ["cat", "dog"];
+  let cameoTimer;
+  let activeCameo;
+
+  const removeCameo = () => {
+    if (!activeCameo) return;
+    const { layer, animation } = activeCameo;
+    activeCameo = undefined;
+    animation.onfinish = null;
+    animation.cancel();
+    layer.remove();
+  };
+
+  const syncCameos = () => {
+    if (document.hidden || !canAnimate()) {
+      window.clearTimeout(cameoTimer);
+      cameoTimer = undefined;
+      removeCameo();
+      return;
+    }
+
+    if (cameoTimer !== undefined || activeCameo) return;
+    cameoTimer = window.setTimeout(startCameo, 30_000 + Math.floor(Math.random() * 30_001));
+  };
+
+  const startCameo = () => {
+    cameoTimer = undefined;
+    if (document.hidden || !canAnimate()) return;
+
+    const scene = cameoScenes[Math.floor(Math.random() * cameoScenes.length)];
+    const layer = document.createElement("div");
+    layer.className = "cameo";
+    layer.setAttribute("aria-hidden", "true");
+    const artwork = new Image(200, 112);
+    artwork.alt = "";
+    artwork.src = `assets/img/cameos/${scene}.svg`;
+    layer.appendChild(artwork);
+    body.appendChild(layer);
+
+    const animation = artwork.animate([
+      { transform: "translateX(-110%)" },
+      { transform: "translateX(calc(100vw + 10%))" },
+    ], { duration: 7200, fill: "both" });
+    activeCameo = { layer, animation };
+    animation.onfinish = () => {
+      removeCameo();
+      syncCameos();
+    };
+  };
+
+  const syncMotion = () => {
+    const allowed = canAnimate();
+    root.toggleAttribute("data-motion-off", !allowed);
+    motionToggle.setAttribute("aria-pressed", String(allowed));
+    if (reduceMotion.matches) {
+      motionToggle.setAttribute("aria-disabled", "true");
+      motionToggle.setAttribute("aria-describedby", "motion-system-note");
+    } else {
+      motionToggle.removeAttribute("aria-disabled");
+      motionToggle.removeAttribute("aria-describedby");
+    }
+    motionLabel.textContent = allowed ? "on" : "off";
+    syncCameos();
+    renderFallingDecorations();
+  };
+
+  motionToggle.addEventListener("click", () => {
+    if (reduceMotion.matches) return;
+    motionOff = !motionOff;
+    syncMotion();
+  });
+  reduceMotion.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncCameos);
+  syncMotion();
+  motionToggle.hidden = false;
+
   if (modeSelect) {
     modeSelect.value = root.dataset.mode === "dale" ? "dale" : "laura";
     modeSelect.hidden = false;
@@ -219,8 +299,6 @@
       }
     });
   }
-  renderFallingDecorations();
-  reduceMotion.addEventListener("change", renderFallingDecorations);
 
   /* ---------------------------------------------------------
      Colour palette — click to copy

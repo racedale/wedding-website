@@ -215,7 +215,7 @@ Use a torn top **or** a gilt rule, never both on one card.
 
 ## 6. Motifs
 
-All artwork is hand-authored SVG in `assets/img/pressed/`. Redrawn for this guide with 1.1px strokes, no cartoon faces and no heavy outlines.
+Section motifs are hand-authored SVG in `assets/img/pressed/`. Redrawn for this guide with 1.1px strokes, no cartoon faces and no heavy outlines.
 
 | Asset | Use | Frequency |
 | --- | --- | --- |
@@ -231,6 +231,8 @@ All artwork is hand-authored SVG in `assets/img/pressed/`. Redrawn for this guid
 - No faces on the bee, no shadows under every object, no thick uniform outlines.
 - Ornament is decorative: `aria-hidden` or empty `alt`, and behind content.
 - The bookplate is a stamp, used once.
+
+The original [orange-and-white cat](assets/img/cameos/cat.svg) and [blue merle dog](assets/img/cameos/dog.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. Use dark ink and a light outer edge so the silhouettes read on both pale and dark paper.
 
 ### Bookplate
 
@@ -292,7 +294,7 @@ The leaf icon was redrawn for this guide: one clean outline and a single midrib.
 
 ## 8. Motion
 
-The clean guide's timings, unchanged.
+The clean guide's timings, with one addition for the guest-facing cameos.
 
 | Interaction | Spec |
 | --- | --- |
@@ -300,11 +302,14 @@ The clean guide's timings, unchanged.
 | Button hover | 300ms · 2px lift · soft shadow |
 | Card hover | 350ms · 3–4px lift |
 | Laura mode petals / Dale mode snowflakes | 15–29s fall · 14 max · 45px drift |
+| Cat or dog cameo | 7.2s crossing · one at a time · random 30–60s wait before the first and after each crossing |
 | Toast | 300ms fade · visible 2.2s |
 | Accordion | 400ms grid-row expand |
 | Petal drift | ±40px horizontal, 280° rotation |
 
-All of it is disabled under `prefers-reduced-motion: reduce`; petals and snowflakes are removed rather than frozen. The guest-facing site switches the active falling decoration immediately when the mode changes and adds neither effect while reduced motion is requested.
+The guest-facing **Motion** switch removes cameos and falling decorations, cancels pending cameos, and disables entrance reveals and the rotating seal. System reduced motion always takes precedence, including changes while the page is open. Changing the site mode swaps the falling decoration only when motion is allowed; it does not restart the cameo schedule.
+
+Cameos enter and exit fully offscreen near the bottom edge in both modes. Keep crossings silent, click-through and hidden from assistive technology. Hiding the page cancels the pending or active cameo; returning starts a fresh random wait, not a backlog.
 
 ---
 
@@ -331,7 +336,7 @@ Warm, direct, first person plural. One gentle wink per page, then back to the we
 | Let the paper supply the handmade feel | Run a petal band behind body copy |
 | Use one motif per section | Let a motif become a mascot |
 | Set script one word at a time | Set paragraphs in Cormorant or Pinyon |
-| Respect reduced motion | Autoplay petals or video |
+| Respect reduced motion and the Motion switch | Add autoplay video or competing decorative timers |
 | Keep the words warmer than the ornament | Let the theme outgrow the wedding |
 
 ---
@@ -366,6 +371,6 @@ Adopt in stages: paper first, motifs second, petals last. If it starts to feel t
 - Script is never used for anything a guest must read to act.
 - Torn edges and petal bands contain no content.
 - The accordion and RSVP panels manage `aria-expanded`/`aria-hidden` and focus.
-- Drifting petals and falling snowflakes are decorative, `aria-hidden`, and removed under reduced motion.
+- Drifting petals, falling snowflakes, and cameos are decorative, `aria-hidden`, and removed under reduced motion.
 - Ornament is hidden from assistive technology.
 - The leaf icon is paired with text wherever it carries meaning.
