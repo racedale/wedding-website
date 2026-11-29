@@ -361,13 +361,29 @@ test("guests get Laura mode by default and can tab to the control and remember D
   const page = await openPage(t, { colorScheme: "dark", reducedMotion: "no-preference" });
   await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
   const mode = page.getByRole("combobox", { name: "Site mode" });
+  await mode.waitFor();
+  assert.deepEqual(
+    await mode.locator("option").allTextContents(),
+    ["☀️ Laura mode", "🌙 Dale mode"],
+    "the dropdown visually identifies each mode with an icon",
+  );
+  assert.equal(await page.getByRole("option", { name: "Laura mode", exact: true }).count(), 1);
+  assert.equal(await page.getByRole("option", { name: "Dale mode", exact: true }).count(), 1);
   assert.equal(await mode.inputValue(), "laura");
+  assert.equal(
+    await mode.evaluate((control) => control.selectedOptions[0]?.textContent?.trim()),
+    "☀️ Laura mode",
+  );
   assert.equal(await page.locator(".petal").count(), 14);
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "FAQ" }).focus();
   await page.keyboard.press("Tab");
   assert.equal(await mode.evaluate((control) => control === control.ownerDocument.activeElement), true);
 
-  await mode.selectOption({ label: "Dale mode" });
+  await mode.selectOption({ value: "dale" });
+  assert.equal(
+    await mode.evaluate((control) => control.selectedOptions[0]?.textContent?.trim()),
+    "🌙 Dale mode",
+  );
   assert.equal(await page.locator(".petal").count(), 0);
   assert.equal(await page.locator(".snowflake").count(), 14);
   await page.reload({ waitUntil: "domcontentloaded" });

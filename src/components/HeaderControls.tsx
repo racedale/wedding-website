@@ -250,8 +250,12 @@ export default function HeaderControls() {
   return (
     <div className="header-actions" ref={controlsRef}>
       <select className="mode-select" aria-label="Site mode" value={mode} onChange={changeMode} hidden={!ready}>
-        <option value="laura">{identity.firstNames[0]} mode</option>
-        <option value="dale">{identity.firstNames[1]} mode</option>
+        <option value="laura" aria-label={`${identity.firstNames[0]} mode`}>
+          ☀️ {identity.firstNames[0]} mode
+        </option>
+        <option value="dale" aria-label={`${identity.firstNames[1]} mode`}>
+          🌙 {identity.firstNames[1]} mode
+        </option>
       </select>
       <button
         className="motion-toggle"
