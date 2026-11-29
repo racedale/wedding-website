@@ -495,26 +495,48 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
   assert.deepEqual(await readTheme(), lauraTheme);
 });
 
-test("nighttime garden-arch SVG meets the static gothic moonlit asset contract", async () => {
-  const response = await fetch(new URL("/assets/img/garden-arch-night.svg", await runtime.ready));
+async function assertNighttimeSvg(assetPath, viewBox, label) {
+  const response = await fetch(new URL(assetPath, await runtime.ready));
   assert.equal(response.status, 200);
   const svg = await response.text();
-  assert.match(svg, /<svg[^>]*viewBox="0 0 600 780"/);
+  assert.match(svg, new RegExp(`<svg[^>]*viewBox="${viewBox}"`));
   assert.match(svg, /<title[^>]*>[^<]*(?:night|moon)/i);
-  assert.doesNotMatch(svg, /<animate|<set\b|@keyframes/i, "nighttime arch SVG must stay static");
+  assert.doesNotMatch(svg, /<animate|<set\b|@keyframes/i, `${label} SVG must stay static`);
   assert.doesNotMatch(svg, /https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, "SVG must have no external URL references");
+}
+
+test("nighttime garden-arch SVG meets the static gothic moonlit asset contract", async () => {
+  await assertNighttimeSvg("/assets/img/garden-arch-night.svg", "0 0 600 780", "nighttime arch");
 });
 
-test("Dale mode swaps the hero garden-arch to the nighttime illustration without shifting layout or breaking Laura, no-JS, or print", async (t) => {
+test("nighttime bouquet SVG meets the static moonlit botanical asset contract", async () => {
+  await assertNighttimeSvg("/assets/img/bouquet-night.svg", "0 0 480 560", "nighttime bouquet");
+});
+
+test("Dale mode swaps framed arch illustrations to nighttime versions without shifting layout or breaking Laura, no-JS, or print", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href, { waitUntil: "load" });
   const mode = page.getByRole("combobox", { name: "Site mode" });
-  const heroArt = page.locator(".hero-art");
-  const readHeroState = () => page.evaluate(() => {
-    const frame = document.querySelector(".hero-art .arch-frame");
+  const frames = [
+    {
+      container: ".hero-art",
+      frame: ".hero-art .arch-frame",
+      daySrc: "assets/img/garden-arch.svg",
+      nightSrc: "assets/img/garden-arch-night.svg",
+      dayBg: "rgb(253, 246, 231)",
+    },
+    {
+      container: ".story-art",
+      frame: ".story-art .arch-frame",
+      daySrc: "assets/img/bouquet.svg",
+      nightSrc: "assets/img/bouquet-night.svg",
+      dayBg: "rgb(253, 244, 230)",
+    },
+  ];
+  const readFrameState = (selector) => page.evaluate((sel) => {
+    const frame = document.querySelector(sel);
     const imgs = Array.from(frame.querySelectorAll("img"));
     const visible = imgs.filter((img) => getComputedStyle(img).display !== "none");
-    const bouquet = document.querySelector(".story-art .arch-frame img");
     const rect = frame.getBoundingClientRect();
     return {
       frameWidth: Math.round(rect.width),
@@ -524,60 +546,77 @@ test("Dale mode swaps the hero garden-arch to the nighttime illustration without
       alt: visible[0]?.getAttribute("alt"),
       naturalWidth: visible[0]?.naturalWidth ?? 0,
       background: visible[0] ? getComputedStyle(visible[0]).backgroundColor : "",
-      bouquetSrc: bouquet?.getAttribute("src"),
-      bouquetBackground: bouquet ? getComputedStyle(bouquet).backgroundColor : "",
     };
-  });
+  }, selector);
 
-  const lauraState = await readHeroState();
-  assert.equal(lauraState.visibleCount, 1);
-  assert.equal(lauraState.src, "assets/img/garden-arch.svg");
-  assert.ok(lauraState.naturalWidth > 0);
-  assert.equal(lauraState.background, "rgb(253, 246, 231)");
-  assert.equal(lauraState.bouquetSrc, "assets/img/bouquet.svg");
-  assert.equal(await heroArt.getByRole("img").count(), 1);
+  const baselines = new Map();
+  for (const spec of frames) {
+    const state = await readFrameState(spec.frame);
+    assert.equal(state.visibleCount, 1);
+    assert.equal(state.src, spec.daySrc);
+    assert.ok(state.naturalWidth > 0);
+    assert.equal(state.background, spec.dayBg);
+    assert.equal(await page.locator(spec.container).getByRole("img").count(), 1);
+    baselines.set(spec.frame, state);
+  }
 
   for (const choice of ["dale", "laura", "dale"]) {
     await mode.selectOption(choice);
-    const state = await readHeroState();
-    assert.equal(state.visibleCount, 1);
-    assert.equal(await heroArt.getByRole("img").count(), 1);
-    assert.equal(state.frameWidth, lauraState.frameWidth);
-    assert.equal(state.frameHeight, lauraState.frameHeight);
-    assert.equal(state.bouquetSrc, "assets/img/bouquet.svg");
-    assert.equal(state.bouquetBackground, lauraState.bouquetBackground);
-    assert.ok(state.naturalWidth > 0);
-    if (choice === "dale") {
-      assert.equal(state.src, "assets/img/garden-arch-night.svg");
-      assert.match(state.alt, /night|moonlit/i);
-      assert.notEqual(state.background, "rgb(253, 246, 231)");
-    } else {
-      assert.equal(state.src, "assets/img/garden-arch.svg");
-      assert.equal(state.alt, lauraState.alt);
-      assert.equal(state.background, "rgb(253, 246, 231)");
+    for (const spec of frames) {
+      const state = await readFrameState(spec.frame);
+      const baseline = baselines.get(spec.frame);
+      assert.equal(state.visibleCount, 1);
+      assert.equal(await page.locator(spec.container).getByRole("img").count(), 1);
+      assert.equal(state.frameWidth, baseline.frameWidth);
+      assert.equal(state.frameHeight, baseline.frameHeight);
+      assert.ok(state.naturalWidth > 0);
+      if (choice === "dale") {
+        assert.equal(state.src, spec.nightSrc);
+        assert.match(state.alt, /night|moonlit/i);
+        assert.equal(state.background, "rgb(23, 29, 41)");
+      } else {
+        assert.equal(state.src, spec.daySrc);
+        assert.equal(state.alt, baseline.alt);
+        assert.equal(state.background, spec.dayBg);
+      }
     }
   }
 
-  // Persisted Dale reload renders the nighttime arch directly
+  // Persisted Dale reload keeps data-mode="dale" through hydration without flashing daytime art
+  await page.addInitScript(() => {
+    window.__observedModes = [];
+    new MutationObserver(() => {
+      window.__observedModes.push(document.documentElement.dataset.mode);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
+  });
   await page.reload({ waitUntil: "load" });
-  const reloadedDale = await readHeroState();
-  assert.equal(reloadedDale.visibleCount, 1);
-  assert.equal(reloadedDale.src, "assets/img/garden-arch-night.svg");
-  assert.ok(reloadedDale.naturalWidth > 0);
-  assert.equal(await heroArt.getByRole("img").count(), 1);
+  await page.waitForFunction(() => document.querySelector(".mode-select")?.value === "dale");
+  const observedModes = await page.evaluate(() => window.__observedModes);
+  assert.ok(!observedModes.includes("laura"), `persisted Dale reload transiently flashed Laura mode: ${observedModes}`);
+  for (const spec of frames) {
+    const reloaded = await readFrameState(spec.frame);
+    assert.equal(reloaded.visibleCount, 1);
+    assert.equal(reloaded.src, spec.nightSrc);
+    assert.ok(reloaded.naturalWidth > 0);
+    assert.equal(await page.locator(spec.container).getByRole("img").count(), 1);
+  }
 
-  // Print mode falls back to the light daytime arch even while Dale mode is active
+  // Print mode falls back to both light daytime illustrations even while Dale mode is active
   await page.emulateMedia({ media: "print" });
-  const printState = await readHeroState();
-  assert.equal(printState.visibleCount, 1);
-  assert.equal(printState.src, "assets/img/garden-arch.svg");
+  for (const spec of frames) {
+    const printState = await readFrameState(spec.frame);
+    assert.equal(printState.visibleCount, 1);
+    assert.equal(printState.src, spec.daySrc);
+  }
 
-  // No-JavaScript fallback renders the daytime arch
+  // No-JavaScript fallback renders both daytime illustrations
   const noJsPage = await openPage(t, { javaScriptEnabled: false });
   await noJsPage.goto((await runtime.ready).href, { waitUntil: "load" });
-  const noJsHeroImgs = noJsPage.locator(".hero-art").getByRole("img");
-  assert.equal(await noJsHeroImgs.count(), 1);
-  assert.equal(await noJsHeroImgs.first().getAttribute("src"), "assets/img/garden-arch.svg");
+  for (const spec of frames) {
+    const imgs = noJsPage.locator(spec.container).getByRole("img");
+    assert.equal(await imgs.count(), 1);
+    assert.equal(await imgs.first().getAttribute("src"), spec.daySrc);
+  }
 });
 
 test("guests can return from the footer to the top of the guest-facing site", async (t) => {

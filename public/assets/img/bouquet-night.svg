@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" fill="none" role="img" aria-labelledby="bouquetNightTitle">
+  <title id="bouquetNightTitle">A hand-tied spring bouquet of daffodils, narcissus, muscari, and greenery in moonlight, tied with a crimson silk ribbon</title>
+  <defs>
+    <linearGradient id="bouquetSkyNight" x1="240" y1="0" x2="240" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111724"/>
+      <stop offset=".52" stop-color="#171D29"/>
+      <stop offset="1" stop-color="#1B2333"/>
+    </linearGradient>
+
+    <radialGradient id="bouquetMoonGlow" cx="240" cy="230" r="215" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE8FA" stop-opacity=".22"/>
+      <stop offset=".48" stop-color="#6B85B0" stop-opacity=".13"/>
+      <stop offset=".8" stop-color="#2D3D59" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#171D29" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ribbonBandNight" x1="218" y1="364" x2="262" y2="376" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6E1D2B"/>
+      <stop offset=".48" stop-color="#A83448"/>
+      <stop offset="1" stop-color="#631A27"/>
+    </linearGradient>
+
+    <!-- Front-facing moonlit daffodil: softly cupped tepals + gently fluted corona -->
+    <g id="daffodilNight">
+      <g fill="#DEC772" stroke="#B89C46" stroke-width=".8" stroke-linejoin="round">
+        <path d="M0-4C-11-12-13-28 0-39C13-28 11-12 0-4Z"/>
+        <path d="M0-4C-11-12-13-28 0-39C13-28 11-12 0-4Z" transform="rotate(120)"/>
+        <path d="M0-4C-11-12-13-28 0-39C13-28 11-12 0-4Z" transform="rotate(240)"/>
+      </g>
+      <g fill="#EFE0A0" stroke="#C4AA52" stroke-width=".8" stroke-linejoin="round">
+        <path d="M0-4C-10-12-12-27 0-37C12-27 10-12 0-4Z" transform="rotate(60)"/>
+        <path d="M0-4C-10-12-12-27 0-37C12-27 10-12 0-4Z" transform="rotate(180)"/>
+        <path d="M0-4C-10-12-12-27 0-37C12-27 10-12 0-4Z" transform="rotate(300)"/>
+      </g>
+      <g stroke="#B89C46" stroke-width=".65" stroke-linecap="round" opacity=".36">
+        <path d="M0-12V-30"/>
+        <path d="M0-12V-30" transform="rotate(60)"/>
+        <path d="M0-12V-30" transform="rotate(120)"/>
+        <path d="M0-12V-30" transform="rotate(180)"/>
+        <path d="M0-12V-30" transform="rotate(240)"/>
+        <path d="M0-12V-30" transform="rotate(300)"/>
+      </g>
+      <path d="M0-15C4.5-15 7.5-12.5 11-10.5C13.5-8 14.5-4 14-0.5C15.5 3.5 13.5 8 10 10.5C7 14 2.5 15.5-1.5 14C-5.5 15-10 12.5-11.5 8.5C-15 6-15.5 1.5-13.5-2.5C-14.5-6.5-12-11-8-12.5C-5.5-14.5-3-15 0-15Z" fill="#D9B150" stroke="#B6872E" stroke-width=".85"/>
+      <circle cx="0" cy="0" r="9.2" fill="#C9993B"/>
+      <circle cx="0" cy=".4" r="5" fill="#A97728" opacity=".72"/>
+      <g fill="#FFF2BF" opacity=".9">
+        <circle cx="-2.2" cy="-1.2" r="1.2"/>
+        <circle cx="2.1" cy="-.8" r="1.2"/>
+        <circle cx="0" cy="2" r="1.2"/>
+      </g>
+    </g>
+
+    <!-- Graceful 3/4 moonlit daffodil: swept tepals + softly tapering projecting corona -->
+    <g id="daffodilSideNight">
+      <g transform="scale(.94 1)">
+        <g fill="#DBC36B" stroke="#B89C46" stroke-width=".8" stroke-linejoin="round">
+          <path d="M0-4C-10-12-12-27 0-38C12-27 10-12 0-4Z" transform="rotate(-10)"/>
+          <path d="M0-4C-10-12-12-27 0-37C12-27 10-12 0-4Z" transform="rotate(110)"/>
+          <path d="M0-4C-10-12-12-27 0-37C12-27 10-12 0-4Z" transform="rotate(230)"/>
+        </g>
+        <g fill="#EFE0A0" stroke="#C4AA52" stroke-width=".8" stroke-linejoin="round">
+          <path d="M0-4C-9-11-11-26 0-36C11-26 9-11 0-4Z" transform="rotate(50)"/>
+          <path d="M0-4C-9-11-11-26 0-36C11-26 9-11 0-4Z" transform="rotate(170)"/>
+          <path d="M0-4C-9-11-11-26 0-36C11-26 9-11 0-4Z" transform="rotate(290)"/>
+        </g>
+      </g>
+      <path d="M-7-6C-1-10 7-10 12-4C16 2 14 10 8 13C2 16-5 13-9 7C-11 2-10-3-7-6Z" fill="#D19D3B" stroke="#AE7D28" stroke-width=".85"/>
+      <ellipse cx="6.2" cy="3.2" rx="6.6" ry="8.4" transform="rotate(-14 6.2 3.2)" fill="#DEB655" stroke="#B6872E" stroke-width=".8"/>
+      <ellipse cx="6.6" cy="3.5" rx="3.9" ry="5.3" transform="rotate(-14 6.6 3.5)" fill="#B57E2C" opacity=".8"/>
+      <g fill="#FFF2BF" opacity=".9">
+        <circle cx="5.6" cy="2.3" r="1.05"/>
+        <circle cx="7.7" cy="4.4" r="1.05"/>
+      </g>
+    </g>
+
+    <!-- Moonlit poet's narcissus: silvery-ivory tepals + pale golden cup with muted coral-rose rim -->
+    <g id="narcissusNight">
+      <g fill="#EAEFF7" stroke="#95A6BF" stroke-width=".85" stroke-linejoin="round">
+        <path d="M0-3C-8-10-10-23 0-31C10-23 8-10 0-3Z"/>
+        <path d="M0-3C-8-10-10-23 0-31C10-23 8-10 0-3Z" transform="rotate(120)"/>
+        <path d="M0-3C-8-10-10-23 0-31C10-23 8-10 0-3Z" transform="rotate(240)"/>
+      </g>
+      <g fill="#DCE4F0" stroke="#95A6BF" stroke-width=".85" stroke-linejoin="round">
+        <path d="M0-3C-8-10-9-22 0-29C9-22 8-10 0-3Z" transform="rotate(60)"/>
+        <path d="M0-3C-8-10-9-22 0-29C9-22 8-10 0-3Z" transform="rotate(180)"/>
+        <path d="M0-3C-8-10-9-22 0-29C9-22 8-10 0-3Z" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="7" fill="#DFBA62" stroke="#D47775" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="3.5" fill="#C68B3A"/>
+      <circle cx="0" cy="0" r="1.35" fill="#FFF3C9"/>
+    </g>
+
+    <!-- Moonlit conical muscari (grape hyacinth) spike, base at (0,0), tip up at (0,-46) -->
+    <g id="muscariNight">
+      <path d="M0 8V-40" stroke="#38574A" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#5572B3">
+        <ellipse cx="-5" cy="-4" rx="4.2" ry="4.5"/>
+        <ellipse cx="5" cy="-5" rx="4.1" ry="4.4"/>
+        <ellipse cx="0" cy="-2" rx="4.4" ry="4.6"/>
+        <ellipse cx="-4.4" cy="-12" rx="3.9" ry="4.2"/>
+        <ellipse cx="4.4" cy="-13" rx="3.8" ry="4.1"/>
+        <ellipse cx="0" cy="-10" rx="4.1" ry="4.3"/>
+      </g>
+      <g fill="#7290CC">
+        <ellipse cx="-3.6" cy="-20" rx="3.5" ry="3.7"/>
+        <ellipse cx="3.6" cy="-21" rx="3.4" ry="3.6"/>
+        <ellipse cx="0" cy="-18" rx="3.7" ry="3.9"/>
+        <ellipse cx="-2.8" cy="-28" rx="3" ry="3.2"/>
+        <ellipse cx="2.8" cy="-29" rx="2.9" ry="3.1"/>
+        <ellipse cx="0" cy="-26" rx="3.2" ry="3.4"/>
+      </g>
+      <g fill="#9BB4E3">
+        <circle cx="-1.8" cy="-35" r="2.6"/>
+        <circle cx="1.9" cy="-36" r="2.5"/>
+        <circle cx="0" cy="-40" r="2.5"/>
+        <circle cx="0" cy="-45" r="1.9" fill="#BDD0F2"/>
+      </g>
+      <g fill="#E2ECFA" opacity=".78">
+        <circle cx="-5" cy="-2.2" r="1.1"/>
+        <circle cx="0" cy="-.2" r="1.1"/>
+        <circle cx="5" cy="-3.2" r="1.1"/>
+        <circle cx="0" cy="-8.2" r="1"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Night-slate ground & cool moonlight halo -->
+  <rect width="480" height="560" fill="url(#bouquetSkyNight)"/>
+  <ellipse cx="240" cy="230" rx="195" ry="215" fill="url(#bouquetMoonGlow)"/>
+
+  <!-- Main bouquet centered gracefully inside the arch -->
+  <g transform="translate(0 -12)">
+    <!-- Back foliage: supple curving moonlit daffodil strap leaves & asymmetrical eucalyptus sprigs -->
+    <g>
+      <!-- Tapered arching daffodil strap leaves -->
+      <path d="M231 376C218 286 196 188 148 118C147 116 149 115 151 117C202 180 227 280 241 376Z" fill="#325448"/>
+      <path d="M245 376C252 280 268 176 312 104C313 102 316 103 315 106C276 180 264 282 255 376Z" fill="#2A493E"/>
+      <path d="M228 376C196 322 158 280 96 270C93 270 94 266 97 266C162 272 204 312 238 376Z" fill="#3C6356"/>
+      <path d="M254 376C284 304 322 246 382 226C385 225 386 229 383 230C326 254 292 310 262 376Z" fill="#3C6356"/>
+      <path d="M227 378C194 342 162 324 122 322C119 322 119 318 123 318C166 318 202 336 236 376Z" fill="#487264"/>
+      <path d="M253 378C286 342 318 324 354 320C357 320 357 324 354 324C320 330 288 348 248 378Z" fill="#487264"/>
+
+      <!-- Upper-left airy eucalyptus sprig -->
+      <path d="M230 370C202 278 166 190 132 130" stroke="#3E6155" stroke-width="1.9" stroke-linecap="round"/>
+      <g fill="#5C8274" stroke="#3E6155" stroke-width=".6">
+        <ellipse cx="131" cy="128" rx="6.5" ry="10.5" transform="rotate(-24 131 128)"/>
+        <ellipse cx="126" cy="154" rx="7.5" ry="12" transform="rotate(-62 126 154)"/>
+        <ellipse cx="152" cy="152" rx="7.5" ry="11.5" transform="rotate(20 152 152)"/>
+        <ellipse cx="140" cy="184" rx="8.5" ry="13" transform="rotate(-56 140 184)"/>
+        <ellipse cx="168" cy="182" rx="8" ry="12" transform="rotate(24 168 182)"/>
+      </g>
+
+      <!-- Lower-sweeping right eucalyptus sprig -->
+      <path d="M252 370C284 294 318 224 360 166" stroke="#3E6155" stroke-width="1.9" stroke-linecap="round"/>
+      <g fill="#678E80" stroke="#42675B" stroke-width=".6">
+        <ellipse cx="362" cy="164" rx="6.5" ry="10" transform="rotate(34 362 164)"/>
+        <ellipse cx="340" cy="182" rx="7.5" ry="11.5" transform="rotate(-14 340 182)"/>
+        <ellipse cx="364" cy="194" rx="7.5" ry="12" transform="rotate(64 364 194)"/>
+        <ellipse cx="324" cy="212" rx="8" ry="12.5" transform="rotate(-18 324 212)"/>
+        <ellipse cx="348" cy="224" rx="8.5" ry="12.5" transform="rotate(58 348 224)"/>
+      </g>
+    </g>
+
+    <!-- Tightly gathered stems converging cleanly through the tie to neatly trimmed ends -->
+    <g stroke-linecap="butt">
+      <g stroke="#243E35" stroke-width="3.6">
+        <path d="M196 140C214 226 232 308 242 384C246 408 249 432 254 454"/>
+        <path d="M258 160C250 238 242 312 238 384C234 408 229 434 224 456"/>
+        <path d="M318 168C288 242 258 314 234 384C228 406 222 428 218 448"/>
+      </g>
+      <g stroke="#2F4F44" stroke-width="3.8">
+        <path d="M174 172C200 242 224 312 244 384C249 408 254 430 259 450"/>
+        <path d="M188 226C210 278 228 332 242 384C246 408 250 432 253 456"/>
+        <path d="M298 232C274 282 254 334 236 384C231 408 226 432 222 454"/>
+        <path d="M240 278C240 316 240 350 240 384C240 410 240 434 239 458"/>
+      </g>
+      <g stroke="#3B6053" stroke-width="3">
+        <path d="M164 286C192 320 218 352 242 384C248 406 254 428 261 448"/>
+        <path d="M314 294C288 324 262 354 236 384C230 406 224 428 219 450"/>
+        <path d="M128 242C168 290 206 338 242 384C247 408 251 430 256 452"/>
+      </g>
+    </g>
+
+    <!-- Three asymmetrical muscari spikes -->
+    <use href="#muscariNight" transform="translate(196 136) rotate(-14) scale(.94)"/>
+    <use href="#muscariNight" transform="translate(318 168) rotate(26) scale(.92)"/>
+    <use href="#muscariNight" transform="translate(128 242) rotate(-42) scale(.88)"/>
+
+    <!-- Upper poet's narcissus -->
+    <use href="#narcissusNight" transform="translate(174 172) rotate(-18) scale(.98)"/>
+
+    <!-- Main daffodils arranged as a lush, overlapping heart -->
+    <use href="#daffodilNight" transform="translate(258 160) rotate(10) scale(1.16)"/>
+    <use href="#daffodilNight" transform="translate(188 226) rotate(-14) scale(1.14)"/>
+    <use href="#daffodilSideNight" transform="translate(298 232) rotate(14) scale(1.06)"/>
+
+    <!-- Lower collar narcissus flanking the focal center daffodil -->
+    <use href="#narcissusNight" transform="translate(164 286) rotate(-24) scale(1)"/>
+    <use href="#narcissusNight" transform="translate(314 294) rotate(20) scale(.98)"/>
+    <use href="#daffodilNight" transform="translate(240 278) rotate(-5) scale(1.06)"/>
+
+    <!-- Soft foreground cradling leaves transitioning blooms into the gathered stems -->
+    <g>
+      <path d="M232 374C218 344 206 322 192 308C190 306 193 303 196 305C212 318 226 340 240 374Z" fill="#3B6255"/>
+      <path d="M248 374C262 346 276 324 292 312C294 310 297 313 294 315C278 328 264 348 252 376Z" fill="#33564A"/>
+    </g>
+
+    <!-- Hand-tied deep crimson silk ribbon: soft wrap, relaxed bow, gently flowing tails -->
+    <g>
+      <!-- Flowing silk tails draping cleanly beyond the green stems -->
+      <path d="M235 388C222 422 204 456 178 494L194 494C218 458 234 424 242 390Z" fill="#7D2232"/>
+      <path d="M244 388C258 424 268 462 292 508L276 504C256 462 246 426 239 390Z" fill="#942C3D"/>
+      <!-- Soft silk highlights along tails -->
+      <path d="M237 394C224 426 208 456 187 490" stroke="#D46A7A" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M244 394C256 426 266 460 284 500" stroke="#E38593" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+
+      <!-- Layered silk wrap around the waist -->
+      <path d="M220 371C234 375 247 375 260 371L259 382C246 386 234 386 221 382Z" fill="#8B2738"/>
+      <path d="M219 380C234 385 248 385 261 380L260 392C247 397 233 397 220 392Z" fill="url(#ribbonBandNight)"/>
+      <path d="M221 381C234 385 247 385 259 381" stroke="#541521" stroke-width=".85" opacity=".6"/>
+
+      <!-- Relaxed drooping silk bow loops -->
+      <path d="M236 382C212 367 184 373 184 388C184 402 211 403 236 389Z" fill="#9A2E40" stroke="#631926" stroke-width=".75" stroke-opacity=".7"/>
+      <path d="M244 382C268 365 296 371 296 386C296 401 269 402 244 389Z" fill="#AC384B" stroke="#631926" stroke-width=".75" stroke-opacity=".7"/>
+      <!-- Soft inner loop crease shadows -->
+      <path d="M233 385C216 378 201 381 196 389" stroke="#591623" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+      <path d="M247 385C264 377 279 380 284 388" stroke="#591623" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+
+      <!-- Soft center knot -->
+      <rect x="233" y="376" width="14" height="14" rx="5.5" fill="#8F293A" stroke="#5D1724" stroke-width=".75" stroke-opacity=".7"/>
+    </g>
+  </g>
+</svg>

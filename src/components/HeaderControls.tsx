@@ -101,6 +101,7 @@ export default function HeaderControls() {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     root.dataset.mode = mode;
     const field = document.querySelector<HTMLElement>(".petals");
@@ -122,7 +123,7 @@ export default function HeaderControls() {
       field.appendChild(particle);
     }
     return () => field.replaceChildren();
-  }, [canAnimate, mode]);
+  }, [canAnimate, mode, ready]);
 
   useEffect(() => {
     const root = document.documentElement;

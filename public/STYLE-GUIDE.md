@@ -39,7 +39,7 @@ The alternate guide's **bark** is gone. Where it used a warm brown, this guide u
 
 ## 3. Colour
 
-Laura mode uses the original clean guide palette and Pinyon Script accents. Dale mode extends Paper & Petals with a dark palette, UnifrakturCook accent type, a black-and-white checkerboard Section band, and a moonlit nighttime variant of the hero garden arch. Both modes keep the remaining botanical illustrations and spring flower palette (cooled for moonlight in the nighttime arch). No brown in either mode.
+Laura mode uses the original clean guide palette and Pinyon Script accents. Dale mode extends Paper & Petals with a dark palette, UnifrakturCook accent type, a black-and-white checkerboard Section band, and moonlit nighttime variants of the framed hero arch and story bouquet. Both modes keep the remaining botanical accents and spring flower palette (cooled for moonlight in the nighttime arch illustrations). No brown in either mode.
 
 ### Grounds & ink
 
@@ -88,7 +88,7 @@ Laura mode uses the original clean guide palette and Pinyon Script accents. Dale
 | Wine | `#43212B` | Tinted UI surfaces |
 | Pale fern | `#A9CFC0` | Primary controls with dark labels |
 
-The guest-facing header labels the choices **Laura mode** and **Dale mode**. Laura mode is the default; an explicit choice is saved in the guest's browser. Dale mode swaps the hero garden arch to a gothic moonlit nighttime illustration (`garden-arch-night.svg`) while keeping the other botanical illustrations, dress-code colour suggestions, and spring botanical flower colours (cooled for moonlight in the nighttime arch). Dale's red palette replaces UI pink roles only; semantic error colours stay distinct.
+The guest-facing header labels the choices **Laura mode** and **Dale mode**. Laura mode is the default; an explicit choice is saved in the guest's browser. Dale mode swaps the framed hero arch (`garden-arch-night.svg`) and story bouquet (`bouquet-night.svg`, tied with a crimson silk ribbon) to moonlit nighttime illustrations while keeping the remaining botanical accents (`corner-sprig.svg`, `pressed/*`), dress-code colour suggestions, and spring botanical flower colours (cooled for moonlight in the nighttime illustrations). Dale's red palette replaces UI pink roles only; semantic error colours stay distinct.
 
 ---
 
@@ -367,7 +367,7 @@ What the site carries today:
 
 1. `.deckle` on the travel and registry cards, `.linen` on the venue card, `.gilt` on the RSVP card, and the mode-specific Section band between the story and day sections. The implementation retains the `.petal-band` class. The story replaces the former bookplate with a `.checkout-card` timeline. The FAQ is deliberately left flat.
 2. The refined `assets/img/pressed/` motifs where the guide names them: a daffodil in the hero, books on the story, a petal accent in the registry. The bee is deliberately unused, so no section carries two motifs.
-3. Laura mode's original spring palette, Pinyon accents, drifting petals, pressed-petal Section band and golden-hour hero arch; Dale mode's dark palette, UnifrakturCook accents, falling snowflakes, checkerboard Section band and moonlit nighttime hero arch.
+3. Laura mode's original spring palette, Pinyon accents, drifting petals, pressed-petal Section band and daytime framed arch and bouquet illustrations; Dale mode's dark palette, UnifrakturCook accents, falling snowflakes, checkerboard Section band and moonlit nighttime arch and bouquet illustrations.
 4. The redrawn leaf symbol, the finer `corner-sprig.svg`, and the L&D favicon.
 5. Countdown, RSVP, FAQ and calendar behaviour untouched.
 
