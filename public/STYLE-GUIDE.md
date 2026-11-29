@@ -232,7 +232,7 @@ Section motifs are hand-authored SVG in `assets/img/pressed/`. Redrawn for this 
 - Ornament is decorative: `aria-hidden` or empty `alt`, and behind content.
 - The bookplate is an optional stamp, used at most once.
 
-The [orange-and-white cat](assets/img/cameos/cat.svg), [blue merle dog](assets/img/cameos/dog.svg), and original [open-wheel racecar](assets/img/cameos/racecar.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. Keep the racecar eligible in Dale mode only. Use dark ink and a light outer edge so the silhouettes read against the paper.
+The [orange-and-white cat](assets/img/cameos/cat.svg), [blue merle dog](assets/img/cameos/dog.svg), and generic [F1-style racecar](assets/img/cameos/racecar.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. The racecar is [F1 Team Icon - Blank.svg](https://commons.wikimedia.org/wiki/File:F1_Team_Icon_-_Blank.svg) by AJCham2097, used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep the racecar eligible in Dale mode only. Use dark ink and a light outer edge so the silhouettes read against the paper.
 
 ### Bookplate
 

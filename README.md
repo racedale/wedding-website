@@ -66,7 +66,7 @@ wedding-website/
 │   │       ├── corner-sprig.svg # Decorative botanical corner
 │   │       ├── favicon.svg     # L&D monogram favicon
 │   │       ├── og-card.svg/.png # Social preview card, 1200×630
-│   │       ├── cameos/         # Cat, blue merle dog, and original open-wheel racecar
+│   │       ├── cameos/         # Cat, dog, and generic F1-style racecar
 │   │       └── pressed/        # Refined motifs
 │   ├── STYLE-GUIDE.md          # "Paper & petals" written system
 │   ├── 404.html                # Branded static 404
@@ -184,7 +184,7 @@ The **Site mode** control is available in the header on desktop and mobile. **La
 
 The header's **Motion** switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. A system reduced-motion preference always wins and takes effect immediately.
 
-The orange-and-white cat, blue merle dog, and original open-wheel racecar are the intentional exception to botanical-only ornament, not section motifs. The cat and dog remain eligible in both modes; the racecar is eligible only in Dale mode. The site picks an eligible scene at random after 30–60 seconds. Once the artwork loads, the cat pops up in the bottom-right corner, the dog makes a 7.2-second crossing, or the racecar makes a faster 4.2-second crossing. Switching to Laura mode cancels an active racecar. If the image fails to load or the cameo ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
+The orange-and-white cat, blue merle dog, and generic F1-style racecar are the intentional exception to botanical-only ornament, not section motifs. The cat and dog remain eligible in both modes; the racecar is eligible only in Dale mode. The site picks an eligible scene at random after 30–60 seconds. Once the artwork loads, the cat pops up in the bottom-right corner, the dog makes a 7.2-second crossing, or the racecar makes a faster 4.2-second crossing. Switching to Laura mode cancels an active racecar. If the image fails to load or the cameo ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
 
 To add another scene, put its SVG in [`public/assets/img/cameos/`](public/assets/img/cameos/) and add its basename to the scene selection in [`HeaderControls.tsx`](src/components/HeaderControls.tsx). All scenes share one scheduler.
 
@@ -284,7 +284,8 @@ Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). Th
 ## Credits
 
 - Typefaces: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script), and [Jost](https://fonts.google.com/specimen/Jost) via Google Fonts (SIL Open Font License).
-- Illustrations, monogram, and social card: hand-authored SVG for this project.
+- Site illustrations, monogram, and social card: hand-authored SVG for this project.
+- Racecar cameo: [F1 Team Icon - Blank.svg](https://commons.wikimedia.org/wiki/File:F1_Team_Icon_-_Blank.svg) by [AJCham2097](https://commons.wikimedia.org/wiki/User:AJCham2097), used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Inspiration: a spring-garden Pinterest board — daffodils, pastel palette cards, pressed petals, gilt invitation rules, and airy editorial layouts.
 
 This is a personal template. Use it, change it, and make it yours.
