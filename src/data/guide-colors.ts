@@ -27,9 +27,12 @@ export const accentColors: GuideColor[] = [
 
 export const daleColors: GuideColor[] = [
   { name: "Night slate", hex: "#171D29", use: "Page and navigation" },
+  { name: "Blue charcoal", hex: "#202735", use: "Alternating bands" },
   { name: "Slate paper", hex: "#252E3D", use: "Cards and form surrounds" },
   { name: "Frost ink", hex: "#F4F2EF", use: "Headings and body" },
   { name: "Mist ink", hex: "#C5CEDC", use: "Secondary copy" },
-  { name: "Winter rose", hex: "#F1AEBF", use: "Links, eyebrows and focus" },
+  { name: "Crimson", hex: "#E8757F", use: "Links, eyebrows and focus" },
+  { name: "Cardinal", hex: "#942C3D", use: "Selection and strong accents" },
+  { name: "Wine", hex: "#43212B", use: "Tinted UI surfaces" },
   { name: "Pale fern", hex: "#A9CFC0", use: "Primary controls" },
 ];

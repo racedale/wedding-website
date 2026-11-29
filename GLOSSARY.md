@@ -40,7 +40,7 @@ A named space inside the **Venue** where part of the day happens: Tuscan Ballroo
 _Avoid_: location, site
 
 **Gesture**:
-A single handmade surface treatment carried by one component. Four exist: the **deckle**, **linen**, **gilt** and **petal band**. A component carries at most one.
+A single handmade surface treatment carried by one component. Four exist: the **deckle**, **linen**, **gilt rule** and **Section band**. A component carries at most one.
 _Avoid_: texture, treatment, decoration
 
 **Deckle**:
@@ -54,9 +54,9 @@ A fine woven pattern filling a panel of short facts, never long copy.
 A single inset gold hairline just inside a component's own edge. The only gesture on the **RSVP** card.
 _Avoid_: gold border, gold fill
 
-**Petal band**:
-One faded horizontal band of pressed petals laid between sections, never behind copy.
-_Avoid_: petal divider, petal strip
+**Section band**:
+One horizontal decorative band laid between the story and day sections, never behind copy. In **Laura mode** it is a faded band of pressed petals; in **Dale mode** it is a crisp black-and-white checkerboard.
+_Avoid_: petal band, petal divider, petal strip
 
 **Motif**:
 A small botanical ornament. At most one per section; none is a mascot. The honeybee motif is deliberately unused.

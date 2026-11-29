@@ -375,6 +375,110 @@ test("guests get Laura mode by default and can tab to the control and remember D
   assert.equal(await page.locator(".snowflake").count(), 14);
 });
 
+test("Dale mode swaps script roles and UI pinks without changing script metrics or Laura", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href);
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  const readTheme = () => page.evaluate(() => {
+    const accentRoles = [".brand-amp", ".names .amp", ".hand", ".signature", ".footer-mono span"];
+    const rootStyle = getComputedStyle(document.documentElement);
+    return {
+      accentRoles: accentRoles.map((selector) => {
+        const style = getComputedStyle(document.querySelector(selector));
+        return {
+          selector,
+          fontFamily: style.fontFamily,
+          fontWeight: style.fontWeight,
+          fontSize: style.fontSize,
+          lineHeight: style.lineHeight,
+          letterSpacing: style.letterSpacing,
+        };
+      }),
+      tokens: {
+        roseInk: rootStyle.getPropertyValue("--rose-ink").trim(),
+        blossom: rootStyle.getPropertyValue("--blossom").trim(),
+        blossomStrong: rootStyle.getPropertyValue("--blossom-strong").trim(),
+        blossomSoft: rootStyle.getPropertyValue("--blossom-soft").trim(),
+        coral: rootStyle.getPropertyValue("--coral").trim(),
+        errorLine: rootStyle.getPropertyValue("--error-line").trim(),
+        errorInk: rootStyle.getPropertyValue("--error-ink").trim(),
+      },
+      eyebrow: getComputedStyle(document.querySelector(".eyebrow")).color,
+      countdown: getComputedStyle(document.querySelector(".countdown-band")).backgroundColor,
+      footerAccent: getComputedStyle(document.querySelector(".footer-mono span")).color,
+      pillBackground: getComputedStyle(document.querySelector(".pill")).backgroundColor,
+      dayGrounds: Array.from(
+        getComputedStyle(document.querySelector(".day")).backgroundImage.matchAll(/rgb\(\d+,\s*\d+,\s*\d+\)/g),
+        ([color]) => color,
+      ),
+    };
+  });
+
+  const lauraTheme = await readTheme();
+  assert.ok(lauraTheme.accentRoles.every(({ fontFamily, fontWeight }) =>
+    fontFamily.includes("Pinyon Script") && fontWeight === "400"));
+  assert.deepEqual(lauraTheme.tokens, {
+    roseInk: "#9A4F57",
+    blossom: "#F5C6D0",
+    blossomStrong: "",
+    blossomSoft: "#F8D3D9",
+    coral: "#E98C7B",
+    errorLine: "#B2535E",
+    errorInk: "#A23F4A",
+  });
+
+  await mode.selectOption("dale");
+  const daleTheme = await readTheme();
+  assert.ok(daleTheme.accentRoles.every(({ fontFamily, fontWeight }) =>
+    fontFamily.includes("UnifrakturCook") && fontWeight === "700"));
+  assert.deepEqual(
+    daleTheme.accentRoles.map(({ fontSize, lineHeight, letterSpacing }) => ({
+      fontSize,
+      lineHeight,
+      letterSpacing,
+    })),
+    lauraTheme.accentRoles.map(({ fontSize, lineHeight, letterSpacing }) => ({
+      fontSize,
+      lineHeight,
+      letterSpacing,
+    })),
+  );
+  assert.deepEqual(daleTheme.tokens, {
+    roseInk: "#E8757F",
+    blossom: "#E8757F",
+    blossomStrong: "#942C3D",
+    blossomSoft: "#43212B",
+    coral: "#E8757F",
+    errorLine: "#F299A8",
+    errorInk: "#FFAFBC",
+  });
+  assert.deepEqual(
+    {
+      eyebrow: daleTheme.eyebrow,
+      countdown: daleTheme.countdown,
+      footerAccent: daleTheme.footerAccent,
+      pillBackground: daleTheme.pillBackground,
+    },
+    {
+      eyebrow: "rgb(232, 117, 127)",
+      countdown: "rgb(67, 33, 43)",
+      footerAccent: "rgb(232, 117, 127)",
+      pillBackground: "rgb(67, 33, 43)",
+    },
+  );
+  const luminance = (color) => color.match(/\d+/g).slice(0, 3).map((channel) => {
+    const value = Number(channel) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  for (const ground of daleTheme.dayGrounds) {
+    const [low, high] = [luminance(daleTheme.eyebrow), luminance(ground)].sort((a, b) => a - b);
+    assert.ok((high + 0.05) / (low + 0.05) >= 4.5, `Dale day eyebrow contrast on ${ground}`);
+  }
+
+  await mode.selectOption("laura");
+  assert.deepEqual(await readTheme(), lauraTheme);
+});
+
 test("guests can return from the footer to the top of the guest-facing site", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);

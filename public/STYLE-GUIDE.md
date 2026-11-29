@@ -14,12 +14,12 @@ Daffodils, torn edges, drifting petals, Cormorant Garamond — and no brown anyw
 
 | Element | Source | Notes |
 | --- | --- | --- |
-| Palette | Clean guide | Unchanged, including gold and rose ink |
-| Typography | Clean guide | Cormorant Garamond, Jost, Pinyon Script |
+| Palette | Clean guide | Laura unchanged; Dale adds cardinal, crimson and wine UI accents |
+| Typography | Clean guide + Dale alternate | Cormorant Garamond and Jost are shared; Laura uses Pinyon Script and Dale uses UnifrakturCook for accents |
 | Motion | Clean guide | Reveals, petals, toast, hovers, accordion |
 | Deckled edge | Handmade guide | One torn edge per card, paper-coloured |
 | Linen weave | Handmade guide | Fine 4px gradients at 7% ink |
-| Pressed petals | New | One faded band of pressed petals between sections |
+| Section band | New | Pressed petals in Laura mode; 24px black-and-white checkerboard in Dale mode |
 | Gilt rule | Clean guide, refined | One inset gold hairline per card |
 | Motifs | Both | Redrawn in a finer, botanical line |
 | Brown | Neither | Retired entirely |
@@ -31,7 +31,7 @@ The alternate guide's **bark** is gone. Where it used a warm brown, this guide u
 ## 2. Principles
 
 1. **Spring first.** The palette and type do the emotional work; paper is the finish, not the subject.
-2. **Texture on the surface.** Deckle, linen, pressed petals and gilt sit on backgrounds and edges. Nothing textured goes behind body copy.
+2. **Texture on the surface.** Deckle, linen, a Section band and gilt sit on backgrounds and edges. Nothing textured goes behind body copy.
 3. **One handmade gesture per component.** A torn top *or* a gilt rule *or* a linen panel. Not all three.
 4. **Motion like a breeze.** Slow, soft, optional, and easy to switch off.
 
@@ -39,7 +39,7 @@ The alternate guide's **bark** is gone. Where it used a warm brown, this guide u
 
 ## 3. Colour
 
-Laura mode uses the original clean guide palette. Dale mode extends Paper & Petals with a dark palette; it keeps the same typography, paper gestures, and botanical illustrations. No brown in either mode.
+Laura mode uses the original clean guide palette and Pinyon Script accents. Dale mode extends Paper & Petals with a dark palette, UnifrakturCook accent type, and a black-and-white checkerboard Section band. Both modes keep the botanical illustrations. No brown in either mode.
 
 ### Grounds & ink
 
@@ -83,10 +83,12 @@ Laura mode uses the original clean guide palette. Dale mode extends Paper & Peta
 | Slate paper | `#252E3D` | Cards and form surrounds |
 | Frost ink | `#F4F2EF` | Headings and body |
 | Mist ink | `#C5CEDC` | Secondary copy |
-| Winter rose | `#F1AEBF` | Links, eyebrows and focus |
+| Crimson | `#E8757F` | Links, eyebrows, focus and small accents |
+| Cardinal | `#942C3D` | Selection and stronger decorative accents |
+| Wine | `#43212B` | Tinted UI surfaces |
 | Pale fern | `#A9CFC0` | Primary controls with dark labels |
 
-The guest-facing header labels the choices **Laura mode** and **Dale mode**. Laura mode is the default; an explicit choice is saved in the guest's browser. Keep the existing dress-code colour suggestions and static pressed petal band in both modes.
+The guest-facing header labels the choices **Laura mode** and **Dale mode**. Laura mode is the default; an explicit choice is saved in the guest's browser. Keep the existing dress-code colour suggestions and botanical colours in both modes. Dale's red palette replaces UI pink roles only; semantic error colours stay distinct.
 
 ---
 
@@ -98,12 +100,13 @@ The guest-facing header labels the choices **Laura mode** and **Dale mode**. Lau
 | --- | --- | --- | --- |
 | Display | **Cormorant Garamond** | Iowan Old Style, Georgia, serif | 300, 400, 500 + italic |
 | Body & UI | **Jost** | Avenir Next, system-ui, sans-serif | 300, 400, 500 |
-| Script | **Pinyon Script** | Snell Roundhand, Apple Chancery, cursive | 400 |
+| Laura accent | **Pinyon Script** | Snell Roundhand, Apple Chancery, cursive | 400 |
+| Dale accent | **UnifrakturCook** | Old English Text MT, Lucida Blackletter, serif | 700 |
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 ```
 
 ### Scale
@@ -117,13 +120,14 @@ The guest-facing header labels the choices **Laura mode** and **Dale mode**. Lau
 | Body | `1.02rem / 1.75` | Jost |
 | Small body | `.85 – .9rem` | Jost |
 | Eyebrow | `.71rem`, tracking `.28em` | Jost 500, uppercase |
-| Script | `1.7 – 2.6rem` | Pinyon, one word at a time |
+| Accent | `1.7 – 2.6rem` | Pinyon in Laura; UnifrakturCook 700 in Dale, using the same metrics |
 
 ### Rules
 
 - **Serif is emotion.** Names, titles, dates, the ampersand.
 - **Sans is information.** Navigation, buttons, labels, body copy.
-- **Script is one word.** An `&`, a signature, a caption. Never a sentence, never a button.
+- **Accent type is selective.** Use it for ampersands, signatures and captions. Never for body copy, labels or buttons.
+- **UnifrakturCook belongs to Dale mode.** Cormorant Garamond and Jost remain shared.
 - Use `font-variant-numeric: lining-nums tabular-nums` for anything that counts or aligns.
 
 ---
@@ -180,7 +184,9 @@ Tear the top. Leave the other three edges clean. Never deckle all four.
 
 A sage variant (`--sage-tint`) exists for alternating panels. Use it once per page, never behind long copy.
 
-### Pressed petals
+### Section band
+
+Laura's Section band is a faded, seamless tile of pressed petals:
 
 ```css
 .petal-band {
@@ -191,7 +197,18 @@ A sage variant (`--sage-tint`) exists for alternating panels. Use it once per pa
 }
 ```
 
-One band between sections, faded at both ends. The SVG is a true seamless tile: 240×96, blossom and buttercup petals crossing each edge. Never behind body copy.
+Dale uses a crisp checkerboard in the same 96px seam:
+
+```css
+[data-mode="dale"] .petal-band {
+  background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0)
+    center / 48px 48px repeat;
+  opacity: 1;
+  mask-image: none;
+}
+```
+
+Keep one Section band between the story and day sections. Laura's SVG is a true seamless tile: 240×96, with blossom and buttercup petals crossing each edge. Dale's 48px tile creates 24px black-and-white squares. Neither variant goes behind body copy.
 
 ### Gilt rule
 
@@ -334,9 +351,9 @@ Warm, direct, first person plural. One gentle wink per page, then back to the we
 | --- | --- |
 | Keep the spring palette exactly as it is | Add brown, bark or sepia back in |
 | Use one paper gesture per component | Deckle every card and box |
-| Let the paper supply the handmade feel | Run a petal band behind body copy |
+| Let the paper supply the handmade feel | Run a Section band behind body copy |
 | Use one motif per section | Let a motif become a mascot |
-| Set script one word at a time | Set paragraphs in Cormorant or Pinyon |
+| Reserve accent faces for ampersands, signatures and captions | Set body, UI labels or paragraphs in Pinyon or UnifrakturCook |
 | Respect reduced motion and the Motion switch | Add autoplay video or competing decorative timers |
 | Keep the words warmer than the ornament | Let the theme outgrow the wedding |
 
@@ -348,9 +365,9 @@ The combined guide is standalone (`assets/css/combined-guide.css`). The site cop
 
 What the site carries today:
 
-1. `.deckle` on the travel and registry cards, `.linen` on the venue card, `.gilt` on the RSVP card, and `.petal-band` between the story and day sections. The story replaces the former bookplate with a `.checkout-card` timeline. The FAQ is deliberately left flat.
+1. `.deckle` on the travel and registry cards, `.linen` on the venue card, `.gilt` on the RSVP card, and the mode-specific Section band between the story and day sections. The implementation retains the `.petal-band` class. The story replaces the former bookplate with a `.checkout-card` timeline. The FAQ is deliberately left flat.
 2. The refined `assets/img/pressed/` motifs where the guide names them: a daffodil in the hero, books on the story, a petal accent in the registry. The bee is deliberately unused, so no section carries two motifs.
-3. Laura mode's original spring palette and drifting petals; Dale mode's dark palette and falling snowflakes. Typography and paper gestures are shared.
+3. Laura mode's original spring palette, Pinyon accents, drifting petals and pressed-petal Section band; Dale mode's dark palette, UnifrakturCook accents, falling snowflakes and checkerboard Section band.
 4. The redrawn leaf symbol, the finer `corner-sprig.svg`, and the L&D favicon.
 5. Countdown, RSVP, FAQ and calendar behaviour untouched.
 
@@ -369,8 +386,8 @@ Adopt in stages: paper first, motifs second, petals last. If it starts to feel t
 ## 12. Accessibility
 
 - Essential text meets WCAG AA contrast in both modes. Keep focus indicators and essential control boundaries at 3:1 or higher.
-- Script is never used for anything a guest must read to act.
-- Torn edges and petal bands contain no content.
+- Accent faces are never used for anything a guest must read to act.
+- Torn edges and both Section band variants contain no content.
 - The accordion and RSVP panels manage `aria-expanded`/`aria-hidden` and focus.
 - Drifting petals, falling snowflakes, and cameos are decorative, `aria-hidden`, and removed under reduced motion.
 - Ornament is hidden from assistive technology.

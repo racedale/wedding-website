@@ -37,7 +37,7 @@ test("disabled or failed evaluations omit RSVP from the HTML, even at direct ass
     const html = await response.text();
     assert.match(html, /id="hero-title"/);
     assert.doesNotMatch(html, /href="#rsvp"|id="rsvp(?:-form)?"|When is the RSVP deadline|Kindly reply by/);
-    assert.doesNotMatch(html, /RsvpSection|component-url=.*rsvp/i);
+    assert.doesNotMatch(html, /RsvpSection|component-url="[^"]*rsvp[^"]*"/i);
   }
 });
 

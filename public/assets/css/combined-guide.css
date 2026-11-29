@@ -33,6 +33,7 @@
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Jost", "Avenir Next", system-ui, -apple-system, sans-serif;
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --dale-accent: "UnifrakturCook", "Old English Text MT", "Lucida Blackletter", serif;
 
   --shadow: 0 30px 60px -34px rgba(60, 68, 54, .42);
   --shadow-soft: 0 18px 40px -30px rgba(60, 68, 54, .5);
@@ -405,7 +406,7 @@ h1, h2, h3, h4 {
     repeating-linear-gradient(0deg, rgba(60, 68, 54, .05) 0 1px, transparent 1px 4px);
 }
 
-/* pressed petal band — petals from the motion system, stilled on paper */
+/* Laura Section band — petals from the motion system, stilled on paper */
 .petal-band {
   width: 100%;
   height: 96px;
@@ -483,6 +484,102 @@ h1, h2, h3, h4 {
   color: var(--rose-ink);
 }
 .color-body small { display: block; margin-top: .28rem; font-size: .68rem; line-height: 1.45; color: var(--ink-soft); }
+
+.dale-alternate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  overflow: hidden;
+  margin-top: 1.1rem;
+  color: #F4F2EF;
+  background: #171D29;
+  border: 1px solid rgba(197, 206, 220, .24);
+  border-radius: 4px 4px 20px 20px;
+  box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .9);
+}
+.dale-alternate__body { padding: clamp(1.4rem, 3vw, 2.2rem); }
+.dale-alternate__label {
+  margin: 0 0 .7rem;
+  color: #E8757F;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.dale-alternate__names {
+  margin: 0 0 .8rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: #F4F2EF;
+}
+.dale-alternate__names span {
+  display: inline-block;
+  padding: 0 .08em;
+  font-family: var(--dale-accent);
+  font-size: .85em;
+  font-weight: 700;
+  color: #E8757F;
+}
+.dale-alternate__body > p:not(.dale-alternate__label, .dale-alternate__names, .dale-alternate__note) {
+  max-width: 46ch;
+  color: #C5CEDC;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+.dale-alternate__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  list-style: none;
+  margin: 1.2rem 0 1rem;
+  padding: 0;
+}
+.dale-alternate__swatches li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: #F4F2EF;
+  font-size: .66rem;
+}
+.dale-alternate__swatches span {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background: var(--dale-swatch);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+}
+.dale-alternate__swatches code { font-size: .62rem; }
+.dale-alternate__note { color: #C5CEDC; font-size: .72rem; line-height: 1.6; }
+.dale-alternate__sample {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  background: #252E3D;
+}
+.dale-checkerboard {
+  width: 100%;
+  height: 96px;
+  background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) center / 48px 48px repeat;
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.dale-alternate__sample figcaption {
+  margin-top: 1rem;
+  color: #C5CEDC;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+.dale-alternate__sample figcaption strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: #E8757F;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 500;
+}
 
 /* ---------------------------------------------------------
    Typography
@@ -859,6 +956,7 @@ h1, h2, h3, h4 {
   .texture-grid { grid-template-columns: 1fr; }
   .color-grid--grounds { grid-template-columns: repeat(2, 1fr); }
   .specimen { grid-template-columns: 1fr; gap: .5rem; }
+  .dale-alternate { grid-template-columns: 1fr; }
   .rules { grid-template-columns: 1fr; }
   .topnav .topnav-sep { display: none; }
   .topnav a[data-offsite] { display: none; }

@@ -25,11 +25,20 @@ async function openPage(viewport, path = "/") {
 async function readBand(page) {
   return page.locator(".petal-band").evaluate((band) => {
     const style = getComputedStyle(band);
-    const image = new URL(style.backgroundImage.slice(5, -2)).pathname;
+    const backgroundImage = style.backgroundImage;
+    const petalImage = backgroundImage.match(/^url\("(.+)"\)$/)?.[1];
+    const isCheckerboard =
+      backgroundImage.startsWith("conic-gradient(") &&
+      backgroundImage.includes("rgb(0, 0, 0)") &&
+      backgroundImage.includes("rgb(255, 255, 255)");
     return {
       height: style.height,
       opacity: style.opacity,
-      backgroundImage: image.split("/").at(-1),
+      backgroundImage: petalImage
+        ? new URL(petalImage).pathname.split("/").at(-1)
+        : isCheckerboard
+          ? "checkerboard"
+          : backgroundImage,
       backgroundSize: style.backgroundSize,
       backgroundRepeat: style.backgroundRepeat,
       maskImage: style.maskImage,
@@ -38,7 +47,7 @@ async function readBand(page) {
   });
 }
 
-test("the petal band remains a removable, decorative seam on desktop and mobile", async (t) => {
+test("the Laura Section band remains a removable, decorative seam on desktop and mobile", async (t) => {
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 1280, height: 800 },
@@ -130,4 +139,116 @@ test("the petal band remains a removable, decorative seam on desktop and mobile"
       remainingBands: 0,
     });
   }
+});
+
+test("the Dale Section band is a crisp 24px checkerboard that restores cleanly to Laura", async (t) => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 },
+  ]) {
+    const guest = await openPage(viewport);
+    t.after(() => guest.close());
+    const mode = guest.getByRole("combobox", { name: "Site mode" });
+    const band = guest.locator(".petal-band");
+    const lauraBand = await readBand(guest);
+
+    assert.equal(await band.getAttribute("aria-hidden"), "true");
+    assert.equal(await band.locator("a, button, input, select, textarea, [tabindex]").count(), 0);
+    assert.equal(await band.textContent(), "");
+
+    for (const choice of ["dale", "laura", "dale"]) {
+      await mode.selectOption(choice);
+      const currentBand = await readBand(guest);
+      if (choice === "laura") {
+        assert.deepEqual(currentBand, lauraBand);
+      } else {
+        assert.deepEqual(currentBand, {
+          height: "96px",
+          opacity: "1",
+          backgroundImage: "checkerboard",
+          backgroundSize: "48px 48px",
+          backgroundRepeat: "repeat",
+          maskImage: "none",
+          animationName: "none",
+        });
+      }
+      assert.equal(await band.isVisible(), true);
+    }
+
+    const placement = await band.evaluate((element) => {
+      const previous = element.previousElementSibling;
+      const next = element.nextElementSibling;
+      const bandBox = element.getBoundingClientRect();
+      return {
+        previousId: previous?.id,
+        nextId: next?.id,
+        startsAfterStory: Math.abs(previous.getBoundingClientRect().bottom - bandBox.top) < 1,
+        endsBeforeDay: Math.abs(bandBox.bottom - next.getBoundingClientRect().top) < 1,
+      };
+    });
+    assert.deepEqual(placement, {
+      previousId: "story",
+      nextId: "day",
+      startsAfterStory: true,
+      endsBeforeDay: true,
+    });
+
+    await guest.emulateMedia({ reducedMotion: "reduce" });
+    assert.deepEqual(await readBand(guest), {
+      height: "96px",
+      opacity: "1",
+      backgroundImage: "checkerboard",
+      backgroundSize: "48px 48px",
+      backgroundRepeat: "repeat",
+      maskImage: "none",
+      animationName: "none",
+    });
+  }
+});
+
+test("the design guide renders a Dale alternate specimen with the documented font and Section band", async (t) => {
+  const guide = await openPage({ width: 1280, height: 800 }, "/style-guide.html");
+  t.after(() => guide.close());
+  const alternate = guide.locator(".dale-alternate");
+  const checkerboard = alternate.locator(".dale-checkerboard");
+
+  await alternate.scrollIntoViewIfNeeded();
+  assert.equal(await alternate.count(), 1);
+  assert.match(await alternate.innerText(), /UnifrakturCook/);
+  for (const color of ["#E8757F", "#942C3D", "#43212B"]) {
+    assert.match(await alternate.innerText(), new RegExp(color, "i"));
+  }
+  assert.match(
+    await alternate.locator(".dale-alternate__names span").evaluate((element) =>
+      getComputedStyle(element).fontFamily),
+    /UnifrakturCook/,
+  );
+  assert.equal(
+    await alternate.locator(".dale-alternate__names span").evaluate((element) =>
+      getComputedStyle(element).fontWeight),
+    "700",
+  );
+  assert.equal(await checkerboard.getAttribute("aria-hidden"), "true");
+  assert.equal(await checkerboard.getAttribute("role"), null);
+  assert.deepEqual(
+    await checkerboard.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        height: style.height,
+        backgroundSize: style.backgroundSize,
+        backgroundRepeat: style.backgroundRepeat,
+        opacity: style.opacity,
+        maskImage: style.maskImage,
+        animationName: style.animationName,
+      };
+    }),
+    {
+      height: "96px",
+      backgroundSize: "48px 48px",
+      backgroundRepeat: "repeat",
+      opacity: "1",
+      maskImage: "none",
+      animationName: "none",
+    },
+  );
 });

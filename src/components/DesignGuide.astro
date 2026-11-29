@@ -3,6 +3,8 @@ import GuideInteractions from "./GuideInteractions";
 import { identity } from "../data/identity";
 import ColorSwatchGrid from "./ColorSwatchGrid";
 import { accentColors, daleColors, groundColors } from "../data/guide-colors";
+
+const daleRedColors = daleColors.filter(({ hex }) => ["#E8757F", "#942C3D", "#43212B"].includes(hex));
 ---
 <!doctype html>
 <html lang="en">
@@ -14,8 +16,8 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/combined-guide.css?v=20261128-deckle">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/combined-guide.css?v=20261128-dale-alternate">
 </head>
 <body>
 
@@ -110,8 +112,26 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
         <p class="lede" style="max-width:58ch">No brown. Bark was retired with the alternate direction. Pastels stay on surfaces, body copy is ink on ivory or paper, and rose ink is the only accent safe for small text.</p>
 
         <p class="subhead">Dale mode</p>
-        <p class="lede" style="max-width:58ch">The guest-facing site defaults to Laura mode and remembers an explicit choice. Dale mode brings dark slate paper and light ink to the same typography and paper gestures.</p>
+        <p class="lede" style="max-width:58ch">The guest-facing site defaults to Laura mode and remembers an explicit choice. Dale mode keeps the dark slate foundation but swaps Pinyon accents for UnifrakturCook and the spring pink system for cardinal, crimson and wine.</p>
         <ColorSwatchGrid colors={daleColors} />
+
+        <article class="dale-alternate" data-reveal>
+          <div class="dale-alternate__body">
+            <p class="dale-alternate__label">Dale mode alternate</p>
+            <p class="dale-alternate__names">{identity.firstNames[0]} <span>&amp;</span> {identity.firstNames[1]}</p>
+            <p>UnifrakturCook replaces Pinyon Script only in Dale's accent roles. Existing sizes and spacing stay aligned with Laura mode.</p>
+            <ul class="dale-alternate__swatches" aria-label="Dale red palette">
+              {daleRedColors.map(({ hex }) => (
+                <li style={`--dale-swatch:${hex}`}><span aria-hidden="true"></span><code>{hex}</code></li>
+              ))}
+            </ul>
+            <p class="dale-alternate__note">No change to Cormorant Garamond body/display type, Jost UI type, illustrations, or semantic error colours.</p>
+          </div>
+          <figure class="dale-alternate__sample">
+            <div class="dale-checkerboard" aria-hidden="true"></div>
+            <figcaption><strong>Section band</strong>In Dale mode, 24px black-and-white squares replace Laura's faded pressed petals. The geometry and placement stay fixed.</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
@@ -119,7 +139,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
     <section class="wrap section" id="type">
       <div class="section-head" data-reveal>
         <h2><span class="num">03</span> Typography</h2>
-        <p class="lede">The original trio, unchanged: Cormorant Garamond for feeling, Jost for information, Pinyon Script for a single word.</p>
+        <p class="lede">Laura keeps the original trio: Cormorant Garamond for feeling, Jost for information, Pinyon Script for a single word. Dale changes only that accent face to UnifrakturCook 700.</p>
       </div>
 
       <div class="specimen">
@@ -164,7 +184,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
           <h3>Three rules of type</h3>
           <p><strong>Serif is emotion.</strong> Names, titles, dates, the <span style="font-family:var(--script);color:var(--rose-ink)">&amp;</span>. Never set a form label in it.</p>
           <p><strong>Sans is information.</strong> Navigation, buttons, labels, body copy. It should disappear.</p>
-          <p><strong>Script is one word.</strong> An ampersand, a signature, a caption. Never a sentence and never a button.</p>
+          <p><strong>Accent type is selective.</strong> An ampersand, a signature, a caption. Never body copy and never a button.</p>
         </article>
       </div>
     </section>
@@ -174,7 +194,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
       <div class="wrap">
         <div class="section-head" data-reveal>
           <h2><span class="num">04</span> Paper &amp; texture</h2>
-          <p class="lede">Four gestures, all optional, all quiet: torn paper, woven linen, a drift of pressed petals and a gilt rule. Colour comes from the spring palette; the texture supplies the handmade feel.</p>
+          <p class="lede">Four gestures, all optional, all quiet: torn paper, woven linen, a Section band and a gilt rule. Laura's Section band is pressed petals; Dale's is crisp checkerboard.</p>
         </div>
 
         <div class="texture-grid">
@@ -199,7 +219,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
             <div class="texture-demo">
               <div class="petal-band" role="img" aria-label="A band of pressed blossom and buttercup petals"></div>
             </div>
-            <figcaption><strong>Pressed petals</strong>One faded band between sections. Blossom and buttercup, pressed flat — never behind body copy.</figcaption>
+            <figcaption><strong>Section band</strong>Laura uses one faded band of pressed petals between sections. Dale swaps only this sample for a black-and-white checkerboard.</figcaption>
           </figure>
 
           <figure class="texture" data-reveal>
@@ -390,7 +410,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
           <h3>Do</h3>
           <ul>
             <li>Keep the spring palette exactly as it is.</li>
-            <li>Use Cormorant, Jost and Pinyon in their assigned roles.</li>
+            <li>Keep Cormorant and Jost shared; use Pinyon in Laura and UnifrakturCook in Dale for accent roles.</li>
             <li>Tear one edge, then stop.</li>
             <li>Let the paper carry the handmade feeling.</li>
             <li>Use one motif per section.</li>
@@ -403,7 +423,7 @@ import { accentColors, daleColors, groundColors } from "../data/guide-colors";
           <ul>
             <li>Add brown, bark or sepia back in.</li>
             <li>Deckle every card and box.</li>
-            <li>Run a petal band behind body copy.</li>
+            <li>Run a Section band behind body copy.</li>
             <li>Set paragraphs in the display or script face.</li>
             <li>Use more than one wink per page.</li>
             <li>Let a motif become a mascot.</li>

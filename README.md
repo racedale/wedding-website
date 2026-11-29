@@ -18,8 +18,8 @@ Built with Astro, TypeScript, and focused React islands. Astro emits complete st
 - **Dress code** guidance, plus a QR placeholder for the shared photo album
 - **Registry**, **FAQ accordion**, and a full **RSVP form**
 - **Add to calendar** generates a downloadable `.ics` file
-- Deckled cards, a woven linen panel, one pressed-petal band, and gilt rules
-- Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals and Dale mode with falling snowflakes
+- Deckled cards, a woven linen panel, a mode-specific Section band, and gilt rules
+- Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals and a pressed-petal Section band; Dale mode with falling snowflakes, UnifrakturCook accents, and a black-and-white checkerboard Section band
 - Occasional cat and dog cameos, plus an open-wheel racecar cameo in Dale mode only, with a keyboard-accessible **Motion** switch
 - Accessible form validation, focus management, reduced-motion support
 - Hand-coded SVG artwork (no stock photography, no generated images)
@@ -93,7 +93,7 @@ The active direction is **Paper & Petals**: the clean spring palette, typography
 
 The guide and the site share one identity: **Laura & Dale** at the **Joy Burns Center**, March 13, 2027. The guide ships alongside the site but is never linked from it.
 
-**Paper gestures.** A deckled top edge on travel and registry cards, a woven linen panel on the venue card, one faded pressed-petal band between story and day, and a gilt rule on the RSVP card. The FAQ is deliberately left flat.
+**Paper gestures.** A deckled top edge on travel and registry cards, a woven linen panel on the venue card, a mode-specific Section band between story and day, and a gilt rule on the RSVP card. Laura's band is faded pressed petals; Dale's is a crisp 24px black-and-white checkerboard. The FAQ is deliberately left flat.
 
 **Retired directions** are kept in a local `archive/` directory, excluded from both Git and deployment.
 
@@ -180,7 +180,7 @@ Change a token once and it updates everywhere. The full palette, type scale, and
 
 The paper gestures — `.deckle`, `.linen`, and `.petal-band` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md). The story's library checkout-card timeline is a site-specific component rather than a paper gesture.
 
-The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette and drifting petals. **Dale mode** uses dark slate paper, light ink, and falling snowflakes in the hero. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
+The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette, Pinyon Script accents, drifting petals, and the pressed-petal Section band. **Dale mode** uses dark slate paper, crimson UI accents, UnifrakturCook accents, falling snowflakes, and a black-and-white checkerboard Section band. Cormorant Garamond, Jost, illustrations, and semantic error colours remain shared. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
 
 The header's icon-only motion switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. It keeps an accessible label and pressed state, and a system reduced-motion preference always wins and takes effect immediately.
 
@@ -283,7 +283,7 @@ Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). Th
 
 ## Credits
 
-- Typefaces: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script), and [Jost](https://fonts.google.com/specimen/Jost) via Google Fonts (SIL Open Font License).
+- Typefaces: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), [Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script), [UnifrakturCook](https://fonts.google.com/specimen/UnifrakturCook), and [Jost](https://fonts.google.com/specimen/Jost) via Google Fonts (SIL Open Font License).
 - Site illustrations, monogram, and social card: hand-authored SVG for this project.
 - Racecar cameo: [F1 Team Icon - Blank.svg](https://commons.wikimedia.org/wiki/File:F1_Team_Icon_-_Blank.svg) by [AJCham2097](https://commons.wikimedia.org/wiki/User:AJCham2097), used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Inspiration: a spring-garden Pinterest board — daffodils, pastel palette cards, pressed petals, gilt invitation rules, and airy editorial layouts.
