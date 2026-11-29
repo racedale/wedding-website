@@ -528,7 +528,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
 .cameo {
   position: fixed;
   inset: 0;
-  overflow: clip;
+  overflow: hidden;
   pointer-events: none;
   z-index: 90;
 }
@@ -545,6 +545,10 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   bottom: max(1rem, env(safe-area-inset-bottom));
   width: clamp(9rem, 22vw, 14rem);
   transform-origin: right bottom;
+}
+.cameo--racecar img {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: clamp(10rem, 30vw, 18rem);
 }
 
 /* Countdown ------------------------------------------------ */
@@ -766,6 +770,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   gap: clamp(1.5rem, 3.5vw, 2.6rem);
   align-items: start;
 }
+.travel-grid > *, .travel-card > div { min-width: 0; }
 
 .venue-card {
   position: relative;
@@ -855,6 +860,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   border-radius: var(--radius);
   box-shadow: var(--shadow-soft);
 }
+.travel-card .text-link { max-width: 100%; overflow-wrap: anywhere; }
 .dress-icon {
   display: grid;
   place-items: center;

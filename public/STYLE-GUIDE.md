@@ -232,7 +232,7 @@ Section motifs are hand-authored SVG in `assets/img/pressed/`. Redrawn for this 
 - Ornament is decorative: `aria-hidden` or empty `alt`, and behind content.
 - The bookplate is an optional stamp, used at most once.
 
-The [orange-and-white cat](assets/img/cameos/cat.svg) and [blue merle dog](assets/img/cameos/dog.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. Use dark ink and a light outer edge so the silhouettes read on both pale and dark paper.
+The [orange-and-white cat](assets/img/cameos/cat.svg), [blue merle dog](assets/img/cameos/dog.svg), and original [open-wheel racecar](assets/img/cameos/racecar.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. Keep the racecar eligible in Dale mode only. Use dark ink and a light outer edge so the silhouettes read against the paper.
 
 ### Bookplate
 
@@ -302,14 +302,15 @@ The clean guide's timings, with one addition for the guest-facing cameos.
 | Button hover | 300ms · 2px lift · soft shadow |
 | Card hover | 350ms · 3–4px lift |
 | Laura mode petals / Dale mode snowflakes | 15–29s fall · 14 max · 45px drift |
-| Cat or dog cameo | 7.2s corner pop-up or crossing · one at a time · random 30–60s wait before the first and after each cameo |
+| Cat or dog cameo | 7.2s corner pop-up or crossing · both modes · one at a time · random 30–60s wait before the first and after each cameo |
+| Racecar cameo | 4.2s crossing · Dale mode only · shares the animal scheduler and one-at-a-time limit |
 | Toast | 300ms fade · visible 2.2s |
 | Accordion | 400ms grid-row expand |
 | Petal drift | ±40px horizontal, 280° rotation |
 
-The guest-facing **Motion** switch removes cameos and falling decorations, cancels pending cameos, and disables entrance reveals and the rotating seal. System reduced motion always takes precedence, including changes while the page is open. Changing the site mode swaps the falling decoration only when motion is allowed; it does not restart the cameo schedule.
+The guest-facing **Motion** switch removes cameos and falling decorations, cancels pending cameos, and disables entrance reveals and the rotating seal. System reduced motion always takes precedence, including changes while the page is open. Changing the site mode swaps the falling decoration only when motion is allowed; it does not restart the cameo schedule. It cancels an active racecar immediately when a guest leaves Dale mode.
 
-Cameos enter and exit fully offscreen near the bottom edge in both modes. The cat pops from the bottom-right corner; the dog crosses the viewport. Keep cameos silent, click-through and hidden from assistive technology. Hiding the page cancels the pending or active cameo; returning starts a fresh random wait, not a backlog.
+Cameos enter and exit fully offscreen near the bottom edge. The cat pops from the bottom-right corner; the dog and racecar cross the viewport. Keep cameos silent, click-through and hidden from assistive technology. Hiding the page cancels the pending or active cameo; returning starts a fresh random wait, not a backlog.
 
 ---
 

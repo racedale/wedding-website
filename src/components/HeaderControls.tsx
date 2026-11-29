@@ -17,6 +17,7 @@ export default function HeaderControls() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
+  const cameoModeChangeRef = useRef<(() => void) | undefined>(undefined);
   const toastTimerRef = useRef<number | undefined>(undefined);
   const toastHideTimerRef = useRef<number | undefined>(undefined);
   const canAnimate = ready && !motionOff && !reducedMotion;
@@ -130,6 +131,7 @@ export default function HeaderControls() {
 
   useEffect(() => {
     if (!canAnimate) return;
+    const root = document.documentElement;
     let cameoTimer: number | undefined;
     let activeCameo: Cameo | undefined;
 
@@ -161,7 +163,10 @@ export default function HeaderControls() {
     const startCameo = () => {
       cameoTimer = undefined;
       if (document.hidden || !canAnimate) return;
-      const scene = Math.random() < 0.5 ? "cat" : "dog";
+      const scenes = root.dataset.mode === "dale"
+        ? ["cat", "dog", "racecar"] as const
+        : ["cat", "dog"] as const;
+      const scene = scenes[Math.floor(Math.random() * scenes.length)];
       const layer = document.createElement("div");
       layer.className = `cameo cameo--${scene}`;
       layer.setAttribute("aria-hidden", "true");
@@ -195,7 +200,7 @@ export default function HeaderControls() {
             ];
         cameo.animation = artwork.animate(
           keyframes,
-          { duration: 7200, fill: "both" },
+          { duration: scene === "racecar" ? 4200 : 7200, fill: "both" },
         );
         cameo.animation.onfinish = finish;
         cameo.animation.oncancel = finish;
@@ -208,12 +213,18 @@ export default function HeaderControls() {
       artwork.src = `assets/img/cameos/${scene}.svg${version}`;
     };
 
+    cameoModeChangeRef.current = () => {
+      if (root.dataset.mode !== "laura" || !activeCameo?.layer.classList.contains("cameo--racecar")) return;
+      removeCameo();
+      syncCameos();
+    };
     document.addEventListener("visibilitychange", syncCameos);
     syncCameos();
     return () => {
       window.clearTimeout(cameoTimer);
       document.removeEventListener("visibilitychange", syncCameos);
       removeCameo();
+      cameoModeChangeRef.current = undefined;
     };
   }, [canAnimate]);
 
@@ -221,6 +232,7 @@ export default function HeaderControls() {
     const next = event.target.value === "dale" ? "dale" : "laura";
     setMode(next);
     document.documentElement.dataset.mode = next;
+    cameoModeChangeRef.current?.();
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--ivory").trim();
     try {

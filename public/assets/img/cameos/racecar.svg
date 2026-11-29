@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" width="520" height="180">
+  <title>Hand-drawn open-wheel racecar</title>
+  <g fill="none" stroke="#FFF7E8" stroke-linecap="round" stroke-linejoin="round" stroke-width="15">
+    <path d="M72 106H119L154 77H227L258 47H308L345 77H386L425 103H455"/>
+    <path d="M81 63V106M54 65H105M390 103H469M405 78V119"/>
+    <circle cx="145" cy="123" r="34"/>
+    <circle cx="407" cy="123" r="34"/>
+  </g>
+  <g stroke="#243129" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#E17D5E" stroke-width="5" d="M72 106H119L154 77H227L258 47H308L345 77H386L425 103H455L441 124H347L327 107H205L181 124H78Z"/>
+    <path fill="#F2C35E" stroke-width="4" d="M145 79L183 66H238L210 99H144Z"/>
+    <path fill="#6E8E78" stroke-width="4" d="M315 77H353L383 99H306Z"/>
+    <path fill="#F7EDE0" stroke-width="4" d="M246 51H298L331 80H266L246 60Z"/>
+    <path fill="#3C4436" stroke-width="4" d="M260 51L276 28H294L305 51"/>
+    <path fill="#F6D98A" stroke-width="4" d="M269 50Q282 33 294 50Z"/>
+    <path fill="none" stroke-width="7" d="M81 63V106M54 65H105M405 78V119M390 103H469"/>
+    <path fill="#F7EDE0" stroke-width="3" d="M176 109H326"/>
+    <path fill="none" stroke-width="4" d="M198 121H333"/>
+    <g fill="#303B33" stroke-width="5">
+      <circle cx="145" cy="123" r="34"/>
+      <circle cx="407" cy="123" r="34"/>
+    </g>
+    <g fill="#E8DCC8" stroke-width="4">
+      <circle cx="145" cy="123" r="15"/>
+      <circle cx="407" cy="123" r="15"/>
+    </g>
+    <path fill="#E8DCC8" stroke-width="3" d="M139 123H151M145 117V129M401 123H413M407 117V129"/>
+  </g>
+  <g fill="none" stroke="#C9A45C" stroke-linecap="round" stroke-width="4">
+    <path d="M95 140H110M180 140H195M372 140H388M442 140H456"/>
+    <path d="M110 151H89M466 151H445"/>
+  </g>
+</svg>

@@ -33,6 +33,55 @@ async function openCameoPage(t, options, random = 0) {
   return page;
 }
 
+test("the racecar cameo is available only in Dale mode", async (t) => {
+  for (const { mode, expectedScene } of [
+    { mode: "laura", expectedScene: "dog" },
+    { mode: "dale", expectedScene: "racecar" },
+  ]) {
+    const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
+    await page.getByRole("combobox", { name: "Site mode" }).selectOption(mode);
+    await page.clock.runFor(60_000);
+
+    await page.locator(`.cameo--${expectedScene} img`).waitFor();
+    assert.equal(await page.locator(".cameo--racecar").count(), mode === "dale" ? 1 : 0);
+  }
+});
+
+test("switching to Laura mode cancels an active racecar and keeps animals eligible", async (t) => {
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
+  await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+  await page.clock.runFor(60_000);
+  const racecar = page.locator(".cameo--racecar img");
+  await racecar.waitFor();
+
+  await page.getByRole("combobox", { name: "Site mode" }).selectOption("laura");
+  await racecar.waitFor({ state: "detached" });
+  await page.clock.runFor(59_999);
+  assert.equal(await page.locator(".cameo").count(), 0);
+  await page.clock.runFor(1);
+  await page.locator(".cameo--dog img").waitFor();
+});
+
+test("an active racecar is cancelled by motion off and page hiding", async (t) => {
+  for (const cancellation of ["motion", "visibility"]) {
+    const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
+    await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+    await page.clock.runFor(60_000);
+    const racecar = page.locator(".cameo--racecar");
+    await racecar.waitFor();
+
+    if (cancellation === "motion") {
+      await page.getByRole("button", { name: "Decorative motion" }).click();
+    } else {
+      await page.evaluate(() => {
+        Object.defineProperty(document, "hidden", { configurable: true, value: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+    }
+    await racecar.waitFor({ state: "detached" });
+  }
+});
+
 test("cameos wait 30 to 60 seconds and a second scene cannot start before the first ends", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
   const artwork = page.locator(".cameo img");
@@ -188,7 +237,7 @@ test("returning to a visible tab starts a fresh delay whether a cameo was pendin
 test("cameos are decorative and animate in light desktop and dark mobile viewports without interfering with the page", async (t) => {
   for (const { viewport, mode, scene, random } of [
     { viewport: { width: 1280, height: 800 }, mode: "laura", scene: "cat", random: 0 },
-    { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 1 - Number.EPSILON },
+    { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 0.5 },
   ]) {
     const mobile = viewport.width === 320;
     const page = await openCameoPage(t, { viewport, isMobile: mobile, hasTouch: mobile }, random);
@@ -239,6 +288,50 @@ test("cameos are decorative and animate in light desktop and dark mobile viewpor
     await artwork.evaluate((img) => img.getAnimations()[0].finish());
     await page.locator(".cameo").waitFor({ state: "detached" });
   }
+});
+
+test("the racecar crosses faster and cleans up without moving mobile page content", async (t) => {
+  const viewport = { width: 390, height: 844 };
+  const page = await openCameoPage(
+    t,
+    { viewport, isMobile: true, hasTouch: true, reducedMotion: "no-preference" },
+    1 - Number.EPSILON,
+  );
+  await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+  const mainBox = await page.locator("main").boundingBox();
+  const initialLayout = await page.evaluate(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    scrollWidth: document.documentElement.scrollWidth,
+  }));
+  await page.clock.runFor(60_000);
+
+  const artwork = page.locator(".cameo--racecar img");
+  const stages = await artwork.evaluate(async (img) => {
+    await img.decode();
+    const animation = img.getAnimations()[0];
+    animation.pause();
+    const duration = animation.effect.getComputedTiming().duration;
+    return {
+      duration,
+      positions: [0, duration / 2, duration - 1].map((time) => {
+        animation.currentTime = time;
+        const { left, right, top, bottom } = img.getBoundingClientRect();
+        return { left, right, top, bottom, scrollWidth: document.documentElement.scrollWidth };
+      }),
+    };
+  });
+  const [start, middle, end] = stages.positions;
+  assert.ok(stages.duration < 7200, "the racecar feels faster than the animal cameos");
+  assert.ok(start.right <= 0);
+  assert.ok(middle.left > 0 && middle.right < initialLayout.width);
+  assert.ok(middle.top > 0 && middle.bottom < initialLayout.height);
+  assert.ok(end.left >= initialLayout.width, JSON.stringify({ end, initialLayout }));
+  for (const stage of stages.positions) assert.equal(stage.scrollWidth, initialLayout.scrollWidth);
+  assert.deepEqual(await page.locator("main").boundingBox(), mainBox);
+  assert.equal(await artwork.evaluate((img) => img.alt === "" && !!img.closest('[aria-hidden="true"]')), true);
+  await artwork.evaluate((img) => img.getAnimations()[0].finish());
+  await page.locator(".cameo").waitFor({ state: "detached" });
 });
 
 test("guests get Laura mode by default and can tab to the control and remember Dale mode", async (t) => {
