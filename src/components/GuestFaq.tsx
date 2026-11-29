@@ -13,17 +13,17 @@ const beforeDeadline: FaqEntry[] = [
   {
     id: "faq-a1",
     question: "Can I bring a plus one?",
-    answer: "Your invitation will name everyone we’ve saved a seat for. If you’re unsure, send us a note and we’ll sort it out.",
+    answer: "We’ve tried to indicate in our initial text or email all whom we’re able to extend an invitation to, but we are far from perfect so please reach out via text, call, or email if it’s unclear!",
   },
   {
     id: "faq-a2",
     question: "Are children welcome?",
-    answer: "[FILL: kids policy]",
+    answer: "We welcome your children, though we can’t promise there will be no explicit songs blasting on the dance floor. If a kid is old enough to need a seat and a plate at dinner, please include them on the RSVP form.",
   },
   {
     id: "faq-a3",
     question: "What should I wear?",
-    answer: "From dressy casual up to cocktail attire — or anything that makes you feel comfortable and celebratory. We care about being with you, not about what you’re wearing.",
+    answer: "Dressy, fun, cocktail, comfortable. It’s ultimately up to you, but we would guess that most people will land somewhere in the vicinity of semi-formal. Make sure you can dance in your shoes!",
   },
   {
     id: "faq-a4",
