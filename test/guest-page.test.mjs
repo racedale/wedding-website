@@ -495,6 +495,91 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
   assert.deepEqual(await readTheme(), lauraTheme);
 });
 
+test("nighttime garden-arch SVG meets the static gothic moonlit asset contract", async () => {
+  const response = await fetch(new URL("/assets/img/garden-arch-night.svg", await runtime.ready));
+  assert.equal(response.status, 200);
+  const svg = await response.text();
+  assert.match(svg, /<svg[^>]*viewBox="0 0 600 780"/);
+  assert.match(svg, /<title[^>]*>[^<]*(?:night|moon)/i);
+  assert.doesNotMatch(svg, /<animate|<set\b|@keyframes/i, "nighttime arch SVG must stay static");
+  assert.doesNotMatch(svg, /https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, "SVG must have no external URL references");
+});
+
+test("Dale mode swaps the hero garden-arch to the nighttime illustration without shifting layout or breaking Laura, no-JS, or print", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  await page.goto((await runtime.ready).href, { waitUntil: "load" });
+  const mode = page.getByRole("combobox", { name: "Site mode" });
+  const heroArt = page.locator(".hero-art");
+  const readHeroState = () => page.evaluate(() => {
+    const frame = document.querySelector(".hero-art .arch-frame");
+    const imgs = Array.from(frame.querySelectorAll("img"));
+    const visible = imgs.filter((img) => getComputedStyle(img).display !== "none");
+    const bouquet = document.querySelector(".story-art .arch-frame img");
+    const rect = frame.getBoundingClientRect();
+    return {
+      frameWidth: Math.round(rect.width),
+      frameHeight: Math.round(rect.height),
+      visibleCount: visible.length,
+      src: visible[0]?.getAttribute("src"),
+      alt: visible[0]?.getAttribute("alt"),
+      naturalWidth: visible[0]?.naturalWidth ?? 0,
+      background: visible[0] ? getComputedStyle(visible[0]).backgroundColor : "",
+      bouquetSrc: bouquet?.getAttribute("src"),
+      bouquetBackground: bouquet ? getComputedStyle(bouquet).backgroundColor : "",
+    };
+  });
+
+  const lauraState = await readHeroState();
+  assert.equal(lauraState.visibleCount, 1);
+  assert.equal(lauraState.src, "assets/img/garden-arch.svg");
+  assert.ok(lauraState.naturalWidth > 0);
+  assert.equal(lauraState.background, "rgb(253, 246, 231)");
+  assert.equal(lauraState.bouquetSrc, "assets/img/bouquet.svg");
+  assert.equal(await heroArt.getByRole("img").count(), 1);
+
+  for (const choice of ["dale", "laura", "dale"]) {
+    await mode.selectOption(choice);
+    const state = await readHeroState();
+    assert.equal(state.visibleCount, 1);
+    assert.equal(await heroArt.getByRole("img").count(), 1);
+    assert.equal(state.frameWidth, lauraState.frameWidth);
+    assert.equal(state.frameHeight, lauraState.frameHeight);
+    assert.equal(state.bouquetSrc, "assets/img/bouquet.svg");
+    assert.equal(state.bouquetBackground, lauraState.bouquetBackground);
+    assert.ok(state.naturalWidth > 0);
+    if (choice === "dale") {
+      assert.equal(state.src, "assets/img/garden-arch-night.svg");
+      assert.match(state.alt, /night|moonlit/i);
+      assert.notEqual(state.background, "rgb(253, 246, 231)");
+    } else {
+      assert.equal(state.src, "assets/img/garden-arch.svg");
+      assert.equal(state.alt, lauraState.alt);
+      assert.equal(state.background, "rgb(253, 246, 231)");
+    }
+  }
+
+  // Persisted Dale reload renders the nighttime arch directly
+  await page.reload({ waitUntil: "load" });
+  const reloadedDale = await readHeroState();
+  assert.equal(reloadedDale.visibleCount, 1);
+  assert.equal(reloadedDale.src, "assets/img/garden-arch-night.svg");
+  assert.ok(reloadedDale.naturalWidth > 0);
+  assert.equal(await heroArt.getByRole("img").count(), 1);
+
+  // Print mode falls back to the light daytime arch even while Dale mode is active
+  await page.emulateMedia({ media: "print" });
+  const printState = await readHeroState();
+  assert.equal(printState.visibleCount, 1);
+  assert.equal(printState.src, "assets/img/garden-arch.svg");
+
+  // No-JavaScript fallback renders the daytime arch
+  const noJsPage = await openPage(t, { javaScriptEnabled: false });
+  await noJsPage.goto((await runtime.ready).href, { waitUntil: "load" });
+  const noJsHeroImgs = noJsPage.locator(".hero-art").getByRole("img");
+  assert.equal(await noJsHeroImgs.count(), 1);
+  assert.equal(await noJsHeroImgs.first().getAttribute("src"), "assets/img/garden-arch.svg");
+});
+
 test("guests can return from the footer to the top of the guest-facing site", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);

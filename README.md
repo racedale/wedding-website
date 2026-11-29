@@ -19,7 +19,7 @@ Built with Astro, TypeScript, and focused React islands. Astro emits complete st
 - **Registry**, **FAQ accordion**, and a full **RSVP form**
 - **Add to calendar** generates a downloadable `.ics` file
 - Deckled cards, a woven linen panel, a mode-specific Section band, and gilt rules
-- Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals and a pressed-petal Section band; Dale mode with falling snowflakes, UnifrakturCook accents, and a black-and-white checkerboard Section band
+- Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals, a pressed-petal Section band, and a golden-hour garden arch; Dale mode with falling snowflakes, UnifrakturCook accents, a black-and-white checkerboard Section band, and a moonlit nighttime garden arch
 - Occasional cat and dog cameos, plus an open-wheel racecar cameo in Dale mode only, with a keyboard-accessible **Motion** switch
 - Accessible form validation, focus management, reduced-motion support
 - Hand-coded SVG artwork (no stock photography, no generated images)
@@ -61,7 +61,8 @@ wedding-website/
 │   │   │   ├── combined-guide.css # Paper & Petals guide styles
 │   │   │   └── hobbit-guide.css # Archived handmade spring guide styles
 │   │   └── img/
-│   │       ├── garden-arch.svg # Hero illustration
+│   │       ├── garden-arch.svg # Hero illustration (Laura mode / print)
+│   │       ├── garden-arch-night.svg # Hero illustration (Dale mode)
 │   │       ├── bouquet.svg     # Our Story illustration
 │   │       ├── corner-sprig.svg # Decorative botanical corner
 │   │       ├── favicon.svg     # L&D monogram favicon
@@ -180,7 +181,7 @@ Change a token once and it updates everywhere. The full palette, type scale, and
 
 The paper gestures — `.deckle`, `.linen`, and `.petal-band` — live in `styles.css` and are the site's single source of truth. `combined-guide.css` duplicates them for the standalone guide page; the site must never link it. See [`docs/adr/0003`](docs/adr/0003-duplicate-paper-gestures-into-the-site-stylesheet.md). The story's library checkout-card timeline is a site-specific component rather than a paper gesture.
 
-The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette, Pinyon Script accents, drifting petals, and the pressed-petal Section band. **Dale mode** uses dark slate paper, crimson UI accents, UnifrakturCook accents, falling snowflakes, and a black-and-white checkerboard Section band. Cormorant Garamond, Jost, illustrations, and semantic error colours remain shared. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
+The **Site mode** control is available in the header on desktop and mobile. **Laura mode** is the default, regardless of system colour preference, with the original spring palette, Pinyon Script accents, drifting petals, the pressed-petal Section band, and the golden-hour garden arch. **Dale mode** uses dark slate paper, crimson UI accents, UnifrakturCook accents, falling snowflakes, a black-and-white checkerboard Section band, and a moonlit nighttime garden arch (`garden-arch-night.svg`). Cormorant Garamond, Jost, the other botanical illustrations, and semantic error colours remain shared. An explicit choice is saved in this browser; if storage is blocked, it lasts until the page is reloaded and the site shows a notice. Both modes respect changes to the system reduced-motion preference.
 
 The header's icon-only motion switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. It keeps an accessible label and pressed state, and a system reduced-motion preference always wins and takes effect immediately.
 

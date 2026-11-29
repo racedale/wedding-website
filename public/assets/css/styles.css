@@ -481,6 +481,9 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   border-radius: 999px 999px 18px 18px;
   background: #FDF6E7;
 }
+.arch-frame .arch-art--night {
+  display: none;
+}
 .arch-frame::after {
   content: "";
   position: absolute;
@@ -1607,6 +1610,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   [data-mode="dale"] .section--blush { background: linear-gradient(var(--blossom-soft), var(--ivory)); }
   [data-mode="dale"] .btn:not(.btn--ghost, .btn--text):hover { background: #C5E4D8; }
   [data-mode="dale"] .arch-frame { background: linear-gradient(var(--paper), var(--cream)); }
+  [data-mode="dale"] .arch-frame .arch-art--day { display: none; }
+  [data-mode="dale"] .arch-frame .arch-art--night { display: block; background: var(--ivory); }
   [data-mode="dale"] .text-link,
   [data-mode="dale"] .rsvp-contact a { border-bottom-color: rgba(232, 117, 127, .42); }
   [data-mode="dale"] .petal-band {
