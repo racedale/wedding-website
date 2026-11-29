@@ -28,7 +28,7 @@ const beforeDeadline: FaqEntry[] = [
   {
     id: "faq-a4",
     question: "Is there parking?",
-    answer: "Yes — the venue has a dedicated parking garage a short walk from the entrance.",
+    answer: "Yes, the venue has a paid parking garage a short walk away.",
   },
   {
     id: "faq-a5",
@@ -41,7 +41,7 @@ const afterDeadline: FaqEntry[] = [
   {
     id: "faq-a7",
     question: "Can I take photos?",
-    answer: "Please turn off or silence phones and keep them stowed away during the ceremony. We promise to share photos afterwards! After that, snap away — the shared album is where they all come together.",
+    answer: "Please keep phones and cameras away during the ceremony. After that, go crazy! We’ll create a shared album for everyone’s pics.",
   },
 ];
 
