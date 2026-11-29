@@ -308,7 +308,7 @@ The clean guide's timings, with one addition for the guest-facing cameos.
 | Accordion | 400ms grid-row expand |
 | Petal drift | ±40px horizontal, 280° rotation |
 
-The guest-facing **Motion** switch removes cameos and falling decorations, cancels pending cameos, and disables entrance reveals and the rotating seal. System reduced motion always takes precedence, including changes while the page is open. Changing the site mode swaps the falling decoration only when motion is allowed; it does not restart the cameo schedule. It cancels an active racecar immediately when a guest leaves Dale mode.
+The guest-facing motion switch is icon-only with an accessible label and pressed state. It removes cameos and falling decorations, cancels pending cameos, and disables entrance reveals and the rotating seal. System reduced motion always takes precedence, including changes while the page is open. Changing the site mode swaps the falling decoration only when motion is allowed; it does not restart the cameo schedule. It cancels an active racecar immediately when a guest leaves Dale mode.
 
 Cameos enter and exit fully offscreen near the bottom edge. The cat pops from the bottom-right corner; the dog and racecar cross the viewport. Keep cameos silent, click-through and hidden from assistive technology. Hiding the page cancels the pending or active cameo; returning starts a fresh random wait, not a backlog.
 

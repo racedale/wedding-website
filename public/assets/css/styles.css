@@ -324,8 +324,25 @@ h1, h2, h3, h4 {
   font: 500 .8rem var(--sans);
   cursor: pointer;
 }
-.motion-toggle { min-width: 5.4rem; }
-.motion-toggle span { color: var(--ink-soft); }
+.mode-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.35rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23666D5B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right .95rem center;
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+}
+.motion-toggle {
+  display: inline-flex;
+  width: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.motion-toggle__icon { width: 14px; height: 14px; }
 .motion-toggle[aria-disabled="true"] { cursor: default; }
 .nav-toggle {
   display: none;
@@ -1574,6 +1591,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
     background: rgba(23, 29, 41, .96);
   }
   [data-mode="dale"] .nav-toggle { background: var(--ivory); }
+  [data-mode="dale"] .mode-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23C5CEDC' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
   [data-mode="dale"] .section--blush { background: linear-gradient(var(--blossom-soft), var(--ivory)); }
   [data-mode="dale"] .btn:not(.btn--ghost, .btn--text):hover { background: #C5E4D8; }
   [data-mode="dale"] .arch-frame { background: linear-gradient(var(--paper), var(--cream)); }
@@ -1679,7 +1699,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .nav-wrap { width: calc(100% - 1.5rem); gap: .5rem; }
   .header-actions { gap: .3rem; }
   .mode-select, .motion-toggle { padding-inline: .4rem; }
-  .motion-toggle { min-width: 4.5rem; }
+  .mode-select { padding-right: 2.15rem; }
+  .motion-toggle { padding: 0; }
   .names { font-size: clamp(2.6rem, 13vw, 3.6rem); }
   .hero-place .sep { display: none; }
   .sprig--tl { opacity: .28; }

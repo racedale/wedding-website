@@ -262,8 +262,31 @@ export default function HeaderControls() {
         aria-describedby={reducedMotion ? "motion-system-note" : undefined}
         hidden={!ready}
         onClick={toggleMotion}
+        title={
+          reducedMotion
+            ? "Decorative motion is off for reduced motion"
+            : canAnimate
+              ? "Turn decorative motion off"
+              : "Turn decorative motion on"
+        }
       >
-        Motion <span aria-hidden="true">{canAnimate ? "on" : "off"}</span>
+        <svg className="motion-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          {canAnimate ? (
+            <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="14" y="3" width="5" height="18" rx="1" />
+              <rect x="5" y="3" width="5" height="18" rx="1" />
+            </g>
+          ) : (
+            <path
+              d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+        </svg>
       </button>
       <span id="motion-system-note" hidden={!reducedMotion}>
         Off because your device requests reduced motion.

@@ -173,6 +173,8 @@ test("guests can disable decorative motion by keyboard but cannot override reduc
   const particles = page.locator(".petal, .snowflake");
   const cameo = page.locator(".cameo");
 
+  assert.equal(await motion.innerText(), "");
+  assert.equal(await motion.locator(".motion-toggle__icon").count(), 1);
   assert.equal(await motion.getAttribute("aria-pressed"), "false");
   assert.equal(await motion.getAttribute("aria-disabled"), "true");
   await motion.focus();
