@@ -94,12 +94,23 @@ test("the petal band remains a removable, decorative seam on desktop and mobile"
     const removal = await band.evaluate((element) => {
       const story = document.querySelector("#story");
       const day = document.querySelector("#day");
+      const storyBefore = story.getBoundingClientRect();
+      const dayBefore = day.getBoundingClientRect();
+      const pageHeightBefore = document.documentElement.scrollHeight;
       const storyCopy = story.textContent;
       const dayCopy = day.textContent;
       element.remove();
-      const gap = day.getBoundingClientRect().top - story.getBoundingClientRect().bottom;
+      const storyAfter = story.getBoundingClientRect();
+      const dayAfter = day.getBoundingClientRect();
       return {
-        gap,
+        gap: dayAfter.top - storyAfter.bottom,
+        storyPositionUnchanged: storyAfter.top === storyBefore.top,
+        storyWidthUnchanged: storyAfter.width === storyBefore.width,
+        storyHeightUnchanged: storyAfter.height === storyBefore.height,
+        dayWidthUnchanged: dayAfter.width === dayBefore.width,
+        dayHeightUnchanged: dayAfter.height === dayBefore.height,
+        dayShift: dayBefore.top - dayAfter.top,
+        pageHeightChange: pageHeightBefore - document.documentElement.scrollHeight,
         storyPreserved: story.textContent === storyCopy,
         dayPreserved: day.textContent === dayCopy,
         remainingBands: document.querySelectorAll(".petal-band").length,
@@ -107,6 +118,13 @@ test("the petal band remains a removable, decorative seam on desktop and mobile"
     });
     assert.deepEqual(removal, {
       gap: 0,
+      storyPositionUnchanged: true,
+      storyWidthUnchanged: true,
+      storyHeightUnchanged: true,
+      dayWidthUnchanged: true,
+      dayHeightUnchanged: true,
+      dayShift: 96,
+      pageHeightChange: 96,
       storyPreserved: true,
       dayPreserved: true,
       remainingBands: 0,
