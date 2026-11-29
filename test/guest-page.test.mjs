@@ -344,7 +344,7 @@ test("the racecar crosses faster and cleans up without moving desktop or mobile 
       };
     });
     const [start, middle, end] = stages.positions;
-    assert.ok(stages.duration < 7200, "the racecar feels faster than the animal cameos");
+    assert.equal(stages.duration, 2800, "the racecar crosses in 2.8 seconds");
     assert.ok(start.right <= 0);
     assert.ok(middle.left > 0 && middle.right < initialLayout.width);
     assert.ok(middle.top > 0 && middle.bottom < initialLayout.height);

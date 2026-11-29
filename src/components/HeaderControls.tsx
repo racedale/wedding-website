@@ -200,7 +200,7 @@ export default function HeaderControls() {
             ];
         cameo.animation = artwork.animate(
           keyframes,
-          { duration: scene === "racecar" ? 4200 : 7200, fill: "both" },
+          { duration: scene === "racecar" ? 2800 : 7200, fill: "both" },
         );
         cameo.animation.onfinish = finish;
         cameo.animation.oncancel = finish;
