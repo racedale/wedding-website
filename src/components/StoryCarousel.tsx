@@ -65,7 +65,7 @@ export const storyPhotos: readonly StoryPhoto[] = [
   {
     src: "assets/img/story/08-new-home.webp",
     alt: "Laura and Dale smiling and holding a We Found The One sign after closing on their new home",
-    caption: "Closing day at our new home",
+    caption: "Closing day for our new home",
     width: 960,
     height: 1280,
   },

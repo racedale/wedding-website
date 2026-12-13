@@ -11,6 +11,12 @@ type FaqEntry = {
 
 const beforeDeadline: FaqEntry[] = [
   {
+    id: 'faq-a0',
+    question: 'Why do I need to have a COVID and flu vaccine and/or test to attend?',
+    answer:
+      'We have multiple loved ones who are immunocompromised and it’s very important to us that they are safe at our wedding. Please be sure to have received both the COVID and flu vaccines within three months and/or take a combo COVID and flu at-home test shortly before the wedding (tests are readily available at drug stores). If the test is positive or if you feel sick on the day, please do not attend (we will understand! Just let us know).',
+  },
+  {
     id: 'faq-a1',
     question: 'Can I bring a plus one?',
     answer:

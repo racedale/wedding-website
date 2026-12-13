@@ -1252,6 +1252,14 @@ test("the mixed FAQ keeps one answer open without owning the gated deadline item
   await faqList.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelectorAll(".faq-list astro-island[ssr]").length === 0);
 
+  const vaccine = page.getByRole("button", { name: "Why do I need to have a COVID and flu vaccine and/or test to attend?" });
+  assert.equal(await faqList.locator(".faq-question").first().textContent(), "Why do I need to have a COVID and flu vaccine and/or test to attend?");
+  await vaccine.click();
+  assert.equal(
+    await page.getByRole("region", { name: "Why do I need to have a COVID and flu vaccine and/or test to attend?" }).textContent(),
+    "We have multiple loved ones who are immunocompromised and it’s very important to us that they are safe at our wedding. Please be sure to have received both the COVID and flu vaccines within three months and/or take a combo COVID and flu at-home test shortly before the wedding (tests are readily available at drug stores). If the test is positive or if you feel sick on the day, please do not attend (we will understand! Just let us know).",
+  );
+
   const plusOne = page.getByRole("button", { name: "Can I bring a plus one?" });
   const deadline = page.getByRole("button", { name: "When is the RSVP deadline?" });
   await plusOne.click();
