@@ -82,7 +82,11 @@ test("the gate does not change canonical redirects, the guide, or 404 handling",
   assert.equal((await fetchPage("/assets/css/styles.css", "off")).status, 200);
   const missing = await fetchPage("/missing-page", "off");
   assert.equal(missing.status, 404);
-  assert.match(await missing.text(), /Page not found|This page has wandered off/);
+  const missingHtml = await missing.text();
+  assert.match(missingHtml, /This page has wandered off/);
+  assert.match(missingHtml, /Not all those who wander are lost/);
+  assert.match(missingHtml, /Zuko is looking for it!/);
+  assert.match(missingHtml, /\/assets\/img\/cameos\/dog\.svg/);
   assert.equal((await fetchPage("/test/worker.test.mjs", "off")).status, 404);
   const api = await fetchPage("/api/rsvp", "on");
   assert.equal(api.status, 404);

@@ -619,8 +619,25 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   font-size: 1.25rem;
   color: var(--ink);
 }
-.countdown { display: flex; align-items: flex-start; justify-content: center; gap: clamp(1rem, 3.5vw, 3.2rem); }
-.countdown-item { min-width: 66px; }
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: fit-content;
+  margin-inline: auto;
+  gap: clamp(1rem, 3.5vw, 3.2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: inherit;
+}
+.countdown-item { display: block; min-width: 66px; }
 .countdown-item span {
   display: block;
   font-family: var(--serif);
@@ -642,6 +659,13 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
 .countdown-item + .countdown-item {
   border-left: 1px solid rgba(60, 68, 54, .18);
   padding-left: clamp(1rem, 3.5vw, 3.2rem);
+}
+.countdown-item--single {
+  max-width: 34rem;
+}
+.countdown-item--single small {
+  letter-spacing: .16em;
+  line-height: 1.5;
 }
 
 /* Motion --------------------------------------------------- */
@@ -1410,6 +1434,11 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
+.not-found-zuko {
+  width: clamp(8.5rem, 26vw, 12.5rem);
+  height: auto;
+  margin: 0 auto 1.35rem;
+}
 .not-found-card .eyebrow { justify-content: center; }
 .not-found-card .eyebrow::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .55; }
 .not-found-card h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: .9rem; }
@@ -1698,7 +1727,7 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   .hero-actions .btn { width: 100%; }
   .hero-art { max-width: 330px; }
   .seal { width: 104px; height: 104px; left: -12px; bottom: -14px; }
-  .countdown { gap: .5rem; }
+  .countdown { display: flex; width: 100%; gap: .5rem; }
   .countdown-item { min-width: 0; flex: 1; }
   .countdown-item + .countdown-item { padding-left: .5rem; }
   .countdown-item span { font-size: clamp(1.8rem, 8vw, 2.4rem); }

@@ -52,7 +52,7 @@ test("eligible cameo scenes follow the site mode", async (t) => {
   ]) {
     const page = await openCameoPage(t, { reducedMotion: "no-preference" }, random);
     await modeButton(page, mode).click();
-    await page.clock.runFor(60_000);
+    await page.clock.runFor(15_000);
 
     await page.locator(`.cameo--${expectedScene} img`).waitFor();
     assert.equal(await page.locator(".cameo--racecar").count(), expectedScene === "racecar" ? 1 : 0);
@@ -62,7 +62,7 @@ test("eligible cameo scenes follow the site mode", async (t) => {
 test("donut-mongo cameo sprints right-to-left and persists across mode switches", async (t) => {
   const viewport = { width: 1280, height: 800 };
   const page = await openCameoPage(t, { viewport, reducedMotion: "no-preference" }, 1 - Number.EPSILON);
-  await page.clock.runFor(60_000);
+  await page.clock.runFor(15_000);
   const cameo = page.locator(".cameo--donut-mongo img");
   await cameo.waitFor();
 
@@ -115,9 +115,9 @@ test("donut-mongo cameo sprints right-to-left and persists across mode switches"
 test("a pending cameo uses the mode active when its wait ends", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
   await modeButton(page, "dale").click();
-  await page.clock.runFor(20_000);
+  await page.clock.runFor(8_000);
   await modeButton(page, "laura").click();
-  await page.clock.runFor(40_000);
+  await page.clock.runFor(7_000);
 
   await page.locator(".cameo--donut-mongo img").waitFor();
   assert.equal(await page.locator(".cameo--racecar").count(), 0);
@@ -126,7 +126,7 @@ test("a pending cameo uses the mode active when its wait ends", async (t) => {
 test("switching to Laura mode cancels an active racecar and keeps animals eligible", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
   await modeButton(page, "dale").click();
-  await page.clock.runFor(60_000);
+  await page.clock.runFor(15_000);
   const racecar = page.locator(".cameo--racecar img");
   await racecar.waitFor();
 
@@ -142,7 +142,7 @@ test("an active racecar is cancelled by motion controls and page hiding", async 
   for (const cancellation of ["motion", "reduced-motion", "visibility"]) {
     const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
     await modeButton(page, "dale").click();
-    await page.clock.runFor(60_000);
+    await page.clock.runFor(15_000);
     const racecar = page.locator(".cameo--racecar");
     await racecar.waitFor();
 
@@ -160,11 +160,11 @@ test("an active racecar is cancelled by motion controls and page hiding", async 
   }
 });
 
-test("cameos wait 30 to 60 seconds and a second scene cannot start before the first ends", async (t) => {
+test("first cameo waits 8 to 15 seconds, subsequent cameos wait 30 to 60 seconds, and scenes do not overlap", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
   const artwork = page.locator(".cameo img");
 
-  await page.clock.runFor(29_999);
+  await page.clock.runFor(7_999);
   assert.equal(await artwork.count(), 0);
   await page.clock.runFor(1);
   assert.match(await artwork.getAttribute("src"), /\/cat\.svg\?v=20261128-cute-cat$/);
@@ -187,7 +187,7 @@ test("cameos wait 30 to 60 seconds and a second scene cannot start before the fi
 test("a cancelled cameo is removed and the next scene gets a fresh delay", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
   const artwork = page.locator(".cameo img");
-  await page.clock.runFor(30_000);
+  await page.clock.runFor(8_000);
   await artwork.evaluate((img) => img.getAnimations()[0].cancel());
   await page.locator(".cameo").waitFor({ state: "detached" });
   await page.clock.runFor(29_999);
@@ -202,7 +202,7 @@ test("the cameo waits for its artwork, even when the first request is slow", asy
   const { promise: held, resolve: release } = Promise.withResolvers();
   await page.route(cat, (route) => held.then(() => route.continue()));
   const requested = page.waitForRequest(cat);
-  await page.clock.runFor(30_000);
+  await page.clock.runFor(8_000);
   await requested;
   const artwork = page.locator(".cameo img");
   const animationStarted = await artwork.evaluateAll((images) =>
@@ -219,7 +219,7 @@ test("an unavailable scene is skipped until the next scheduled cameo", async (t)
   const page = await openCameoPage(t, { reducedMotion: "no-preference" });
   await page.route("**/cameos/cat.svg*", (route) => route.abort());
   const warning = page.waitForEvent("console", (msg) => msg.type() === "warning" && msg.text().includes("cat"));
-  await page.clock.runFor(30_000);
+  await page.clock.runFor(8_000);
   await warning;
   await page.evaluate(() => { Math.random = () => 0.5; });
   await page.clock.runFor(29_999);
@@ -247,7 +247,7 @@ test("guests can disable decorative motion by keyboard but cannot override reduc
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await particles.first().waitFor();
   assert.equal(await motion.getAttribute("aria-pressed"), "true");
-  await page.clock.runFor(30_000);
+  await page.clock.runFor(8_000);
   await cameo.waitFor();
 
   await modeButton(page, "dale").focus();
@@ -299,15 +299,15 @@ test("returning to a visible tab starts a fresh delay whether a cameo was pendin
     document.dispatchEvent(new Event("visibilitychange"));
   }, hidden);
 
-  await page.clock.runFor(20_000);
-  for (const wasActive of [false, true]) {
+  await page.clock.runFor(5_000);
+  for (const [wasActive, expectedDelay] of [[false, 11_500], [true, 45_000]]) {
     assert.equal(await cameo.count(), Number(wasActive));
     await setHidden(true);
     assert.equal(await cameo.count(), 0);
     await page.clock.runFor(120_000);
     assert.equal(await cameo.count(), 0);
     await setHidden(false);
-    await page.clock.runFor(44_999);
+    await page.clock.runFor(expectedDelay - 1);
     assert.equal(await cameo.count(), 0);
     await page.clock.runFor(1);
     await cameo.waitFor();
@@ -329,7 +329,7 @@ test("cameos are decorative and animate in light desktop and dark mobile viewpor
     await modeOption.click();
     await modeOption.focus();
     const mainBox = await page.locator("main").boundingBox();
-    await page.clock.runFor(mode === "laura" ? 30_000 : 60_000);
+    await page.clock.runFor(mode === "laura" ? 8_000 : 15_000);
 
     const artwork = page.locator(`.cameo--${scene} img`);
     const stages = await artwork.evaluate(async (img) => {
@@ -387,7 +387,7 @@ test("the racecar crosses faster and cleans up without moving desktop or mobile 
       height: window.innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
     }));
-    await page.clock.runFor(60_000);
+    await page.clock.runFor(15_000);
 
     const artwork = page.locator(".cameo--racecar img");
     const stages = await artwork.evaluate(async (img) => {
@@ -1126,6 +1126,120 @@ test("the day lists the confirmed wedding schedule", async (t) => {
       details: "The Tuscan Ballroom · dancing, ice cream, and catching up with old friends",
     },
   ]);
+});
+
+test("Konami code runs a mini cameo parade gated by decorative motion and site mode", async (t) => {
+  const konami = [
+    "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
+    "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight",
+    "b", "a",
+  ];
+  const pressKonami = async (page) => {
+    for (const key of konami) await page.keyboard.press(key);
+  };
+
+  // Reduced motion blocks the Konami parade
+  const reducedPage = await openCameoPage(t, { reducedMotion: "reduce" });
+  await pressKonami(reducedPage);
+  await reducedPage.clock.runFor(3_000);
+  assert.equal(await reducedPage.locator(".cameo").count(), 0);
+
+  // Laura mode parade shows dog, donut-mongo, and cat (no racecar) and respects the Motion switch
+  const page = await openCameoPage(t, { reducedMotion: "no-preference" });
+  await pressKonami(page);
+  await page.locator(".cameo--dog img").waitFor();
+  assert.match(await page.getByRole("status").innerText(), /Cameo parade!/);
+  await page.clock.runFor(650);
+  await page.locator(".cameo--donut-mongo img").waitFor();
+  await page.clock.runFor(650);
+  await page.locator(".cameo--cat img").waitFor();
+  await page.clock.runFor(650);
+  assert.equal(await page.locator(".cameo--racecar").count(), 0);
+
+  // Turning decorative motion off cancels the active parade and prevents re-triggering
+  await page.getByRole("button", { name: "Decorative motion" }).click();
+  assert.equal(await page.locator(".cameo").count(), 0);
+  await pressKonami(page);
+  await page.clock.runFor(3_000);
+  assert.equal(await page.locator(".cameo").count(), 0);
+
+  // Dale mode parade includes the racecar, and switching to Laura cancels it
+  const dalePage = await openCameoPage(t, { reducedMotion: "no-preference" });
+  await modeButton(dalePage, "dale").click();
+  await pressKonami(dalePage);
+  await dalePage.locator(".cameo--dog img").waitFor();
+  await dalePage.clock.runFor(1_950);
+  await dalePage.locator(".cameo--racecar img").waitFor();
+  await modeButton(dalePage, "laura").click();
+  await dalePage.locator(".cameo--racecar").waitFor({ state: "detached" });
+  assert.ok((await dalePage.locator(".cameo").count()) >= 1, "animal parade cameos stay active");
+});
+
+test("countdown label follows site mode and clicking any countdown number toggles LotR marathons", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce" });
+  // Exactly 45.6 hours before 2027-03-13T17:00:00-07:00 (2027-03-14T00:00:00Z) = 4.0 LotR marathons
+  const now = new Date(Date.parse("2027-03-14T00:00:00Z") - 4 * 11.4 * 3_600_000);
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(now);
+  await page.goto((await runtime.ready).href);
+  await page.locator("[data-days]", { hasText: "001" }).waitFor();
+
+  const label = page.locator(".countdown-label");
+  assert.equal(await label.textContent(), "Counting down to forever");
+  assert.equal(await page.locator("[data-days]").textContent(), "001");
+  assert.equal(await page.locator("[data-hours]").textContent(), "21");
+  assert.equal(await page.locator("[data-minutes]").textContent(), "36");
+  assert.equal(await page.locator("[data-seconds]").textContent(), "00");
+  assert.equal(await page.locator(".countdown-unit-toggle").count(), 0);
+
+  // Countdown looks like plain centered text rather than a visible button
+  const countdownAppearance = await page.locator("#countdown").evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const parentBox = el.parentElement.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return {
+      backgroundColor: cs.backgroundColor,
+      borderWidth: cs.borderTopWidth,
+      cursor: cs.cursor,
+      centerOffset: Math.abs((box.left + box.width / 2) - (parentBox.left + parentBox.width / 2)),
+    };
+  });
+  assert.equal(countdownAppearance.backgroundColor, "rgba(0, 0, 0, 0)");
+  assert.equal(countdownAppearance.borderWidth, "0px");
+  assert.notEqual(countdownAppearance.cursor, "pointer");
+  assert.ok(countdownAppearance.centerOffset < 2, `expected centered countdown, got offset ${countdownAppearance.centerOffset}`);
+
+  await modeButton(page, "dale").click();
+  assert.equal(await label.textContent(), "Lights out and away we go");
+
+  // Clicking any countdown number toggles to LotR marathons
+  await page.locator("[data-hours]").click();
+  assert.equal(await page.locator("[data-lotr-marathons]").textContent(), "4.0");
+  assert.match(await page.locator("#countdown").innerText(), /Extended-edition Lord of the Rings marathons/i);
+  assert.equal(await page.locator("[data-days]").count(), 0);
+
+  // Clicking the LotR marathon count toggles back to standard units
+  await page.locator("[data-lotr-marathons]").click();
+  assert.equal(await page.locator("[data-days]").textContent(), "001");
+
+  // Clicking a different countdown number also toggles
+  await page.locator("[data-seconds]").click();
+  assert.equal(await page.locator("[data-lotr-marathons]").textContent(), "4.0");
+  await page.locator("[data-lotr-marathons]").click();
+
+  await modeButton(page, "laura").click();
+  assert.equal(await label.textContent(), "Counting down to forever");
+
+  // Past the ceremony instant, both modes display "Today is the day"
+  const weddingDayPage = await openPage(t, { reducedMotion: "reduce" });
+  const past = new Date("2027-03-14T01:00:00Z");
+  await weddingDayPage.clock.install({ time: past });
+  await weddingDayPage.clock.pauseAt(past);
+  await weddingDayPage.goto((await runtime.ready).href);
+  await weddingDayPage.locator(".countdown-label", { hasText: "Today is the day" }).waitFor();
+  assert.equal(await weddingDayPage.locator(".countdown-label").textContent(), "Today is the day");
+  await modeButton(weddingDayPage, "dale").click();
+  assert.equal(await weddingDayPage.locator(".countdown-label").textContent(), "Today is the day");
 });
 
 test("the mixed FAQ keeps one answer open without owning the gated deadline item", async (t) => {

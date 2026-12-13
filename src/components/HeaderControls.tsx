@@ -3,12 +3,42 @@ import { identity } from "../data/identity";
 import { showToast } from "../scripts/toast";
 
 const particleColors = ["#F6D98A", "#F5C6D0", "#F3D9B8", "#E9B7C2", "#FBEBC4"];
+const FIRST_CAMEO_MIN_MS = 8_000;
+const FIRST_CAMEO_RANGE_MS = 7_001;
+const NEXT_CAMEO_MIN_MS = 30_000;
+const NEXT_CAMEO_RANGE_MS = 30_001;
+const PARADE_STAGGER_MS = 650;
+const KONAMI_SEQUENCE = [
+  "ArrowUp",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowLeft",
+  "ArrowRight",
+  "b",
+  "a",
+] as const;
+
+type CameoScene = "cat" | "dog" | "donut-mongo" | "racecar";
 
 type Cameo = {
+  scene: CameoScene;
   layer: HTMLDivElement;
   artwork: HTMLImageElement;
   animation: Animation | null;
 };
+
+type QueuedParadeItem = {
+  scene: CameoScene;
+  timerId: number;
+};
+
+function isEditableTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(target.closest("input, textarea, select, [contenteditable]")) || target.isContentEditable;
+}
 
 export default function HeaderControls() {
   const [ready, setReady] = useState(false);
@@ -20,6 +50,7 @@ export default function HeaderControls() {
   const navToggleRef = useRef<HTMLButtonElement>(null);
   const returnFocusOnCloseRef = useRef(false);
   const cameoModeChangeRef = useRef<(() => void) | undefined>(undefined);
+  const hasShownCameoRef = useRef(false);
   const canAnimate = ready && !motionOff && !reducedMotion;
 
   useEffect(() => {
@@ -139,12 +170,18 @@ export default function HeaderControls() {
     if (!canAnimate) return;
     const root = document.documentElement;
     let cameoTimer: number | undefined;
-    let activeCameo: Cameo | undefined;
+    let paradeActive = false;
+    const activeCameos = new Set<Cameo>();
+    const paradeQueue = new Set<QueuedParadeItem>();
+    const keyBuffer: string[] = [];
 
-    const removeCameo = () => {
-      if (!activeCameo) return;
-      const cameo = activeCameo;
-      activeCameo = undefined;
+    const clearParadeQueue = () => {
+      paradeQueue.forEach((item) => window.clearTimeout(item.timerId));
+      paradeQueue.clear();
+    };
+
+    const removeCameo = (cameo: Cameo) => {
+      if (!activeCameos.delete(cameo)) return;
       cameo.artwork.onload = null;
       cameo.artwork.onerror = null;
       if (cameo.animation) {
@@ -155,39 +192,54 @@ export default function HeaderControls() {
       cameo.layer.remove();
     };
 
+    const removeAllCameos = () => {
+      Array.from(activeCameos).forEach(removeCameo);
+    };
+
     const syncCameos = () => {
       if (document.hidden || !canAnimate) {
         window.clearTimeout(cameoTimer);
         cameoTimer = undefined;
-        removeCameo();
+        clearParadeQueue();
+        paradeActive = false;
+        removeAllCameos();
         return;
       }
-      if (cameoTimer !== undefined || activeCameo) return;
-      cameoTimer = window.setTimeout(startCameo, 30_000 + Math.floor(Math.random() * 30_001));
+      if (cameoTimer !== undefined || activeCameos.size > 0 || paradeActive) return;
+      const delay = hasShownCameoRef.current
+        ? NEXT_CAMEO_MIN_MS + Math.floor(Math.random() * NEXT_CAMEO_RANGE_MS)
+        : FIRST_CAMEO_MIN_MS + Math.floor(Math.random() * FIRST_CAMEO_RANGE_MS);
+      cameoTimer = window.setTimeout(startCameo, delay);
     };
 
-    const startCameo = () => {
-      cameoTimer = undefined;
+    const settleCameos = () => {
+      if (paradeActive) {
+        if (paradeQueue.size === 0 && activeCameos.size === 0) {
+          paradeActive = false;
+          syncCameos();
+        }
+        return;
+      }
+      if (activeCameos.size === 0) syncCameos();
+    };
+
+    const launchCameo = (scene: CameoScene) => {
       if (document.hidden || !canAnimate) return;
-      const scenes = root.dataset.mode === "dale"
-        ? ["cat", "dog", "donut-mongo", "racecar"] as const
-        : ["cat", "dog", "donut-mongo"] as const;
-      const scene = scenes[Math.floor(Math.random() * scenes.length)];
       const layer = document.createElement("div");
       layer.className = `cameo cameo--${scene}`;
       layer.setAttribute("aria-hidden", "true");
       const artwork = new Image();
       artwork.alt = "";
       layer.appendChild(artwork);
-      const cameo: Cameo = { layer, artwork, animation: null };
-      activeCameo = cameo;
+      const cameo: Cameo = { scene, layer, artwork, animation: null };
+      activeCameos.add(cameo);
 
       const finish = () => {
-        removeCameo();
-        syncCameos();
+        removeCameo(cameo);
+        settleCameos();
       };
       artwork.onload = () => {
-        if (document.hidden || !canAnimate) {
+        if (document.hidden || !canAnimate || !activeCameos.has(cameo)) {
           finish();
           return;
         }
@@ -225,17 +277,81 @@ export default function HeaderControls() {
       artwork.src = `assets/img/cameos/${scene}.svg${version}`;
     };
 
+    const startCameo = () => {
+      cameoTimer = undefined;
+      if (document.hidden || !canAnimate) return;
+      hasShownCameoRef.current = true;
+      const scenes: readonly CameoScene[] = root.dataset.mode === "dale"
+        ? ["cat", "dog", "donut-mongo", "racecar"]
+        : ["cat", "dog", "donut-mongo"];
+      const scene = scenes[Math.floor(Math.random() * scenes.length)];
+      launchCameo(scene);
+    };
+
+    const startParade = () => {
+      if (document.hidden || !canAnimate || paradeActive) return;
+      window.clearTimeout(cameoTimer);
+      cameoTimer = undefined;
+      clearParadeQueue();
+      removeAllCameos();
+      hasShownCameoRef.current = true;
+      paradeActive = true;
+      showToast("Cameo parade!");
+      const scenes: readonly CameoScene[] = root.dataset.mode === "dale"
+        ? ["dog", "donut-mongo", "cat", "racecar"]
+        : ["dog", "donut-mongo", "cat"];
+      scenes.slice(1).forEach((scene, index) => {
+        const item: QueuedParadeItem = {
+          scene,
+          timerId: window.setTimeout(() => {
+            paradeQueue.delete(item);
+            launchCameo(scene);
+          }, (index + 1) * PARADE_STAGGER_MS),
+        };
+        paradeQueue.add(item);
+      });
+      launchCameo(scenes[0]);
+    };
+
+    const handleKonamiKeydown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || isEditableTarget(event.target)) return;
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      keyBuffer.push(key);
+      if (keyBuffer.length > KONAMI_SEQUENCE.length) keyBuffer.shift();
+      if (
+        keyBuffer.length === KONAMI_SEQUENCE.length &&
+        KONAMI_SEQUENCE.every((expected, index) => keyBuffer[index] === expected)
+      ) {
+        keyBuffer.length = 0;
+        startParade();
+      }
+    };
+
     cameoModeChangeRef.current = () => {
-      if (root.dataset.mode !== "laura" || !activeCameo?.layer.classList.contains("cameo--racecar")) return;
-      removeCameo();
-      syncCameos();
+      if (root.dataset.mode !== "laura") return;
+      let removedRacecar = false;
+      Array.from(paradeQueue).forEach((item) => {
+        if (item.scene !== "racecar") return;
+        window.clearTimeout(item.timerId);
+        paradeQueue.delete(item);
+        removedRacecar = true;
+      });
+      Array.from(activeCameos).forEach((cameo) => {
+        if (cameo.scene !== "racecar") return;
+        removeCameo(cameo);
+        removedRacecar = true;
+      });
+      if (removedRacecar) settleCameos();
     };
     document.addEventListener("visibilitychange", syncCameos);
+    document.addEventListener("keydown", handleKonamiKeydown);
     syncCameos();
     return () => {
       window.clearTimeout(cameoTimer);
+      clearParadeQueue();
       document.removeEventListener("visibilitychange", syncCameos);
-      removeCameo();
+      document.removeEventListener("keydown", handleKonamiKeydown);
+      removeAllCameos();
       cameoModeChangeRef.current = undefined;
     };
   }, [canAnimate]);

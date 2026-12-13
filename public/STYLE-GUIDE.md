@@ -319,7 +319,7 @@ The clean guide's timings, with one addition for the guest-facing cameos.
 | Button hover | 300ms · 2px lift · soft shadow |
 | Card hover | 350ms · 3–4px lift |
 | Laura mode petals / Dale mode snowflakes | 15–29s fall · 14 max · 45px drift |
-| Cat, dog, or Princess Donut &amp; Mongo cameo | 7.2s cat or dog · 6.4s right-to-left Princess Donut &amp; Mongo sprint · both modes · one at a time · random 30–60s wait before the first and after each cameo |
+| Cat, dog, or Princess Donut &amp; Mongo cameo | 7.2s cat or dog · 6.4s right-to-left Princess Donut &amp; Mongo sprint · both modes · one at a time · random 8–15s wait before the first cameo, then 30–60s after each cameo (or Konami-code mini parade when motion is enabled) |
 | Racecar cameo | 2.8s crossing · Dale mode only · shares the animal scheduler and one-at-a-time limit |
 | Toast | 300ms fade · visible 2.2s |
 | Accordion | 400ms grid-row expand |
