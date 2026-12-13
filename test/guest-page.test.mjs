@@ -738,6 +738,94 @@ test("the story leads with the bouquet and presents the chocolate-and-snow histo
   assert.ok(art.y <= copy.y + 1, `bouquet starts at ${art.y}px, story copy starts at ${copy.y}px`);
 });
 
+test("the story carousel sits to the left of the checkout card and navigates all eight photos", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
+  await page.goto((await runtime.ready).href, { waitUntil: "networkidle" });
+
+  const story = page.locator("#story");
+  const carousel = story.getByRole("region", { name: "Photos of Laura and Dale" });
+  const slides = carousel.locator(".story-carousel__slide");
+  const count = carousel.locator(".story-carousel__count");
+  const status = carousel.locator("[aria-live='polite']");
+
+  assert.equal(await slides.count(), 8);
+  assert.equal(await count.textContent(), "1 / 8");
+  assert.equal(await slides.nth(0).getAttribute("aria-hidden"), "false");
+  assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "true");
+  assert.equal(await status.textContent(), "");
+
+  const [carouselBox, checkoutBox] = await Promise.all([
+    carousel.boundingBox(),
+    story.locator(".checkout-card").boundingBox(),
+  ]);
+  assert.ok(
+    carouselBox.x + carouselBox.width < checkoutBox.x,
+    `carousel right (${carouselBox.x + carouselBox.width}px) should sit left of checkout card (${checkoutBox.x}px)`,
+  );
+  assert.ok(
+    carouselBox.y < checkoutBox.y + checkoutBox.height && checkoutBox.y < carouselBox.y + carouselBox.height,
+    "carousel and checkout card should share vertical alignment on desktop",
+  );
+
+  // Advance, jump via dots, wrap backward and forward, and use keyboard controls
+  await carousel.getByRole("button", { name: "Next photo" }).click();
+  assert.equal(await count.textContent(), "2 / 8");
+  assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "false");
+  assert.equal(await carousel.getByRole("button", { name: "Photo 2 of 8" }).getAttribute("aria-current"), "true");
+  assert.equal(await status.textContent(), "Photo 2 of 8");
+
+  await carousel.getByRole("button", { name: "Photo 3 of 8" }).click();
+  assert.equal(await count.textContent(), "3 / 8");
+  assert.equal(
+    await slides.nth(2).locator("img").evaluate((img) => getComputedStyle(img).objectFit),
+    "contain",
+  );
+
+  await carousel.getByRole("button", { name: "Photo 1 of 8" }).click();
+  await carousel.getByRole("button", { name: "Previous photo" }).click();
+  assert.equal(await count.textContent(), "8 / 8");
+
+  const nextButton = carousel.getByRole("button", { name: "Next photo" });
+  await nextButton.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await count.textContent(), "1 / 8");
+  await page.keyboard.press("End");
+  assert.equal(await count.textContent(), "8 / 8");
+  await page.keyboard.press("Home");
+  assert.equal(await count.textContent(), "1 / 8");
+
+  // Confirm every slide image loads with real dimensions and non-empty alt text
+  for (let index = 0; index < 8; index += 1) {
+    await carousel.getByRole("button", { name: `Photo ${index + 1} of 8` }).click();
+    const img = slides.nth(index).locator("img");
+    await img.evaluate((el) => el.decode());
+    const { naturalWidth, alt } = await img.evaluate((el) => ({
+      naturalWidth: el.naturalWidth,
+      alt: el.alt,
+    }));
+    assert.ok(naturalWidth > 0, `photo ${index + 1} failed to load`);
+    assert.ok(alt.trim().length > 10, `photo ${index + 1} needs descriptive alt text`);
+  }
+
+  // Mobile stacks carousel above the checkout card without horizontal overflow
+  const mobile = await openPage(t, { reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  await mobile.goto((await runtime.ready).href, { waitUntil: "networkidle" });
+  const [mobileCarousel, mobileCheckout, overflow] = await Promise.all([
+    mobile.locator("#story .story-carousel").boundingBox(),
+    mobile.locator("#story .checkout-card").boundingBox(),
+    mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+  ]);
+  assert.ok(mobileCarousel.y + mobileCarousel.height <= mobileCheckout.y + 1);
+  assert.equal(overflow, false);
+
+  // Without JavaScript, the first slide remains visible in the story
+  const noJs = await openPage(t, { javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+  await noJs.goto((await runtime.ready).href);
+  const leadPhoto = noJs.locator("#story .story-carousel__slide img").first();
+  assert.equal(await leadPhoto.isVisible(), true);
+  assert.ok(await leadPhoto.evaluate((el) => el.naturalWidth > 0));
+});
+
 test("unavailable RSVP cannot be restored by storage or hydrated interactions", async (t) => {
   for (const flag of ["off", "missing", "disabled", "mismatch", "throws"]) {
     const page = await openPage(t, {
@@ -980,6 +1068,9 @@ test("essential RSVP text and controls meet contrast minimums in both modes", as
         ["RSVP privacy", read(".rsvp-form-fallback p", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
         ["Story date", read(".checkout-card time", "color"), read(".checkout-card", "backgroundColor"), 4.5],
         ["Story event", read(".checkout-event", "color"), read(".checkout-card", "backgroundColor"), 4.5],
+        ["Story carousel count", read(".story-carousel__count", "color"), read(".story-carousel", "backgroundColor"), 4.5],
+        ["Story carousel button", read(".story-carousel__btn", "color"), read(".story-carousel__btn", "backgroundColor"), 4.5],
+        ["Story carousel button border", read(".story-carousel__btn", "borderTopColor"), read(".story-carousel", "backgroundColor"), 3],
       ];
     });
 

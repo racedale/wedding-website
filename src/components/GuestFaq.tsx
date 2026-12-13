@@ -46,7 +46,7 @@ const afterDeadline: FaqEntry[] = [
     id: 'faq-a7',
     question: 'Can I take photos?',
     answer:
-      'Please keep phones and cameras away during the ceremony. After that, go crazy! We’ll create a shared album for everyone’s pics.',
+      'Please keep phones and cameras away during the ceremony. After that, go crazy! We’ve create a shared album for everyone’s pics.',
   },
 ];
 

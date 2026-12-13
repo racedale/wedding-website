@@ -3,6 +3,7 @@ import RsvpSection from "./RsvpSection";
 import { GuestFaqItems, RsvpDeadlineFaq } from "./GuestFaq";
 import Countdown from "./Countdown";
 import HeaderControls from "./HeaderControls";
+import StoryCarousel from "./StoryCarousel";
 import { identity } from "../data/identity";
 ---
 <!doctype html>
@@ -40,7 +41,7 @@ import { identity } from "../data/identity";
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&family=UnifrakturCook:wght@700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128-dale-night-arch">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261212-mode-toggle">
 </head>
 
 <body data-wedding-date={identity.weddingDate} data-couple={identity.couple} data-venue={identity.venue}
@@ -220,7 +221,7 @@ import { identity } from "../data/identity";
             height="88">
           <p class="eyebrow">We&rsquo;re getting married!</p>
           <h1 class="names" id="hero-title">{identity.firstNames[0]} <span class="amp">&amp;</span>
-            {identity.firstNames[1]}</h1>
+            &nbsp;{identity.firstNames[1]}</h1>
           <p class="hero-date">{identity.weddingDateWords[0]}<br><span>{identity.weddingDateWords[1]}</span></p>
           <p class="hero-place">
             <svg class="icon" aria-hidden="true">
@@ -290,7 +291,15 @@ import { identity } from "../data/identity";
             her life. Luckily, it turned out she liked Zuko&rsquo;s dad {identity.firstNames[1]} a lot too.</p>
 
           <p class="signature" data-reveal>{identity.firstNames[0]} Landes &amp; {identity.firstNames[1]} Race</p>
+        </div>
+      </div>
 
+      <div class="container split story-timeline">
+        <div class="story-photos" data-reveal>
+          <StoryCarousel client:load />
+        </div>
+
+        <div class="story-checkout">
           <img class="story-motif" src="assets/img/pressed/books.svg" alt="" aria-hidden="true" width="132"
             height="113">
           <div class="checkout-card" data-reveal>
@@ -512,7 +521,8 @@ import { identity } from "../data/identity";
             <figure class="qr-photo">
               <img src="assets/img/shared-album-qr.png" alt="QR code for the shared photo album" width="112"
                 height="112">
-              <figcaption>Scan to add your photos to our shared album.</figcaption>
+              <figcaption>Or, click on this link: <a href="https://photos.app.goo.gl/6q124ia6ZZjRSUPTA"
+                  class="href">https://photos.app.goo.gl/6q124ia6ZZjRSUPTA</a>.</figcaption>
             </figure>
           </article>
         </div>
