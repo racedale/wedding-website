@@ -819,11 +819,25 @@ test("the story carousel sits to the left of the checkout card and navigates all
   const count = carousel.locator(".story-carousel__count");
   const status = carousel.locator("[aria-live='polite']");
 
+  // Carousel starts unhydrated below the fold (client:visible) and hydrates once scrolled into view
+  assert.equal(await story.locator("astro-island[ssr]").count(), 1);
+  await carousel.scrollIntoViewIfNeeded();
+  await story.locator("astro-island:not([ssr])").waitFor();
+
   assert.equal(await slides.count(), 8);
   assert.equal(await count.textContent(), "1 / 8");
+  assert.equal(await carousel.locator(".story-carousel__caption").textContent(), "Underground Music Showcase");
   assert.equal(await slides.nth(0).getAttribute("aria-hidden"), "false");
   assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "true");
   assert.equal(await status.textContent(), "");
+
+  // Carousel controls meet accessible touch target minimums (44px buttons, >=24px dots)
+  const [prevBox, dotBox] = await Promise.all([
+    carousel.getByRole("button", { name: "Previous photo" }).boundingBox(),
+    carousel.getByRole("button", { name: "Photo 1 of 8" }).boundingBox(),
+  ]);
+  assert.ok(prevBox.width >= 44 && prevBox.height >= 44, `prev button ${prevBox.width}x${prevBox.height} < 44x44`);
+  assert.ok(dotBox.width >= 24 && dotBox.height >= 24, `dot ${dotBox.width}x${dotBox.height} < 24x24`);
 
   const [carouselBox, checkoutBox] = await Promise.all([
     carousel.boundingBox(),
@@ -919,6 +933,7 @@ test("unavailable RSVP cannot be restored by storage or hydrated interactions", 
     await page.getByRole("button", { name: "Decorative motion" }).click();
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("link", { name: "FAQ" }).first().click();
+    await page.locator(".faq-list astro-island:not([ssr])").first().waitFor();
     await page.getByRole("button", { name: "Can I bring a plus one?" }).click();
     await page.waitForTimeout(750);
     await page.reload();
@@ -1072,10 +1087,21 @@ test("the details section explains flexible attire and ceremony phone etiquette"
     await details.getByRole("heading", { name: "During the ceremony", exact: true }).count(),
     1
   );
-  assert.match(
-    await details.innerText(),
-    /The city can be sixty and sunny or twenty and snowing, often in the same week\. Don’t forget to bring a coat, since it can change unexpectedly!/
+  assert.equal(
+    await details.getByRole("heading", { name: "Shoes for dancing", exact: true }).count(),
+    1
   );
+  assert.equal(await details.getByRole("heading", { name: "March in Denver" }).count(), 0);
+  const albumLink = details.getByRole("link", { name: "Open the shared photo album" });
+  assert.equal(await albumLink.count(), 1);
+  assert.equal(await albumLink.getAttribute("href"), "https://photos.app.goo.gl/6q124ia6ZZjRSUPTA");
+  const [qrFigureBox, qrImgBox] = await Promise.all([
+    details.locator(".qr-photo").boundingBox(),
+    details.locator(".qr-photo img").boundingBox(),
+  ]);
+  const figureCenter = qrFigureBox.x + qrFigureBox.width / 2;
+  const imgCenter = qrImgBox.x + qrImgBox.width / 2;
+  assert.ok(Math.abs(figureCenter - imgCenter) <= 2, `QR image center ${imgCenter} should match figure center ${figureCenter}`);
 });
 
 test("the day lists the confirmed wedding schedule", async (t) => {
@@ -1104,9 +1130,13 @@ test("the day lists the confirmed wedding schedule", async (t) => {
 
 test("the mixed FAQ keeps one answer open without owning the gated deadline item", async (t) => {
   const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
-  await page.goto((await runtime.ready).href);
+  await page.goto((await runtime.ready).href, { waitUntil: "networkidle" });
   const faqList = page.locator(".faq-list");
   assert.ok(await faqList.locator("> astro-island").count() >= 2);
+  // FAQ islands defer hydration until scrolled near the viewport
+  assert.equal(await faqList.locator("astro-island[ssr]").count(), 3);
+  await faqList.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll(".faq-list astro-island[ssr]").length === 0);
 
   const plusOne = page.getByRole("button", { name: "Can I bring a plus one?" });
   const deadline = page.getByRole("button", { name: "When is the RSVP deadline?" });
@@ -1149,6 +1179,7 @@ test("essential RSVP text and controls meet contrast minimums in both modes", as
         ["RSVP privacy", read(".rsvp-form-fallback p", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
         ["Story date", read(".checkout-card time", "color"), read(".checkout-card", "backgroundColor"), 4.5],
         ["Story event", read(".checkout-event", "color"), read(".checkout-card", "backgroundColor"), 4.5],
+        ["Story carousel caption", read(".story-carousel__caption", "color"), read(".story-carousel", "backgroundColor"), 4.5],
         ["Story carousel count", read(".story-carousel__count", "color"), read(".story-carousel", "backgroundColor"), 4.5],
         ["Story carousel button", read(".story-carousel__btn", "color"), read(".story-carousel__btn", "backgroundColor"), 4.5],
         ["Story carousel button border", read(".story-carousel__btn", "borderTopColor"), read(".story-carousel", "backgroundColor"), 3],
@@ -1161,4 +1192,61 @@ test("essential RSVP text and controls meet contrast minimums in both modes", as
       assert.ok(ratio >= minimum, `${choice} ${label} contrast: ${ratio.toFixed(2)} (expected ${minimum})`);
     }
   }
+});
+
+test("mobile reduced-motion keeps the menu button on-screen and manages drawer focus and inert state", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  await page.goto((await runtime.ready).href, { waitUntil: "networkidle" });
+
+  const toggle = page.getByRole("button", { name: "Open menu" });
+  const toggleBox = await toggle.boundingBox();
+  assert.ok(toggleBox && toggleBox.x >= 0 && toggleBox.x + toggleBox.width <= 390, `menu button off-screen: ${JSON.stringify(toggleBox)}`);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
+
+  await toggle.click();
+  const openedState = await page.evaluate(() => ({
+    activeInNav: Boolean(document.activeElement?.closest("#primary-nav")),
+    mainInert: document.querySelector("main")?.inert,
+    footerInert: document.querySelector("footer")?.inert,
+  }));
+  assert.deepEqual(openedState, { activeInNav: true, mainInert: true, footerInert: true });
+
+  await page.keyboard.press("Escape");
+  const closedState = await page.evaluate(() => ({
+    activeIsToggle: document.activeElement?.classList.contains("nav-toggle"),
+    mainInert: document.querySelector("main")?.inert,
+    footerInert: document.querySelector("footer")?.inert,
+  }));
+  assert.deepEqual(closedState, { activeIsToggle: true, mainInert: false, footerInert: false });
+});
+
+test("branded 404 card renders with styles.css and tablet travel grid uses two columns with readable links", async (t) => {
+  const page = await openPage(t, { reducedMotion: "reduce", viewport: { width: 820, height: 900 } });
+  await page.goto((await runtime.ready).href, { waitUntil: "networkidle" });
+
+  const coopLink = page.locator("#travel").getByRole("link", { name: "Colorado Drivers Cooperative" });
+  assert.equal(await coopLink.count(), 1);
+  assert.equal(await coopLink.getAttribute("href"), "https://www.coloradodrivers.coop/");
+
+  const travelCols = await page.locator(".travel-cards").evaluate((el) =>
+    getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length,
+  );
+  assert.equal(travelCols, 2);
+
+  await page.evaluate(() => localStorage.setItem("wedding-mode", "dale"));
+  const response = await page.goto(new URL("/missing-page", await runtime.ready).href);
+  assert.equal(response.status(), 404);
+  const cardStyles = await page.locator(".not-found-card").evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      mode: document.documentElement.dataset.mode,
+      bg: cs.backgroundColor,
+      radius: cs.borderRadius,
+      shadow: cs.boxShadow,
+    };
+  });
+  assert.equal(cardStyles.mode, "dale");
+  assert.notEqual(cardStyles.bg, "rgba(0, 0, 0, 0)");
+  assert.notEqual(cardStyles.radius, "0px");
+  assert.notEqual(cardStyles.shadow, "none");
 });

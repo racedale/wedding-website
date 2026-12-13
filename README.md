@@ -51,15 +51,18 @@ wedding-website/
 │   │   ├── index.astro         # Thin guest-facing page composition
 │   │   └── style-guide.astro   # Thin rendered guide composition
 │   ├── components/             # Typed React UI and interactive islands
-│   ├── data/identity.ts        # Canonical identity and guide data
-│   ├── scripts/guest.ts        # Reveal, calendar, and toast behavior
+│   ├── data/
+│   │   ├── identity.ts         # Canonical identity and guide data
+│   │   └── rsvp-deadline.js    # Shared RSVP cutoff instant (client + Worker)
+│   ├── scripts/
+│   │   ├── guest.ts            # Reveal and calendar behavior
+│   │   └── toast.ts            # Shared toast announcer
 │   └── worker.js               # Canonical redirect and Flagship RSVP gate
 ├── public/
 │   ├── assets/
 │   │   ├── css/
 │   │   │   ├── styles.css      # Site tokens, components, paper gestures, responsive rules
-│   │   │   ├── combined-guide.css # Paper & Petals guide styles
-│   │   │   └── hobbit-guide.css # Archived handmade spring guide styles
+│   │   │   └── combined-guide.css # Paper & Petals guide styles
 │   │   └── img/
 │   │       ├── garden-arch.svg # Hero illustration (Laura mode / print)
 │   │       ├── garden-arch-night.svg # Hero illustration (Dale mode)
@@ -67,6 +70,7 @@ wedding-website/
 │   │       ├── bouquet-night.svg # Our Story illustration (Dale mode)
 │   │       ├── corner-sprig.svg # Decorative botanical corner
 │   │       ├── favicon.svg     # L&D monogram favicon
+│   │       ├── apple-touch-icon.png # 180×180 iOS home-screen icon
 │   │       ├── og-card.svg/.png # Social preview card, 1200×630
 │   │       ├── cameos/         # Cat, dog, Princess Donut & Mongo, and generic F1-style racecar
 │   │       └── pressed/        # Refined motifs
@@ -152,7 +156,7 @@ For the favicon, edit the letters in `public/assets/img/favicon.svg`. For the so
 
 One slot is deliberately left blank rather than invented, because getting it wrong would mislead a guest:
 
-- `[FILL: hotel block]` in the travel section
+- `[FILL: hotel block near DU]` in the travel section
 
 Replace each marker with the real answer.
 
@@ -224,7 +228,7 @@ The registry cards link to UNRWA USA, World Central Kitchen, and station finders
 
 ### 7. Add to calendar
 
-The “Add to calendar” buttons generate an `.ics` file from the body data emitted from the typed Identity source. The event assumes a six-hour reception; adjust `6 * 60 * 60 * 1000` in [`src/scripts/guest.ts`](src/scripts/guest.ts) if you need a different duration.
+The “Add to calendar” buttons generate an `.ics` file from the body data emitted from the typed Identity source. The event assumes a seven-hour celebration (5:00 PM to midnight); adjust `7 * 60 * 60 * 1000` in [`src/scripts/guest.ts`](src/scripts/guest.ts) if you need a different duration.
 
 ---
 

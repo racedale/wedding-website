@@ -13,34 +13,54 @@ export function startWorker({ assetsDirectory = "dist" } = {}) {
           import worker from "../src/worker.js";
           export default {
             async fetch(request, env) {
+              const flag = request.headers.get("test-flag");
+              const expectsFlagError = flag === "missing" || flag === "mismatch" || flag === "throws";
               const now = request.headers.get("test-now");
               const originalNow = Date.now;
+              const originalError = console.error;
+              const flagErrorLogs = [];
               if (now) Date.now = () => Date.parse(now);
+              if (expectsFlagError) {
+                console.error = (...args) => {
+                  if (typeof args[0] === "string" && args[0].startsWith("RSVP flag evaluation ")) {
+                    flagErrorLogs.push(args);
+                    return;
+                  }
+                  originalError(...args);
+                };
+              }
               try {
-                return await worker.fetch(request, {
+                const response = await worker.fetch(request, {
                   ...env,
                   FLAGS: {
                     async getBooleanDetails(key, fallback) {
                       if (key !== "rsvp-enabled" || fallback !== false) throw new Error("Unexpected flag or fallback");
-                      switch (request.headers.get("test-flag")) {
+                      switch (flag) {
                         case "on": return { value: true, reason: "TARGETING_MATCH" };
-                        case "off": return { value: false, reason: "STATIC" };
                         case "disabled": return { value: true, reason: "DISABLED" };
+                        case "missing": return { value: false, reason: "ERROR", errorCode: "FLAG_NOT_FOUND" };
                         case "mismatch": return { value: false, reason: "ERROR", errorCode: "TYPE_MISMATCH" };
                         case "throws": throw new Error("Flagship unavailable");
-                        default: return { value: false, reason: "ERROR", errorCode: "FLAG_NOT_FOUND" };
+                        case "off":
+                        default: return { value: false, reason: "STATIC" };
                       }
                     },
                   },
                 });
+                if (!expectsFlagError) return response;
+                const headers = new Headers(response.headers);
+                headers.set("x-test-flag-error-count", String(flagErrorLogs.length));
+                return new Response(response.body, { status: response.status, headers });
               } finally {
                 Date.now = originalNow;
+                console.error = originalError;
               }
             },
           };
         `,
       },
       { type: "ESModule", path: "src/worker.js" },
+      { type: "ESModule", path: "src/data/rsvp-deadline.js" },
     ],
     assets: {
       directory: assetsDirectory,

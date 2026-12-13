@@ -56,6 +56,9 @@ test("disabled or failed evaluations omit RSVP from the HTML, even at direct ass
     const response = await fetchPage(path, flag);
     assert.equal(response.status, 200, `${path} (${flag})`);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
+    if (flag === "missing" || flag === "mismatch" || flag === "throws") {
+      assert.equal(response.headers.get("x-test-flag-error-count"), "1", `${path} (${flag}) should log evaluation failure`);
+    }
     const html = await response.text();
     assert.match(html, /id="hero-title"/);
     assert.doesNotMatch(html, /href="#rsvp"|id="rsvp"|rsvp-form-frame|When is the RSVP deadline|Kindly reply by/);
@@ -70,6 +73,12 @@ test("the gate does not change canonical redirects, the guide, or 404 handling",
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get("Location"), "https://daleandlaura.wedding/index.html?q=test");
   assert.equal((await fetchPage("/style-guide.html", "off")).status, 200);
+  const guideHtml = await (await fetchPage("/style-guide.html", "off")).text();
+  assert.match(guideHtml, /<meta name="robots" content="noindex">/);
+  const indexHtml = await (await fetchPage("/", "off")).text();
+  assert.match(indexHtml, /<link rel="canonical" href="https:\/\/daleandlaura\.wedding\/">/);
+  assert.match(indexHtml, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.doesNotMatch(indexHtml, /<meta name="description" content="[^"]*\n/);
   assert.equal((await fetchPage("/assets/css/styles.css", "off")).status, 200);
   const missing = await fetchPage("/missing-page", "off");
   assert.equal(missing.status, 404);
@@ -112,13 +121,18 @@ test("the release artifact contains only the public Astro build", () => {
     "_headers",
     "STYLE-GUIDE.md",
     "assets/img/favicon.svg",
+    "assets/img/apple-touch-icon.png",
     "assets/css/styles.css",
     "assets/css/combined-guide.css",
   ]) {
     assert.ok(files.includes(required), `missing ${required}`);
   }
+  assert.equal(files.includes("assets/css/hobbit-guide.css"), false);
   assert.equal(files.some((path) => /^(?:src|test|docs|archive)\//.test(path)), false);
   assert.equal(files.some((path) => /(?:package(?:-lock)?\.json|wrangler\.jsonc|astro\.config|tsconfig|\.assetsignore)$/.test(path)), false);
   assert.equal(files.some((path) => path.endsWith(".test.mjs") || path.endsWith(".tsx") || path.endsWith(".astro")), false);
-  assert.match(readFileSync("dist/_headers", "utf8"), /Content-Security-Policy/);
+  const headersFile = readFileSync("dist/_headers", "utf8");
+  assert.match(headersFile, /Content-Security-Policy/);
+  assert.match(headersFile, /\/_astro\/\*[\s\S]*Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(headersFile, /\/STYLE-GUIDE\.md[\s\S]*X-Robots-Tag: noindex/);
 });

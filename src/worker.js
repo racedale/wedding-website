@@ -1,3 +1,5 @@
+import { rsvpClosedAt } from "./data/rsvp-deadline.js";
+
 /**
  * Cloudflare Worker entry point.
  *
@@ -5,7 +7,6 @@
  * All other requests pass through to Workers static assets.
  */
 const rsvpFlag = "rsvp-enabled";
-const rsvpClosedAt = Date.parse("2027-02-13T07:00:00Z");
 
 /** @param {number} now */
 export function rsvpIsOpenAt(now) {

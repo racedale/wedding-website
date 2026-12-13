@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { identity } from "../data/identity";
+import { showToast } from "../scripts/toast";
 
 const particleColors = ["#F6D98A", "#F5C6D0", "#F3D9B8", "#E9B7C2", "#FBEBC4"];
 
@@ -16,26 +17,10 @@ export default function HeaderControls() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
+  const navToggleRef = useRef<HTMLButtonElement>(null);
+  const returnFocusOnCloseRef = useRef(false);
   const cameoModeChangeRef = useRef<(() => void) | undefined>(undefined);
-  const toastTimerRef = useRef<number | undefined>(undefined);
-  const toastHideTimerRef = useRef<number | undefined>(undefined);
   const canAnimate = ready && !motionOff && !reducedMotion;
-
-  const showToast = (message: string) => {
-    const toast = document.querySelector<HTMLElement>("#toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    window.clearTimeout(toastTimerRef.current);
-    window.clearTimeout(toastHideTimerRef.current);
-    window.requestAnimationFrame(() => toast.classList.add("is-visible"));
-    toastTimerRef.current = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-      toastHideTimerRef.current = window.setTimeout(() => {
-        toast.hidden = true;
-      }, 300);
-    }, 2200);
-  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -50,7 +35,10 @@ export default function HeaderControls() {
     const handleScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
     const closeMenu = () => setMenuOpen(false);
     const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") {
+        returnFocusOnCloseRef.current = true;
+        closeMenu();
+      }
     };
     const handleResize = () => {
       if (window.innerWidth > 900) closeMenu();
@@ -90,13 +78,31 @@ export default function HeaderControls() {
       preference.removeEventListener("change", handlePreference);
       navLinks.forEach((link) => link.removeEventListener("click", closeMenu));
       spy?.disconnect();
-      window.clearTimeout(toastTimerRef.current);
-      window.clearTimeout(toastHideTimerRef.current);
     };
   }, []);
 
   useEffect(() => {
     document.body.classList.toggle("nav-open", menuOpen);
+    const backgroundRegions = Array.from(
+      document.querySelectorAll<HTMLElement>(".skip-link, main, footer"),
+    );
+    backgroundRegions.forEach((region) => {
+      region.inert = menuOpen;
+    });
+
+    if (menuOpen) {
+      const firstNavLink = document.querySelector<HTMLAnchorElement>("#primary-nav a[href]");
+      firstNavLink?.focus();
+    } else if (returnFocusOnCloseRef.current) {
+      returnFocusOnCloseRef.current = false;
+      navToggleRef.current?.focus();
+    }
+
+    return () => {
+      backgroundRegions.forEach((region) => {
+        region.inert = false;
+      });
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -312,16 +318,20 @@ export default function HeaderControls() {
           )}
         </svg>
       </button>
-      <span id="motion-system-note" hidden={!reducedMotion}>
+      <span id="motion-system-note" className="visually-hidden" hidden={!reducedMotion}>
         Off because your device requests reduced motion.
       </span>
       <button
+        ref={navToggleRef}
         className="nav-toggle"
         type="button"
         aria-expanded={menuOpen}
         aria-controls="primary-nav"
         aria-label={menuOpen ? "Close menu" : "Open menu"}
-        onClick={() => setMenuOpen((current) => !current)}
+        onClick={() => {
+          returnFocusOnCloseRef.current = menuOpen;
+          setMenuOpen((current) => !current);
+        }}
       >
         <span /><span /><span />
       </button>

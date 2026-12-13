@@ -5,6 +5,7 @@ import { identity } from "../data/identity";
 type StoryPhoto = {
   src: string;
   alt: string;
+  caption: string;
   width: number;
   height: number;
   fit?: "cover" | "contain";
@@ -14,18 +15,21 @@ export const storyPhotos: readonly StoryPhoto[] = [
   {
     src: "assets/img/story/01-music-festival.webp",
     alt: "Laura and Dale smiling together in the crowd at the Underground Music Showcase",
+    caption: "Underground Music Showcase",
     width: 960,
     height: 1280,
   },
   {
     src: "assets/img/story/02-hockey-game.webp",
     alt: "Laura in a Colorado Avalanche shirt and Dale in a St. Louis Blues jersey smiling at Ball Arena",
+    caption: "Avalanche vs. Blues at Ball Arena",
     width: 960,
     height: 1280,
   },
   {
     src: "assets/img/story/03-holiday-party.webp",
     alt: "Holiday party photo booth strip of Laura and Dale posing in oversized purple sunglasses, a pirate hat, and a light-up sweater",
+    caption: "Holiday party photo booth",
     width: 960,
     height: 1440,
     fit: "contain",
@@ -33,30 +37,35 @@ export const storyPhotos: readonly StoryPhoto[] = [
   {
     src: "assets/img/story/04-zuko-birthday.webp",
     alt: "Laura and Dale kneeling on their porch with their dog Zuko and a yellow birthday cake",
+    caption: "Zuko’s birthday on the porch",
     width: 960,
     height: 1279,
   },
   {
     src: "assets/img/story/05-hot-air-balloon.webp",
     alt: "Laura and Dale holding warm drinks in front of a colorful hot air balloon inflating at sunrise",
+    caption: "Sunrise hot air balloon",
     width: 960,
     height: 1279,
   },
   {
     src: "assets/img/story/06-woodland-outing.webp",
     alt: "Laura in a flower crown and green dress with Dale in an olive cloak and Zuko sticking his tongue out",
+    caption: "LotR camping with Zuko",
     width: 960,
     height: 1280,
   },
   {
     src: "assets/img/story/07-engagement-zuko.webp",
     alt: "Laura and Dale smiling with Zuko and a plush ring toy while showing off their engagement rings",
+    caption: "Showing off the engagement rings",
     width: 960,
     height: 1280,
   },
   {
     src: "assets/img/story/08-new-home.webp",
     alt: "Laura and Dale smiling and holding a We Found The One sign after closing on their new home",
+    caption: "Closing day at our new home",
     width: 960,
     height: 1280,
   },
@@ -157,6 +166,8 @@ export default function StoryCarousel() {
           })}
         </div>
       </div>
+
+      <p className="story-carousel__caption">{storyPhotos[activeIndex].caption}</p>
 
       <div className="story-carousel__controls">
         <button

@@ -1,4 +1,5 @@
 import { identity } from "../data/identity";
+import { showToast } from "./toast";
 
 type WeddingConfig = {
   date: string | undefined;
@@ -39,24 +40,6 @@ if (!reduceMotion.matches && "IntersectionObserver" in window) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
-
-let toastTimer: number | undefined;
-let toastHideTimer: number | undefined;
-const showToast = (message: string) => {
-  const toast = document.querySelector<HTMLElement>("#toast");
-  if (!toast) return;
-  toast.textContent = message;
-  toast.hidden = false;
-  window.clearTimeout(toastTimer);
-  window.clearTimeout(toastHideTimer);
-  window.requestAnimationFrame(() => toast.classList.add("is-visible"));
-  toastTimer = window.setTimeout(() => {
-    toast.classList.remove("is-visible");
-    toastHideTimer = window.setTimeout(() => {
-      toast.hidden = true;
-    }, 300);
-  }, 2200);
-};
 
 const padIcs = (value: number) => String(value).padStart(2, "0");
 const toIcsDate = (date: Date) =>
