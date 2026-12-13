@@ -148,7 +148,7 @@ test("the Dale Section band is a crisp 24px checkerboard that restores cleanly t
   ]) {
     const guest = await openPage(viewport);
     t.after(() => guest.close());
-    const mode = guest.getByRole("combobox", { name: "Site mode" });
+    const mode = guest.getByRole("group", { name: "Site mode" });
     const band = guest.locator(".petal-band");
     const lauraBand = await readBand(guest);
 
@@ -157,7 +157,7 @@ test("the Dale Section band is a crisp 24px checkerboard that restores cleanly t
     assert.equal(await band.textContent(), "");
 
     for (const choice of ["dale", "laura", "dale"]) {
-      await mode.selectOption(choice);
+      await mode.getByRole("button", { name: choice === "dale" ? "Dale mode" : "Laura mode", exact: true }).click();
       const currentBand = await readBand(guest);
       if (choice === "laura") {
         assert.deepEqual(currentBand, lauraBand);

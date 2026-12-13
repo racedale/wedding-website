@@ -34,6 +34,12 @@ async function openCameoPage(t, options, random = 0) {
   return page;
 }
 
+function modeButton(page, mode) {
+  return page
+    .getByRole("group", { name: "Site mode" })
+    .getByRole("button", { name: mode === "dale" ? "Dale mode" : "Laura mode", exact: true });
+}
+
 test("eligible cameo scenes follow the site mode", async (t) => {
   for (const { mode, random, expectedScene } of [
     { mode: "laura", random: 0, expectedScene: "cat" },
@@ -43,7 +49,7 @@ test("eligible cameo scenes follow the site mode", async (t) => {
     { mode: "dale", random: 1 - Number.EPSILON, expectedScene: "racecar" },
   ]) {
     const page = await openCameoPage(t, { reducedMotion: "no-preference" }, random);
-    await page.getByRole("combobox", { name: "Site mode" }).selectOption(mode);
+    await modeButton(page, mode).click();
     await page.clock.runFor(60_000);
 
     await page.locator(`.cameo--${expectedScene} img`).waitFor();
@@ -53,10 +59,9 @@ test("eligible cameo scenes follow the site mode", async (t) => {
 
 test("a pending cameo uses the mode active when its wait ends", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
-  const mode = page.getByRole("combobox", { name: "Site mode" });
-  await mode.selectOption("dale");
+  await modeButton(page, "dale").click();
   await page.clock.runFor(20_000);
-  await mode.selectOption("laura");
+  await modeButton(page, "laura").click();
   await page.clock.runFor(40_000);
 
   await page.locator(".cameo--dog img").waitFor();
@@ -65,12 +70,12 @@ test("a pending cameo uses the mode active when its wait ends", async (t) => {
 
 test("switching to Laura mode cancels an active racecar and keeps animals eligible", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
-  await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+  await modeButton(page, "dale").click();
   await page.clock.runFor(60_000);
   const racecar = page.locator(".cameo--racecar img");
   await racecar.waitFor();
 
-  await page.getByRole("combobox", { name: "Site mode" }).selectOption("laura");
+  await modeButton(page, "laura").click();
   await racecar.waitFor({ state: "detached" });
   await page.clock.runFor(59_999);
   assert.equal(await page.locator(".cameo").count(), 0);
@@ -81,7 +86,7 @@ test("switching to Laura mode cancels an active racecar and keeps animals eligib
 test("an active racecar is cancelled by motion controls and page hiding", async (t) => {
   for (const cancellation of ["motion", "reduced-motion", "visibility"]) {
     const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
-    await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+    await modeButton(page, "dale").click();
     await page.clock.runFor(60_000);
     const racecar = page.locator(".cameo--racecar");
     await racecar.waitFor();
@@ -190,15 +195,14 @@ test("guests can disable decorative motion by keyboard but cannot override reduc
   await page.clock.runFor(30_000);
   await cameo.waitFor();
 
-  await page.getByRole("combobox", { name: "Site mode" }).focus();
+  await modeButton(page, "dale").focus();
   await page.keyboard.press("Tab");
   assert.equal(await motion.evaluate((el) => el === document.activeElement), true);
   await page.keyboard.press("Space");
   assert.equal(await motion.getAttribute("aria-pressed"), "false");
   assert.equal(await cameo.count(), 0);
   assert.equal(await particles.count(), 0);
-  const mode = page.getByRole("combobox", { name: "Site mode" });
-  await mode.selectOption("dale");
+  await modeButton(page, "dale").click();
   assert.equal(await particles.count(), 0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -209,6 +213,7 @@ test("guests can disable decorative motion by keyboard but cannot override reduc
   assert.equal(await cameo.count(), 0);
   assert.equal(await particles.count(), 0);
 
+  await motion.focus();
   await page.keyboard.press("Enter");
   assert.equal(await motion.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator(".snowflake").count(), 14);
@@ -261,13 +266,13 @@ test("cameos are decorative and animate in light desktop and dark mobile viewpor
   ]) {
     const mobile = viewport.width === 320;
     const page = await openCameoPage(t, { viewport, isMobile: mobile, hasTouch: mobile }, random);
-    const modeSelect = page.getByRole("combobox", { name: "Site mode" });
+    const modeOption = modeButton(page, mode);
     if (mobile) {
       const menu = await page.getByRole("button", { name: "Open menu" }).boundingBox();
       assert.ok(menu.x + menu.width <= viewport.width, "the menu button remains fully tappable");
     }
-    await modeSelect.selectOption(mode);
-    await modeSelect.focus();
+    await modeOption.click();
+    await modeOption.focus();
     const mainBox = await page.locator("main").boundingBox();
     await page.clock.runFor(mode === "laura" ? 30_000 : 60_000);
 
@@ -304,7 +309,7 @@ test("cameos are decorative and animate in light desktop and dark mobile viewpor
     assert.ok(middle.decorative);
     for (const stage of stages) assert.equal(stage.scrollWidth, viewport.width);
     assert.deepEqual(await page.locator("main").boundingBox(), mainBox);
-    assert.equal(await modeSelect.evaluate((el) => el === document.activeElement), true);
+    assert.equal(await modeOption.evaluate((el) => el === document.activeElement), true);
     await artwork.evaluate((img) => img.getAnimations()[0].finish());
     await page.locator(".cameo").waitFor({ state: "detached" });
   }
@@ -320,7 +325,7 @@ test("the racecar crosses faster and cleans up without moving desktop or mobile 
       { viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: "no-preference" },
       1 - Number.EPSILON,
     );
-    await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+    await modeButton(page, "dale").click();
     const mainBox = await page.locator("main").boundingBox();
     const initialLayout = await page.evaluate(() => ({
       width: window.innerWidth,
@@ -358,44 +363,54 @@ test("the racecar crosses faster and cleans up without moving desktop or mobile 
   }
 });
 
-test("guests get Laura mode by default and can tab to the control and remember Dale mode", async (t) => {
+test("guests get Laura mode by default and can tab to the toggle and remember Dale mode", async (t) => {
   const page = await openPage(t, { colorScheme: "dark", reducedMotion: "no-preference" });
   await page.goto((await runtime.ready).href, { waitUntil: "domcontentloaded" });
-  const mode = page.getByRole("combobox", { name: "Site mode" });
-  await mode.waitFor();
+  const modeGroup = page.getByRole("group", { name: "Site mode" });
+  const laura = modeButton(page, "laura");
+  const dale = modeButton(page, "dale");
+  await modeGroup.waitFor();
   assert.deepEqual(
-    await mode.locator("option").allTextContents(),
-    ["☀️ Laura mode", "🌙 Dale mode"],
-    "the dropdown visually identifies each mode with an icon",
+    await modeGroup.locator(".mode-toggle__option").evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        icon: button.querySelector(".mode-toggle__icon")?.textContent?.trim(),
+        label: button.querySelector("span:last-child")?.textContent?.trim(),
+      }))),
+    [
+      { icon: "☀️", label: "Laura" },
+      { icon: "🌙", label: "Dale" },
+    ],
+    "the segmented toggle visually identifies each mode with an icon and name",
   );
-  assert.equal(await page.getByRole("option", { name: "Laura mode", exact: true }).count(), 1);
-  assert.equal(await page.getByRole("option", { name: "Dale mode", exact: true }).count(), 1);
-  assert.equal(await mode.inputValue(), "laura");
-  assert.equal(
-    await mode.evaluate((control) => control.selectedOptions[0]?.textContent?.trim()),
-    "☀️ Laura mode",
-  );
+  assert.equal(await laura.getAttribute("aria-pressed"), "true");
+  assert.equal(await dale.getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator(".petal").count(), 14);
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "FAQ" }).focus();
   await page.keyboard.press("Tab");
-  assert.equal(await mode.evaluate((control) => control === control.ownerDocument.activeElement), true);
+  assert.equal(await laura.evaluate((control) => control === control.ownerDocument.activeElement), true);
+  await page.keyboard.press("Tab");
+  assert.equal(await dale.evaluate((control) => control === control.ownerDocument.activeElement), true);
 
-  await mode.selectOption({ value: "dale" });
-  assert.equal(
-    await mode.evaluate((control) => control.selectedOptions[0]?.textContent?.trim()),
-    "🌙 Dale mode",
-  );
+  await page.keyboard.press("Enter");
+  assert.equal(await laura.getAttribute("aria-pressed"), "false");
+  assert.equal(await dale.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator(".petal").count(), 0);
   assert.equal(await page.locator(".snowflake").count(), 14);
+
+  // Clicking the already-active option keeps Dale mode selected
+  await dale.click();
+  assert.equal(await dale.getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator(".snowflake").count(), 14);
+
   await page.reload({ waitUntil: "domcontentloaded" });
-  assert.equal(await mode.inputValue(), "dale");
+  assert.equal(await laura.getAttribute("aria-pressed"), "false");
+  assert.equal(await dale.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator(".snowflake").count(), 14);
 });
 
 test("Dale mode swaps script roles and UI pinks without changing script metrics or Laura", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);
-  const mode = page.getByRole("combobox", { name: "Site mode" });
   const readTheme = () => page.evaluate(() => {
     const accentRoles = [".brand-amp", ".names .amp", ".hand", ".signature", ".footer-mono span"];
     const rootStyle = getComputedStyle(document.documentElement);
@@ -443,7 +458,7 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
     errorInk: "#A23F4A",
   });
 
-  await mode.selectOption("dale");
+  await modeButton(page, "dale").click();
   const daleTheme = await readTheme();
   assert.ok(daleTheme.accentRoles.every(({ fontFamily, fontWeight }) =>
     fontFamily.includes("UnifrakturCook") && fontWeight === "700"));
@@ -489,7 +504,7 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
     assert.ok((high + 0.05) / (low + 0.05) >= 4.5, `Dale day eyebrow contrast on ${ground}`);
   }
 
-  await mode.selectOption("laura");
+  await modeButton(page, "laura").click();
   assert.deepEqual(await readTheme(), lauraTheme);
 });
 
@@ -514,7 +529,6 @@ test("nighttime bouquet SVG meets the static moonlit botanical asset contract", 
 test("Dale mode swaps framed arch illustrations to nighttime versions without shifting layout or breaking Laura, no-JS, or print", async (t) => {
   const page = await openPage(t, { reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href, { waitUntil: "load" });
-  const mode = page.getByRole("combobox", { name: "Site mode" });
   const frames = [
     {
       container: ".hero-art",
@@ -559,7 +573,7 @@ test("Dale mode swaps framed arch illustrations to nighttime versions without sh
   }
 
   for (const choice of ["dale", "laura", "dale"]) {
-    await mode.selectOption(choice);
+    await modeButton(page, choice).click();
     for (const spec of frames) {
       const state = await readFrameState(spec.frame);
       const baseline = baselines.get(spec.frame);
@@ -588,7 +602,9 @@ test("Dale mode swaps framed arch illustrations to nighttime versions without sh
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
   });
   await page.reload({ waitUntil: "load" });
-  await page.waitForFunction(() => document.querySelector(".mode-select")?.value === "dale");
+  await page.waitForFunction(
+    () => document.querySelector('.mode-toggle__option[aria-label="Dale mode"]')?.getAttribute("aria-pressed") === "true",
+  );
   const observedModes = await page.evaluate(() => window.__observedModes);
   assert.ok(!observedModes.includes("laura"), `persisted Dale reload transiently flashed Laura mode: ${observedModes}`);
   for (const spec of frames) {
@@ -641,21 +657,21 @@ test("mobile guests can change mode when storage is blocked and reduced motion r
     });
   });
   await page.goto((await runtime.ready).href);
-  const mode = page.getByRole("combobox", { name: "Site mode" });
   const particles = page.locator(".petal, .snowflake");
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("link", { name: "Our Story" }).first().waitFor();
   for (const choice of ["dale", "laura", "dale"]) {
-    await mode.selectOption(choice);
+    await modeButton(page, choice).click();
     assert.equal(await particles.count(), 14);
   }
   assert.match(await page.getByRole("status").innerText(), /couldn't save your choice/);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForFunction(() => !document.querySelector(".petal, .snowflake"));
-  await mode.selectOption("laura");
+  await modeButton(page, "laura").click();
   assert.equal(await particles.count(), 0);
   await page.reload();
-  assert.equal(await mode.inputValue(), "laura");
+  assert.equal(await modeButton(page, "laura").getAttribute("aria-pressed"), "true");
+  assert.equal(await modeButton(page, "dale").getAttribute("aria-pressed"), "false");
   assert.equal(await particles.count(), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await particles.first().waitFor();
@@ -666,7 +682,7 @@ test("direct links in the off state stay RSVP-free and readable without JavaScri
   const page = await openPage(t, { javaScriptEnabled: false, colorScheme: "dark" });
   await page.goto(new URL("/index.html#rsvp", await runtime.ready).href);
   assert.equal(await page.locator("#rsvp, a[href='#rsvp']").count(), 0);
-  assert.equal(await page.getByRole("combobox", { name: "Site mode" }).count(), 0);
+  assert.equal(await page.getByRole("group", { name: "Site mode" }).count(), 0);
   assert.equal(await page.getByRole("button", { name: "Decorative motion" }).count(), 0);
   assert.equal(await page.locator("#story [data-reveal]").first().evaluate((el) => getComputedStyle(el).opacity), "1");
   assert.equal(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(251, 247, 239)");
@@ -844,7 +860,7 @@ test("unavailable RSVP cannot be restored by storage or hydrated interactions", 
       }));
     });
     await page.goto(new URL("/index.html#rsvp", await runtime.ready).href);
-    await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+    await modeButton(page, "dale").click();
     await page.getByRole("button", { name: "Decorative motion" }).click();
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("link", { name: "FAQ" }).first().click();
@@ -892,7 +908,7 @@ test("the torn top of each deckled card joins both side borders", async (t) => {
     [null, -1, "/style-guide.html", [".paper-card.deckle"]],
   ]) {
     await page.goto(new URL(path, await runtime.ready).href);
-    if (mode) await page.getByRole("combobox", { name: "Site mode" }).selectOption(mode);
+    if (mode) await modeButton(page, mode).click();
     for (const selector of selectors) {
       const box = await page.locator(selector).first().evaluate((el) => {
         el.scrollIntoView({ block: "center", behavior: "instant" });
@@ -943,7 +959,7 @@ test("the torn top of each deckled card joins both side borders", async (t) => {
 test("with RSVP enabled a guest can use the embedded Google Form or open it directly", async (t) => {
   const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);
-  await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
+  await modeButton(page, "dale").click();
   await page.getByRole("link", { name: "Kindly RSVP" }).click();
   const frame = page.getByTitle("Laura & Dale wedding RSVP");
   const fallback = page.getByRole("link", { name: "Open the form in a new tab" });
@@ -1050,20 +1066,30 @@ test("the mixed FAQ keeps one answer open without owning the gated deadline item
 test("essential RSVP text and controls meet contrast minimums in both modes", async (t) => {
   const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);
-  const mode = page.getByRole("combobox", { name: "Site mode" });
   const luminance = (rgb) => rgb.match(/\d+/g).slice(0, 3).map((value) => {
     const channel = Number(value) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   }).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
 
   for (const choice of ["laura", "dale"]) {
-    await mode.selectOption(choice);
+    await modeButton(page, choice).click();
     const samples = await page.evaluate(() => {
       const read = (selector, property) => getComputedStyle(document.querySelector(selector))[property];
       return [
         ["FAQ body", read(".faq-intro .lede", "color"), read(".faq", "backgroundColor"), 4.5],
         ["FAQ link", read(".faq-intro a", "color"), read(".faq", "backgroundColor"), 4.5],
-        ["mode selector", read(".mode-select", "color"), read(".mode-select", "backgroundColor"), 4.5],
+        [
+          "active mode toggle option",
+          read('.mode-toggle__option[aria-pressed="true"]', "color"),
+          read('.mode-toggle__option[aria-pressed="true"]', "backgroundColor"),
+          4.5,
+        ],
+        [
+          "inactive mode toggle option",
+          read('.mode-toggle__option[aria-pressed="false"]', "color"),
+          read(".mode-toggle", "backgroundColor"),
+          4.5,
+        ],
         ["RSVP button", read(".rsvp-form-fallback .btn", "color"), read(".rsvp-form-fallback .btn", "backgroundColor"), 4.5],
         ["RSVP privacy", read(".rsvp-form-fallback p", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
         ["Story date", read(".checkout-card time", "color"), read(".checkout-card", "backgroundColor"), 4.5],

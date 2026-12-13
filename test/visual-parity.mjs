@@ -49,8 +49,8 @@ async function capture(runtime, visualCase) {
   if (visualCase.javaScript !== false) {
     if (visualCase.path === "/") {
       const modeControl = visualCase.print
-        ? page.locator(".mode-select")
-        : page.getByRole("combobox", { name: "Site mode" });
+        ? page.locator(".mode-toggle")
+        : page.getByRole("group", { name: "Site mode" });
       await modeControl.waitFor({ state: visualCase.print ? "attached" : "visible" });
     }
     else await page.locator(".color").first().waitFor();

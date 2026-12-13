@@ -1,4 +1,3 @@
-import type { ChangeEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { identity } from "../data/identity";
 
@@ -229,8 +228,8 @@ export default function HeaderControls() {
     };
   }, [canAnimate]);
 
-  const changeMode = (event: ChangeEvent<HTMLSelectElement>) => {
-    const next = event.target.value === "dale" ? "dale" : "laura";
+  const selectMode = (next: "laura" | "dale") => {
+    if (next === mode) return;
     setMode(next);
     document.documentElement.dataset.mode = next;
     cameoModeChangeRef.current?.();
@@ -250,14 +249,28 @@ export default function HeaderControls() {
 
   return (
     <div className="header-actions" ref={controlsRef}>
-      <select className="mode-select" aria-label="Site mode" value={mode} onChange={changeMode} hidden={!ready}>
-        <option value="laura" aria-label={`${identity.firstNames[0]} mode`}>
-          ☀️ {identity.firstNames[0]} mode
-        </option>
-        <option value="dale" aria-label={`${identity.firstNames[1]} mode`}>
-          🌙 {identity.firstNames[1]} mode
-        </option>
-      </select>
+      <div className="mode-toggle" role="group" aria-label="Site mode" data-mode={mode} hidden={!ready}>
+        <button
+          className="mode-toggle__option"
+          type="button"
+          aria-label={`${identity.firstNames[0]} mode`}
+          aria-pressed={mode === "laura"}
+          onClick={() => selectMode("laura")}
+        >
+          <span className="mode-toggle__icon" aria-hidden="true">☀️</span>
+          <span>{identity.firstNames[0]}</span>
+        </button>
+        <button
+          className="mode-toggle__option"
+          type="button"
+          aria-label={`${identity.firstNames[1]} mode`}
+          aria-pressed={mode === "dale"}
+          onClick={() => selectMode("dale")}
+        >
+          <span className="mode-toggle__icon" aria-hidden="true">🌙</span>
+          <span>{identity.firstNames[1]}</span>
+        </button>
+      </div>
       <button
         className="motion-toggle"
         type="button"

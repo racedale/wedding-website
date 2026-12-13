@@ -88,7 +88,7 @@ Laura mode uses the original clean guide palette and Pinyon Script accents. Dale
 | Wine | `#43212B` | Tinted UI surfaces |
 | Pale fern | `#A9CFC0` | Primary controls with dark labels |
 
-The guest-facing header labels the choices **Laura mode** and **Dale mode**. Laura mode is the default; an explicit choice is saved in the guest's browser. Dale mode swaps the framed hero arch (`garden-arch-night.svg`) and story bouquet (`bouquet-night.svg`, tied with a crimson silk ribbon) to moonlit nighttime illustrations while keeping the remaining botanical accents (`corner-sprig.svg`, `pressed/*`), dress-code colour suggestions, and spring botanical flower colours (cooled for moonlight in the nighttime illustrations). Dale's red palette replaces UI pink roles only; semantic error colours stay distinct.
+The guest-facing header provides a segmented toggle between **Laura mode** (`☀️ Laura`) and **Dale mode** (`🌙 Dale`). Laura mode is the default; an explicit choice is saved in the guest's browser. Dale mode swaps the framed hero arch (`garden-arch-night.svg`) and story bouquet (`bouquet-night.svg`, tied with a crimson silk ribbon) to moonlit nighttime illustrations while keeping the remaining botanical accents (`corner-sprig.svg`, `pressed/*`), dress-code colour suggestions, and spring botanical flower colours (cooled for moonlight in the nighttime illustrations). Dale's red palette replaces UI pink roles only; semantic error colours stay distinct.
 
 ---
 
