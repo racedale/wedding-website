@@ -154,7 +154,6 @@ Two slots are deliberately left blank rather than invented, because getting them
 
 - `[FILL: hotel block]` in the travel section
 - `[FILL: kids policy]` in the FAQ
-- `[FILL: QR code linking to the shared photo album]` in the Details section, beside a placeholder graphic
 
 Replace each marker with the real answer.
 
