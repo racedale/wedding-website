@@ -713,8 +713,10 @@ test("the story leads with the bouquet and presents the chocolate-and-snow histo
     await story.locator(".checkout-card time").allTextContents(),
     [
       "April 20, 2024",
+      "April 26, 2025",
       "August 31, 2026",
       "September 16, 2026",
+      "December 1, 2026",
       "March 13, 2027",
     ],
   );
@@ -722,8 +724,10 @@ test("the story leads with the bouquet and presents the chocolate-and-snow histo
     await story.locator(".checkout-card .checkout-event").allTextContents(),
     [
       "Hallmark movie magic-style first date",
+      "Moved in together",
       "Dale proposed in a cozy pub in Dublin",
       "Laura proposed back, with Zuko supervising",
+      "Closed on our new home",
       "Time to celebrate!",
     ],
   );

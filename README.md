@@ -157,9 +157,9 @@ Two slots are deliberately left blank rather than invented, because getting them
 - `[FILL: kids policy]` in the FAQ
 - `[FILL: QR code linking to the shared photo album]` in the Details section, beside a placeholder graphic
 
-Replace each marker with the real answer. The registry's charity card also carries `[FILL: two charities]`.
+Replace each marker with the real answer.
 
-Drive and transit times and Registry descriptions are invented placeholder copy — true-shaped but not yet true. Replace them before the site is shared.
+Drive and transit times are invented placeholder copy — true-shaped but not yet true. Replace them before the site is shared.
 
 ### 3. Colours and type
 
@@ -219,13 +219,7 @@ When RSVP is visible, it still runs in **demo mode**: it validates, shows a succ
 
 ### 6. Registry links
 
-The registry cards currently show a “Registry opening soon” pill instead of a link. When your registry is ready, replace the pill with a button:
-
-```html
-<a class="btn btn--small" href="https://your-registry.example" target="_blank" rel="noopener">
-  View registry
-</a>
-```
+The registry cards link to UNRWA USA, World Central Kitchen, and station finders for PBS and NPR. Update their copy or destinations directly in `src/components/GuestPage.astro` if the couple's giving preferences change.
 
 ### 7. Add to calendar
 

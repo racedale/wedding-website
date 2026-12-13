@@ -984,8 +984,6 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   grid-template-columns: repeat(3, 1fr);
   gap: 1.3rem;
 }
-/* Two registry cards on the guest-facing site; the specimen keeps three. */
-.registry-grid--two { grid-template-columns: repeat(2, 1fr); }
 .registry-card {
   display: flex;
   flex-direction: column;
@@ -1010,6 +1008,14 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
 .registry-icon .icon { width: 27px; height: 27px; }
 .registry-card h3 { font-size: 1.45rem; margin-bottom: .45rem; }
 .registry-card p { font-size: .88rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.registry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: auto;
+}
+.registry-card > .btn { margin-top: auto; }
 .pill {
   margin-top: auto;
   display: inline-block;
