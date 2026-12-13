@@ -164,8 +164,8 @@ export default function HeaderControls() {
       cameoTimer = undefined;
       if (document.hidden || !canAnimate) return;
       const scenes = root.dataset.mode === "dale"
-        ? ["cat", "dog", "racecar"] as const
-        : ["cat", "dog"] as const;
+        ? ["cat", "dog", "donut-mongo", "racecar"] as const
+        : ["cat", "dog", "donut-mongo"] as const;
       const scene = scenes[Math.floor(Math.random() * scenes.length)];
       const layer = document.createElement("div");
       layer.className = `cameo cameo--${scene}`;
@@ -194,13 +194,19 @@ export default function HeaderControls() {
               { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1, offset: 0.78 },
               { transform: "translate3d(45%, 110%, 0) scale(.86)", opacity: 0, offset: 1 },
             ]
-          : [
-              { transform: "translateX(-110%)" },
-              { transform: "translateX(calc(100vw + 10%))" },
-            ];
+          : scene === "donut-mongo"
+            ? [
+                { transform: "translateX(calc(100vw + 10%))" },
+                { transform: "translateX(-110%)" },
+              ]
+            : [
+                { transform: "translateX(-110%)" },
+                { transform: "translateX(calc(100vw + 10%))" },
+              ];
+        const duration = scene === "racecar" ? 2800 : scene === "donut-mongo" ? 6400 : 7200;
         cameo.animation = artwork.animate(
           keyframes,
-          { duration: scene === "racecar" ? 2800 : 7200, fill: "both" },
+          { duration, fill: "both" },
         );
         cameo.animation.onfinish = finish;
         cameo.animation.oncancel = finish;

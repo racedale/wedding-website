@@ -596,6 +596,11 @@ body.nav-open .nav-toggle span:nth-child(3) { top: 21.5px; transform: translateX
   width: clamp(9rem, 22vw, 14rem);
   transform-origin: right bottom;
 }
+.cameo--donut-mongo img {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: clamp(7.5rem, 18vw, 12rem);
+  image-rendering: pixelated;
+}
 .cameo--racecar img {
   bottom: max(1rem, env(safe-area-inset-bottom));
   width: clamp(10rem, 30vw, 18rem);

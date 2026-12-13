@@ -15,12 +15,12 @@ Built with Astro, TypeScript, and focused React islands. Astro emits complete st
 - **Our story** with a four-milestone library checkout-card timeline
 - **The day** schedule — ceremony, cocktails, dinner, dancing, all in named rooms
 - **Venue & travel** with an address card, maps, parking and arrival directions, flights, transit, March weather, and high-altitude guidance
-- **Dress code** guidance, plus a QR placeholder for the shared photo album
+- **Dress code** guidance, plus a QR code for the shared photo album
 - **Registry**, **FAQ accordion**, and a full **RSVP form**
 - **Add to calendar** generates a downloadable `.ics` file
 - Deckled cards, a woven linen panel, a mode-specific Section band, and gilt rules
 - Mobile navigation, scroll reveals, scroll-spy nav, and two site modes: Laura mode with drifting petals, a pressed-petal Section band, and daytime garden-arch and bouquet illustrations; Dale mode with falling snowflakes, UnifrakturCook accents, a black-and-white checkerboard Section band, and moonlit nighttime garden-arch and bouquet illustrations
-- Occasional cat and dog cameos, plus an open-wheel racecar cameo in Dale mode only, with a keyboard-accessible **Motion** switch
+- Occasional cat, dog, and Princess Donut riding Mongo cameos, plus an open-wheel racecar cameo in Dale mode only, with a keyboard-accessible **Motion** switch
 - Accessible form validation, focus management, reduced-motion support
 - Hand-coded SVG artwork (no stock photography, no generated images)
 
@@ -68,7 +68,7 @@ wedding-website/
 │   │       ├── corner-sprig.svg # Decorative botanical corner
 │   │       ├── favicon.svg     # L&D monogram favicon
 │   │       ├── og-card.svg/.png # Social preview card, 1200×630
-│   │       ├── cameos/         # Cat, dog, and generic F1-style racecar
+│   │       ├── cameos/         # Cat, dog, Princess Donut & Mongo, and generic F1-style racecar
 │   │       └── pressed/        # Refined motifs
 │   ├── STYLE-GUIDE.md          # "Paper & petals" written system
 │   ├── 404.html                # Branded static 404
@@ -150,10 +150,9 @@ For the favicon, edit the letters in `public/assets/img/favicon.svg`. For the so
 
 ### 2. Copy still to be supplied
 
-Two slots are deliberately left blank rather than invented, because getting them wrong would mislead a guest:
+One slot is deliberately left blank rather than invented, because getting it wrong would mislead a guest:
 
 - `[FILL: hotel block]` in the travel section
-- `[FILL: kids policy]` in the FAQ
 
 Replace each marker with the real answer.
 
@@ -184,7 +183,7 @@ The **Site mode** segmented toggle is available in the header on desktop and mob
 
 The header's icon-only motion switch turns off cameos, falling petals or snowflakes, entrance reveals, and the rotating seal until the page is reloaded or the guest turns motion on again. It keeps an accessible label and pressed state, and a system reduced-motion preference always wins and takes effect immediately.
 
-The orange-and-white cat, blue merle dog, and generic F1-style racecar are the intentional exception to botanical-only ornament, not section motifs. The cat and dog remain eligible in both modes; the racecar is eligible only in Dale mode. The site picks an eligible scene at random after 30–60 seconds. Once the artwork loads, the cat pops up in the bottom-right corner, the dog makes a 7.2-second crossing, or the racecar makes a faster 4.2-second crossing. Switching to Laura mode cancels an active racecar. If the image fails to load or the cameo ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
+The orange-and-white cat, blue merle dog, animated Princess Donut riding Mongo pixel-art sprite, and generic F1-style racecar are the intentional exception to botanical-only ornament, not section motifs. The cat, dog, and Princess Donut & Mongo remain eligible in both modes; the racecar is eligible only in Dale mode. The site picks an eligible scene at random after 30–60 seconds. Once the artwork loads, the cat pops up in the bottom-right corner, the dog makes a 7.2-second left-to-right crossing, Princess Donut riding Mongo makes a 6.4-second right-to-left sprint, or the racecar makes a faster 2.8-second crossing. Switching to Laura mode cancels an active racecar. If the image fails to load or the cameo ends or is cancelled, the next scene gets a fresh 30–60 second wait. Hiding the page discards any pending or active cameo; the wait starts again when the guest returns.
 
 To add another scene, put its SVG in [`public/assets/img/cameos/`](public/assets/img/cameos/) and add its basename to the scene selection in [`HeaderControls.tsx`](src/components/HeaderControls.tsx). All scenes share one scheduler.
 
@@ -277,7 +276,7 @@ After deployment, verify the apex page and public design guide, the permanent `w
 
 ## Browser support
 
-Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). The layout uses CSS Grid, `clamp()`, and `IntersectionObserver`. When JavaScript is unavailable, the page stays readable in Laura mode. The mode and motion controls, countdown, and RSVP demo interaction require JavaScript.
+Modern evergreen browsers: Chrome, Edge, Firefox, and Safari (including iOS). The layout uses CSS Grid, `clamp()`, and `IntersectionObserver`. When JavaScript is unavailable, the page stays readable in Laura mode. The mode and motion controls, countdown, and RSVP interaction require JavaScript.
 
 ## Credits
 

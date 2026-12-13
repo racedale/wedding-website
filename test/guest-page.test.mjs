@@ -43,9 +43,11 @@ function modeButton(page, mode) {
 test("eligible cameo scenes follow the site mode", async (t) => {
   for (const { mode, random, expectedScene } of [
     { mode: "laura", random: 0, expectedScene: "cat" },
-    { mode: "laura", random: 1 - Number.EPSILON, expectedScene: "dog" },
+    { mode: "laura", random: 0.5, expectedScene: "dog" },
+    { mode: "laura", random: 1 - Number.EPSILON, expectedScene: "donut-mongo" },
     { mode: "dale", random: 0, expectedScene: "cat" },
-    { mode: "dale", random: 0.5, expectedScene: "dog" },
+    { mode: "dale", random: 0.3, expectedScene: "dog" },
+    { mode: "dale", random: 0.6, expectedScene: "donut-mongo" },
     { mode: "dale", random: 1 - Number.EPSILON, expectedScene: "racecar" },
   ]) {
     const page = await openCameoPage(t, { reducedMotion: "no-preference" }, random);
@@ -57,6 +59,59 @@ test("eligible cameo scenes follow the site mode", async (t) => {
   }
 });
 
+test("donut-mongo cameo sprints right-to-left and persists across mode switches", async (t) => {
+  const viewport = { width: 1280, height: 800 };
+  const page = await openCameoPage(t, { viewport, reducedMotion: "no-preference" }, 1 - Number.EPSILON);
+  await page.clock.runFor(60_000);
+  const cameo = page.locator(".cameo--donut-mongo img");
+  await cameo.waitFor();
+
+  const details = await cameo.evaluate(async (img) => {
+    const animation = img.getAnimations()[0];
+    animation.pause();
+    await img.decode();
+    const duration = animation.effect.getComputedTiming().duration;
+    const sample = (time) => {
+      animation.currentTime = time;
+      const { left, right, top, bottom } = img.getBoundingClientRect();
+      const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+      return {
+        left,
+        right,
+        top,
+        bottom,
+        scrollWidth: document.documentElement.scrollWidth,
+        hitThrough: !!hit && !hit.closest(".cameo"),
+      };
+    };
+    return {
+      complete: img.complete,
+      naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight,
+      duration,
+      start: sample(0),
+      middle: sample(duration / 2),
+      end: sample(duration - 1),
+    };
+  });
+  assert.equal(details.complete, true);
+  assert.ok(details.naturalWidth > 0 && details.naturalHeight > 0);
+  assert.equal(details.duration, 6400);
+  assert.ok(details.start.left >= viewport.width, "starts fully offscreen to the right");
+  assert.ok(details.middle.left > 0 && details.middle.right < viewport.width, "crosses visibly through viewport");
+  assert.ok(details.middle.top > 0 && details.middle.bottom < viewport.height);
+  assert.equal(details.middle.hitThrough, true);
+  assert.ok(details.end.right <= 0, "exits fully offscreen to the left");
+  assert.equal(details.start.scrollWidth, viewport.width);
+  assert.equal(details.middle.scrollWidth, viewport.width);
+  assert.equal(details.end.scrollWidth, viewport.width);
+
+  await modeButton(page, "dale").click();
+  assert.equal(await cameo.count(), 1);
+  await modeButton(page, "laura").click();
+  assert.equal(await cameo.count(), 1);
+});
+
 test("a pending cameo uses the mode active when its wait ends", async (t) => {
   const page = await openCameoPage(t, { reducedMotion: "no-preference" }, 1 - Number.EPSILON);
   await modeButton(page, "dale").click();
@@ -64,7 +119,7 @@ test("a pending cameo uses the mode active when its wait ends", async (t) => {
   await modeButton(page, "laura").click();
   await page.clock.runFor(40_000);
 
-  await page.locator(".cameo--dog img").waitFor();
+  await page.locator(".cameo--donut-mongo img").waitFor();
   assert.equal(await page.locator(".cameo--racecar").count(), 0);
 });
 
@@ -80,7 +135,7 @@ test("switching to Laura mode cancels an active racecar and keeps animals eligib
   await page.clock.runFor(59_999);
   assert.equal(await page.locator(".cameo").count(), 0);
   await page.clock.runFor(1);
-  await page.locator(".cameo--dog img").waitFor();
+  await page.locator(".cameo--donut-mongo img").waitFor();
 });
 
 test("an active racecar is cancelled by motion controls and page hiding", async (t) => {
@@ -126,7 +181,7 @@ test("cameos wait 30 to 60 seconds and a second scene cannot start before the fi
   await page.clock.runFor(59_999);
   assert.equal(await artwork.count(), 0);
   await page.clock.runFor(1);
-  assert.match(await artwork.getAttribute("src"), /\/dog\.svg$/);
+  assert.match(await artwork.getAttribute("src"), /\/donut-mongo\.svg$/);
 });
 
 test("a cancelled cameo is removed and the next scene gets a fresh delay", async (t) => {
@@ -262,7 +317,7 @@ test("returning to a visible tab starts a fresh delay whether a cameo was pendin
 test("cameos are decorative and animate in light desktop and dark mobile viewports without interfering with the page", async (t) => {
   for (const { viewport, mode, scene, random } of [
     { viewport: { width: 1280, height: 800 }, mode: "laura", scene: "cat", random: 0 },
-    { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 0.5 },
+    { viewport: { width: 320, height: 640 }, mode: "dale", scene: "dog", random: 0.3 },
   ]) {
     const mobile = viewport.width === 320;
     const page = await openCameoPage(t, { viewport, isMobile: mobile, hasTouch: mobile }, random);
@@ -697,7 +752,7 @@ test("the travel section includes confirmed venue directions and visitor guidanc
   assert.match(await travel.locator(".venue-facts").innerText(), /Community Commons Parking Lot/);
   assert.match(await travel.locator(".venue-facts").innerText(), /walk southeast \(out the back\)/);
   assert.match(await travel.locator(".venue-facts").innerText(), /main entrance is on the west side/);
-  assert.match(await travel.getByRole("article").filter({ has: page.getByRole("heading", { name: "Flying in" }) }).innerText(), /A-Line train to Union Station/);
+  assert.match(await travel.getByRole("article").filter({ has: page.getByRole("heading", { name: "Flying in" }) }).innerText(), /A-Line light rail to Union Station/);
 
   const cards = travel.locator(".travel-card");
   assert.equal(await cards.nth(3).getByRole("heading").innerText(), "March weather");

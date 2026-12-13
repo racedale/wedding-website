@@ -249,7 +249,7 @@ Section motifs are hand-authored SVG in `assets/img/pressed/`. Redrawn for this 
 - Ornament is decorative: `aria-hidden` or empty `alt`, and behind content.
 - The bookplate is an optional stamp, used at most once.
 
-The [orange-and-white cat](assets/img/cameos/cat.svg), [blue merle dog](assets/img/cameos/dog.svg), and generic [F1-style racecar](assets/img/cameos/racecar.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. The racecar is [F1 Team Icon - Blank.svg](https://commons.wikimedia.org/wiki/File:F1_Team_Icon_-_Blank.svg) by AJCham2097, used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep the racecar eligible in Dale mode only. Use dark ink and a light outer edge so the silhouettes read against the paper.
+The [orange-and-white cat](assets/img/cameos/cat.svg), [blue merle dog](assets/img/cameos/dog.svg), animated [Princess Donut riding Mongo](assets/img/cameos/donut-mongo.svg) pixel-art sprite, and generic [F1-style racecar](assets/img/cameos/racecar.svg) are the intentional exception to botanical-only ornament. They are fleeting cameos, not section motifs or mascots. The racecar is [F1 Team Icon - Blank.svg](https://commons.wikimedia.org/wiki/File:F1_Team_Icon_-_Blank.svg) by AJCham2097, used unchanged under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep the racecar eligible in Dale mode only. Use dark ink and a light outer edge so the silhouettes read against the paper.
 
 ### Bookplate
 
@@ -319,8 +319,8 @@ The clean guide's timings, with one addition for the guest-facing cameos.
 | Button hover | 300ms · 2px lift · soft shadow |
 | Card hover | 350ms · 3–4px lift |
 | Laura mode petals / Dale mode snowflakes | 15–29s fall · 14 max · 45px drift |
-| Cat or dog cameo | 7.2s corner pop-up or crossing · both modes · one at a time · random 30–60s wait before the first and after each cameo |
-| Racecar cameo | 4.2s crossing · Dale mode only · shares the animal scheduler and one-at-a-time limit |
+| Cat, dog, or Princess Donut &amp; Mongo cameo | 7.2s cat or dog · 6.4s right-to-left Princess Donut &amp; Mongo sprint · both modes · one at a time · random 30–60s wait before the first and after each cameo |
+| Racecar cameo | 2.8s crossing · Dale mode only · shares the animal scheduler and one-at-a-time limit |
 | Toast | 300ms fade · visible 2.2s |
 | Accordion | 400ms grid-row expand |
 | Petal drift | ±40px horizontal, 280° rotation |

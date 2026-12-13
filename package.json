@@ -1,6 +1,7 @@
 {
   "name": "wedding-website",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
