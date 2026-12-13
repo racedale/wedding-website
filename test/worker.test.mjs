@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { after, test } from "node:test";
 import { startWorker } from "./worker-runtime.mjs";
+import { rsvpIsOpenAt } from "../src/worker.js";
 
 const runtime = startWorker();
 after(() => runtime.dispose());
@@ -17,10 +18,31 @@ test("the enabled flag serves every RSVP entry point without caching the page", 
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal(response.headers.get("ETag"), null);
   assert.match(response.headers.get("Content-Security-Policy"), /default-src 'self'/);
+  assert.match(response.headers.get("Content-Security-Policy"), /frame-src https:\/\/docs\.google\.com/);
   const html = await response.text();
-  assert.match(html, /<form[^>]*id="rsvp-form"/);
+  assert.match(html, /<iframe[^>]*class="rsvp-form-frame"/);
+  assert.match(html, /docs\.google\.com\/forms\/d\/e\/[^"]+embedded=true/);
+  assert.match(html, /Open the form in a new tab/);
+  assert.doesNotMatch(html, /data-rsvp-closed/);
   assert.equal(html.match(/href="#rsvp"/g)?.length, 3);
-  assert.match(html, /data-rsvp-only[^>]*>[\s\S]*<astro-island/);
+  assert.match(html, /data-rsvp-only[^>]*>[\s\S]*rsvp-form-frame/);
+});
+
+test("the RSVP closes at the first instant after Mountain deadline day", () => {
+  assert.equal(rsvpIsOpenAt(Date.parse("2027-02-13T06:59:59.999Z")), true);
+  assert.equal(rsvpIsOpenAt(Date.parse("2027-02-13T07:00:00Z")), false);
+});
+
+test("the enabled RSVP renders an email fallback after the deadline", async () => {
+  const response = await fetchPage("/", "on", {
+    headers: { "test-now": "2027-02-13T07:00:00Z" },
+  });
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /Replies are closed/);
+  assert.match(html, /mailto:hello@daleandlaura\.wedding/);
+  assert.doesNotMatch(html, /rsvp-form-frame|Open the form in a new tab/);
+  assert.doesNotMatch(html, /data-rsvp-closed[^>]*hidden/);
 });
 
 test("disabled or failed evaluations omit RSVP from the HTML, even at direct asset URLs", async () => {
@@ -36,7 +58,7 @@ test("disabled or failed evaluations omit RSVP from the HTML, even at direct ass
     assert.equal(response.headers.get("Cache-Control"), "no-store");
     const html = await response.text();
     assert.match(html, /id="hero-title"/);
-    assert.doesNotMatch(html, /href="#rsvp"|id="rsvp(?:-form)?"|When is the RSVP deadline|Kindly reply by/);
+    assert.doesNotMatch(html, /href="#rsvp"|id="rsvp"|rsvp-form-frame|When is the RSVP deadline|Kindly reply by/);
     assert.doesNotMatch(html, /RsvpSection|component-url="[^"]*rsvp[^"]*"/i);
   }
 });

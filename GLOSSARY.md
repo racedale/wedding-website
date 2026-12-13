@@ -77,8 +77,16 @@ A copy slot held empty for a fact only the couple can supply — lodging, party 
 _Avoid_: TODO, placeholder
 
 **RSVP deadline**:
-February 12, 2027. Stated to guests as copy; not enforced by any behaviour.
+11:59:59 PM Mountain time on February 12, 2027. Replies cannot be accepted or revised after this instant, and guests must contact the couple directly instead.
 _Avoid_: cutoff, expiry
 
+**Reply**:
+One guest-entered attendance response, including the primary respondent, attendance, party members and wedding-planning notes. The term refers to the response itself, not an invitation or proof that the respondent was invited.
+_Avoid_: submission, record, RSVP
+
+**Party**:
+The primary respondent and any additional named attendees on one **Reply**. A **Party** contains one to five people.
+_Avoid_: guests, plus-ones
+
 **Demo mode**:
-The RSVP form's state when no endpoint exists: it validates and stores locally and sends nothing. The site ships in this state and stays there — connecting it is outside the current effort.
+A pre-release state in which the RSVP interface can be exercised without creating a real **Reply**. Demo mode must never tell a guest that a response was received.

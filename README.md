@@ -118,11 +118,10 @@ The canonical values live in [`src/data/identity.ts`](src/data/identity.ts), and
   data-wedding-date="2027-03-13T17:00:00-07:00"
   data-couple="Laura &amp; Dale"
   data-venue="Joy Burns Center"
-  data-location="2044 E. Evans Ave., Denver, CO 80208"
-  data-rsvp-endpoint="">
+  data-location="2044 E. Evans Ave., Denver, CO 80208">
 ```
 
-These drive the countdown, the calendar file, and the RSVP summary. Keep the date in ISO 8601 format, including the UTC offset — `-07:00` is US Mountain Standard Time, and March 13 falls before daylight saving.
+These drive the countdown and the calendar file. Keep the date in ISO 8601 format, including the UTC offset — `-07:00` is US Mountain Standard Time, and March 13 falls before daylight saving.
 
 **The date and time are confirmed:** a 5:00 pm ceremony on March 13, 2027, US Mountain Standard Time. The `-07:00` offset matters — a wrong one silently shifts the countdown and the calendar event by an hour.
 
@@ -142,10 +141,10 @@ The visible guest copy is composed by `src/components/GuestPage.astro` and the f
 | Dress code and photo QR | `#details` |
 | Registry | `#registry` |
 | FAQ | `GuestFaq.tsx` |
-| RSVP intro and form | `RsvpSection.tsx` |
+| RSVP intro and Google Forms embed | `RsvpSection.tsx` |
 | Footer | `.site-footer` |
 
-Also update the email address in the typed Identity source. The RSVP error fallback intentionally preserves the same address.
+Also update the email address in the typed Identity source. The closed-state RSVP contact intentionally uses the same address.
 
 For the favicon, edit the letters in `public/assets/img/favicon.svg`. For the social preview, edit `public/assets/img/og-card.svg` and re-export the PNG.
 
@@ -203,7 +202,7 @@ If you replace the hero illustration with a photo, you may want to soften the fr
 
 ### 5. Control RSVP availability
 
-The Worker evaluates the boolean `rsvp-enabled` flag using the `FLAGS` binding in [`wrangler.jsonc`](wrangler.jsonc). Create the flag in the configured [Flagship app](https://developers.cloudflare.com/flagship/get-started/) with `on=true` and `off=false`. Keep `off` as the default. To show RSVP to everyone, add an unconditional rule serving `on` and enable the flag. Disable the flag to hide RSVP, including the navigation links and deadline reminders. A missing flag or evaluation failure also hides RSVP and is logged by the Worker.
+The Worker evaluates the boolean `rsvp-enabled` flag using the `FLAGS` binding in [`wrangler.jsonc`](wrangler.jsonc). Create the flag in the configured [Flagship app](https://developers.cloudflare.com/flagship/get-started/) with `on=true` and `off=false`. Keep `off` as the default until the Google Form is accepting responses. To show RSVP to everyone, add an unconditional rule serving `on` and enable the flag. Disable the flag to hide RSVP, including the navigation links and deadline reminders. A missing flag or evaluation failure also hides RSVP and is logged by the Worker.
 
 For an offline local test, use the app ID from the binding configuration. These commands do not change production:
 
@@ -215,7 +214,11 @@ npx wrangler dev --port 4173
 
 In another terminal, with the same `APP_ID`, run `npx wrangler flagship flags disable "$APP_ID" rsvp-enabled --local` to hide RSVP or use `enable` to restore it. Restart the dev server if it does not pick up a local update. In production, allow up to 30 seconds for flag changes to propagate, then reload the page; already-open pages do not update in place. The guest page is not cached so an enabled response is not reused after the flag is turned off.
 
-When RSVP is visible, it still runs in **demo mode**: it validates, shows a success state, and saves the reply in the visitor's browser. Nothing is sent anywhere. Keep `data-rsvp-endpoint` empty until a separate real collection flow is implemented.
+When RSVP is visible, `RsvpSection.tsx` embeds the public Google Form configured as `rsvpFormUrl` in `src/data/identity.ts` and offers the same responder URL in a new tab. Google Forms owns submission confirmation, edit links, response storage, and abuse controls; the site does not keep response data or show a browser-local receipt.
+
+At the first instant on February 13, 2027 Mountain time (`2027-02-13T07:00:00Z`), the Worker removes the embed and shows an email fallback. The Google Form must also be closed manually at the same deadline, because its direct URL is outside the Worker gate. Configure the form, linked response Sheet, and both partners' editor access before launch, and record a manual reminder to stop accepting responses at 11:59:59 PM Mountain time on February 12, 2027.
+
+The page allows `docs.google.com` in its `frame-src` directive only. If the iframe is blocked by a browser or Google configuration, guests can open the responder URL directly. Neither the external link nor the embed changes the form's source-of-truth status: the Google Forms Responses tab and linked Sheet remain authoritative.
 
 ### 6. Registry links
 

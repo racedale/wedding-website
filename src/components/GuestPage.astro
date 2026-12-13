@@ -44,7 +44,7 @@ import { identity } from "../data/identity";
 </head>
 
 <body data-wedding-date={identity.weddingDate} data-couple={identity.couple} data-venue={identity.venue}
-  data-location={identity.address} data-rsvp-storage-key={identity.rsvpStorageKey} data-rsvp-endpoint="">
+  data-location={identity.address}>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -592,30 +592,7 @@ import { identity } from "../data/identity";
     </section>
 
     <div data-rsvp-only>
-      <RsvpSection client:load />
-      <script is:inline>
-        (() => {
-          try {
-            const storageKey = document.body.dataset.rsvpStorageKey;
-            if (!storageKey) return;
-            const saved = JSON.parse(localStorage.getItem(storageKey));
-            if (!saved || typeof saved !== "object") return;
-            const form = document.querySelector("#rsvp-form");
-            if (!form) return;
-            for (const key of ["name", "email", "guests", "dietary", "song", "message"]) {
-              const field = form.elements.namedItem(key);
-              if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
-                field.value = saved[key] || field.value;
-              }
-            }
-            form.querySelectorAll('input[name="attending"]').forEach((input) => {
-              input.checked = input.value === saved.attending;
-            });
-          } catch {
-            // Invalid or unavailable storage falls back to the empty demo form.
-          }
-        })();
-      </script>
+      <RsvpSection />
     </div>
   </main>
 

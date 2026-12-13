@@ -19,6 +19,7 @@ async function openPage(t, options) {
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
   await page.route(/https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, (route) => route.abort());
+  await page.route("https://docs.google.com/**", (route) => route.abort());
   return page;
 }
 
@@ -422,7 +423,6 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
       eyebrow: getComputedStyle(document.querySelector(".eyebrow")).color,
       countdown: getComputedStyle(document.querySelector(".countdown-band")).backgroundColor,
       footerAccent: getComputedStyle(document.querySelector(".footer-mono span")).color,
-      pillBackground: getComputedStyle(document.querySelector(".pill")).backgroundColor,
       dayGrounds: Array.from(
         getComputedStyle(document.querySelector(".day")).backgroundImage.matchAll(/rgb\(\d+,\s*\d+,\s*\d+\)/g),
         ([color]) => color,
@@ -473,13 +473,11 @@ test("Dale mode swaps script roles and UI pinks without changing script metrics 
       eyebrow: daleTheme.eyebrow,
       countdown: daleTheme.countdown,
       footerAccent: daleTheme.footerAccent,
-      pillBackground: daleTheme.pillBackground,
     },
     {
       eyebrow: "rgb(232, 117, 127)",
       countdown: "rgb(67, 33, 43)",
       footerAccent: "rgb(232, 117, 127)",
-      pillBackground: "rgb(67, 33, 43)",
     },
   );
   const luminance = (color) => color.match(/\d+/g).slice(0, 3).map((channel) => {
@@ -765,9 +763,9 @@ test("unavailable RSVP cannot be restored by storage or hydrated interactions", 
     await page.getByRole("button", { name: "Can I bring a plus one?" }).click();
     await page.waitForTimeout(750);
     await page.reload();
-    assert.equal(await page.locator("#rsvp, a[href='#rsvp'], #rsvp-form, #faq-a6").count(), 0, flag);
+    assert.equal(await page.locator("#rsvp, a[href='#rsvp'], .rsvp-form-frame, #faq-a6").count(), 0, flag);
     assert.equal(
-      await page.locator('astro-island[component-url*="RsvpSection"], astro-island[component-export="RsvpDeadlineFaq"]').count(),
+      await page.locator('astro-island[component-export="RsvpDeadlineFaq"]').count(),
       0,
       flag,
     );
@@ -854,43 +852,18 @@ test("the torn top of each deckled card joins both side borders", async (t) => {
   }
 });
 
-test("with RSVP enabled a guest can validate, save and edit a demo reply in Dale mode", async (t) => {
+test("with RSVP enabled a guest can use the embedded Google Form or open it directly", async (t) => {
   const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);
   await page.getByRole("combobox", { name: "Site mode" }).selectOption("dale");
   await page.getByRole("link", { name: "Kindly RSVP" }).click();
-  const send = page.getByRole("button", { name: "Send my reply" });
-  const name = page.getByRole("textbox", { name: "Full name" });
-  await send.click();
-  assert.equal(await name.getAttribute("aria-invalid"), "true");
-  assert.equal(await name.evaluate((input) => input === document.activeElement), true);
-  await name.fill("Test Guest");
-  await page.getByRole("textbox", { name: "Email" }).fill("guest@example.test");
-  await page.getByText("Joyfully accepts", { exact: true }).click();
-  await send.click();
-  await page.getByRole("heading", { name: "Thank you, Test!" }).waitFor();
-  assert.match(await page.locator("#rsvp-success").innerText(), /saved in this browser only/);
-  await page.getByRole("button", { name: "Edit my reply" }).click();
-  assert.equal(await name.inputValue(), "Test Guest");
-  await page.reload();
-  assert.equal(await name.inputValue(), "Test Guest");
-});
-
-test("a guest can decline the demo RSVP without making a network submission", async (t) => {
-  const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
-  const submitted = [];
-  page.on("request", (request) => {
-    if (request.method() === "POST") submitted.push(request.url());
-  });
-  await page.goto((await runtime.ready).href);
-  await page.getByRole("textbox", { name: "Full name" }).fill("Declining Guest");
-  await page.getByRole("textbox", { name: "Email" }).fill("guest@example.test");
-  await page.getByText("Regretfully declines", { exact: true }).click();
-  assert.equal(await page.getByRole("combobox", { name: "Number of guests" }).isHidden(), true);
-  await page.getByRole("button", { name: "Send my reply" }).click();
-  await page.getByRole("heading", { name: "Thank you, Declining!" }).waitFor();
-  assert.match(await page.locator("#rsvp-success").innerText(), /Regretfully declines/);
-  assert.deepEqual(submitted, []);
+  const frame = page.getByTitle("Laura & Dale wedding RSVP");
+  const fallback = page.getByRole("link", { name: "Open the form in a new tab" });
+  assert.match(await frame.getAttribute("src"), /docs\.google\.com\/forms\/d\/e\/.+\?embedded=true$/);
+  assert.match(await fallback.getAttribute("href"), /docs\.google\.com\/forms\/d\/e\/.+\/viewform$/);
+  assert.equal(await fallback.getAttribute("target"), "_blank");
+  assert.equal(await page.locator("#rsvp-form, #rsvp-success").count(), 0);
+  assert.match(await page.locator(".rsvp-form-fallback").innerText(), /stored in our wedding-planning spreadsheet/);
 });
 
 test("calendar downloads preserve the existing event data and filename", async (t) => {
@@ -916,7 +889,7 @@ test("the details section explains flexible attire and ceremony phone etiquette"
   const details = page.locator("#details");
 
   assert.equal(
-    await details.getByRole("heading", { name: "From dressy casual up to cocktail attire…" }).count(),
+    await details.getByRole("heading", { name: "Whether dressy casual, semi-formal, or cocktail attire…" }).count(),
     1
   );
   assert.equal(
@@ -942,7 +915,7 @@ test("the details section explains flexible attire and ceremony phone etiquette"
   );
   assert.match(
     await details.innerText(),
-    /The city can be sixty and sunny or twenty and snowing, often in the same week\. Bring a coat, and know that every part of the day is under a roof\./
+    /The city can be sixty and sunny or twenty and snowing, often in the same week\. Don’t forget to bring a coat, since it can change unexpectedly!/
   );
 });
 
@@ -986,7 +959,7 @@ test("the mixed FAQ keeps one answer open without owning the gated deadline item
   assert.equal(await deadline.getAttribute("aria-expanded"), "true");
 });
 
-test("essential text, field boundaries and keyboard focus meet contrast minimums in both modes", async (t) => {
+test("essential RSVP text and controls meet contrast minimums in both modes", async (t) => {
   const page = await openPage(t, { extraHTTPHeaders: { "test-flag": "on" }, reducedMotion: "reduce" });
   await page.goto((await runtime.ready).href);
   const mode = page.getByRole("combobox", { name: "Site mode" });
@@ -997,18 +970,14 @@ test("essential text, field boundaries and keyboard focus meet contrast minimums
 
   for (const choice of ["laura", "dale"]) {
     await mode.selectOption(choice);
-    await page.getByRole("button", { name: "Send my reply" }).click();
     const samples = await page.evaluate(() => {
       const read = (selector, property) => getComputedStyle(document.querySelector(selector))[property];
       return [
         ["FAQ body", read(".faq-intro .lede", "color"), read(".faq", "backgroundColor"), 4.5],
         ["FAQ link", read(".faq-intro a", "color"), read(".faq", "backgroundColor"), 4.5],
         ["mode selector", read(".mode-select", "color"), read(".mode-select", "backgroundColor"), 4.5],
-        ["RSVP button", read(".form-actions .btn", "color"), read(".form-actions .btn", "backgroundColor"), 4.5],
-        ["RSVP label", read("label[for='rsvp-name']", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
-        ["RSVP error", read("#err-name", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
-        ["field border", read("#rsvp-message", "borderColor"), read(".rsvp-card", "backgroundColor"), 3],
-        ["field focus", read("#rsvp-name", "outlineColor"), read(".rsvp-card", "backgroundColor"), 3],
+        ["RSVP button", read(".rsvp-form-fallback .btn", "color"), read(".rsvp-form-fallback .btn", "backgroundColor"), 4.5],
+        ["RSVP privacy", read(".rsvp-form-fallback p", "color"), read(".rsvp-card", "backgroundColor"), 4.5],
         ["Story date", read(".checkout-card time", "color"), read(".checkout-card", "backgroundColor"), 4.5],
         ["Story event", read(".checkout-event", "color"), read(".checkout-card", "backgroundColor"), 4.5],
       ];

@@ -12,23 +12,30 @@ export function startWorker({ assetsDirectory = "dist" } = {}) {
         contents: `
           import worker from "../src/worker.js";
           export default {
-            fetch(request, env) {
-              return worker.fetch(request, {
-                ...env,
-                FLAGS: {
-                  async getBooleanDetails(key, fallback) {
-                    if (key !== "rsvp-enabled" || fallback !== false) throw new Error("Unexpected flag or fallback");
-                    switch (request.headers.get("test-flag")) {
-                      case "on": return { value: true, reason: "TARGETING_MATCH" };
-                      case "off": return { value: false, reason: "STATIC" };
-                      case "disabled": return { value: true, reason: "DISABLED" };
-                      case "mismatch": return { value: false, reason: "ERROR", errorCode: "TYPE_MISMATCH" };
-                      case "throws": throw new Error("Flagship unavailable");
-                      default: return { value: false, reason: "ERROR", errorCode: "FLAG_NOT_FOUND" };
-                    }
+            async fetch(request, env) {
+              const now = request.headers.get("test-now");
+              const originalNow = Date.now;
+              if (now) Date.now = () => Date.parse(now);
+              try {
+                return await worker.fetch(request, {
+                  ...env,
+                  FLAGS: {
+                    async getBooleanDetails(key, fallback) {
+                      if (key !== "rsvp-enabled" || fallback !== false) throw new Error("Unexpected flag or fallback");
+                      switch (request.headers.get("test-flag")) {
+                        case "on": return { value: true, reason: "TARGETING_MATCH" };
+                        case "off": return { value: false, reason: "STATIC" };
+                        case "disabled": return { value: true, reason: "DISABLED" };
+                        case "mismatch": return { value: false, reason: "ERROR", errorCode: "TYPE_MISMATCH" };
+                        case "throws": throw new Error("Flagship unavailable");
+                        default: return { value: false, reason: "ERROR", errorCode: "FLAG_NOT_FOUND" };
+                      }
+                    },
                   },
-                },
-              });
+                });
+              } finally {
+                Date.now = originalNow;
+              }
             },
           };
         `,

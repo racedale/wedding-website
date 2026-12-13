@@ -133,7 +133,7 @@ export function RsvpDeadlineFaq() {
   const entry: FaqEntry = {
     id: 'faq-a6',
     question: 'When is the RSVP deadline?',
-    answer: `Kindly reply by ${identity.rsvpDeadline}. You can RSVP right here on this page — it takes about a minute.`,
+    answer: `Kindly reply by ${identity.rsvpDeadline}. You can RSVP right here on this page; the form itself closes at the end of that day.`,
   };
   const { openId, toggle } = useCoordinatedFaq();
   return (

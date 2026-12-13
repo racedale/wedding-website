@@ -5,6 +5,12 @@
  * All other requests pass through to Workers static assets.
  */
 const rsvpFlag = "rsvp-enabled";
+const rsvpClosedAt = Date.parse("2027-02-13T07:00:00Z");
+
+/** @param {number} now */
+export function rsvpIsOpenAt(now) {
+  return Number.isFinite(now) && now < rsvpClosedAt;
+}
 
 /** @param {Env["FLAGS"]} flags */
 async function rsvpIsEnabled(flags) {
@@ -66,7 +72,25 @@ const worker = {
       headers.delete("Last-Modified");
       headers.delete("Content-Length");
       const page = new Response(asset.body, { status: asset.status, headers });
-      if (enabled || !page.body) return page;
+      if (!page.body) return page;
+      if (enabled) {
+        if (rsvpIsOpenAt(Date.now())) {
+          return new HTMLRewriter().on("[data-rsvp-closed]", {
+            element(element) {
+              element.remove();
+            },
+          }).transform(page);
+        }
+        return new HTMLRewriter().on("[data-rsvp-open]", {
+          element(element) {
+            element.remove();
+          },
+        }).on("[data-rsvp-closed]", {
+          element(element) {
+            element.removeAttribute("hidden");
+          },
+        }).transform(page);
+      }
 
       return new HTMLRewriter().on("[data-rsvp-only]", {
         element(element) {
